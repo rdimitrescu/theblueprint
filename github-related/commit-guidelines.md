@@ -2,3 +2,4 @@ Prefer breaking down unstaged changes into multiple commits. As many commits as 
 Use plain Englishfor titles and descriptions.
 Max 250 characters commits.
 Do not use banner separators.
+Don't commit someone else's uncommitted changes wholesale.

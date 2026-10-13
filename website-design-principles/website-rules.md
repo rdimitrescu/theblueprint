@@ -1,1 +1,20 @@
 Tech Stack: React 19, Typescript 6, Vite 8, Tailwind CSS v4
+
+Do not do the following things when making the website:
+- Don't use other colours than ones explicitly mentioned in the design-system
+- Don’t add eyebrow labels, numbered section kickers (like “01 —”), or decorative accent lines above headings; let each heading stand on its own.
+- Never use emoji's.
+- Don't put a small pill badge (like "✨ New" or "Now in beta") above the hero headline.
+- Don't use em dashes.
+- Don't add a dot grid, line grid, or noise texture to the background.
+- Don't use shimmer, animated gradient borders, or glow effects on buttons.
+- Don't show progress states: "in progress", "coming soon", "TODO", "beta", "next up", badges, apology notes, or promises of future pages.
+- Don't put a description under the page title when the first section says the same thing.
+- Don't cite sources on screen ("see chapter 4", "Figure 1"). That goes in code only.
+- Don't keep two sections that say the same thing; merge or delete one.
+- Don't "fill in" the palette or borrow colours from shadcn, Magic UI, Tailwind (slate-800, blue-500) or examples online.
+- Don't ship without checking 340–360 px, 768 px and 1440 px or wider, in portrait and landscape.
+- Don't let text collide with other text or run off the edge of the screen.
+- Don't let anything jump, grow or resize when switching tabs.
+- Don't hand-write components when an approved library has one.
+- Don't use components that aren't approved or already in the project.

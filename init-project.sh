@@ -69,13 +69,46 @@ if [ -e "$repo/factory.yml" ]; then echo "kept     factory.yml"
 else sed "s/MERGE_INTO/$merge_into/" "$templates/factory.yml" > "$repo/factory.yml"; echo "added    factory.yml (merge_into: $merge_into)"; fi
 
 echo "== ./check and ./setup"
-if [ -f "$repo/package.json" ]; then stack=node
-elif [ -f "$repo/pyproject.toml" ] || [ -f "$repo/requirements.txt" ]; then stack=python
-else stack=generic; fi
-echo "stack    $stack"
-put "$templates/check/common.sh" .factory/check-common.sh
-put "$templates/check/$stack" check
-put "$templates/setup/$stack" setup
+modules=()
+for dir in "$repo" "$repo"/*/; do
+  dir="${dir%/}"
+  case "$(basename "$dir")" in node_modules|vendor|dist|build) continue ;; esac
+  rel="${dir#"$repo"}"; rel="${rel#/}"; rel="${rel:-.}"
+  [ -f "$dir/go.mod" ] && modules+=("go:$rel")
+  [ -f "$dir/package.json" ] && modules+=("node:$rel")
+  { [ -f "$dir/pyproject.toml" ] || [ -f "$dir/requirements.txt" ]; } && modules+=("python:$rel")
+done
+if [ "${#modules[@]}" -eq 0 ]; then echo "stack    none found yet (factory-bootstrap sets it up)"; fi
+for m in "${modules[@]}"; do echo "module   ${m%%:*} in ${m#*:}"; done
+
+script_head() {
+  # shellcheck disable=SC2016
+  printf '#!/usr/bin/env bash\n# %s\nset -euo pipefail\ncd "$(dirname "$0")"\n# shellcheck source=/dev/null\n. ./.factory/lib.sh\n\n' "$1"
+}
+write_script() {
+  local name="$1" body="$2"
+  if [ -e "$repo/$name" ]; then echo "kept     $name"; return; fi
+  printf '%s' "$body" > "$repo/$name"
+  chmod +x "$repo/$name"
+  echo "added    $name"
+}
+
+put "$templates/factory-lib.sh" .factory/lib.sh
+check="$(script_head "The gate every change passes: lint, types, format, build, tests, secrets.")"$'\n\n'
+setup="$(script_head "Prepares a fresh worktree: dependencies and local env.")"$'\n\n'
+dirs=()
+for m in "${modules[@]}"; do
+  check+="check_${m%%:*} ${m#*:}"$'\n'
+  setup+="setup_${m%%:*} ${m#*:}"$'\n'
+  [ "${m#*:}" = . ] || dirs+=("${m#*:}")
+done
+if [ "${#modules[@]}" -eq 0 ]; then
+  check+='red "no modules yet: add check_go, check_node or check_python lines for this project"'$'\n'
+fi
+check+="check_secrets"$'\n'"echo; echo \"./check is green\""$'\n'
+setup+="setup_env . ${dirs[*]}"$'\n'
+write_script check "$check"
+write_script setup "$setup"
 
 echo "== Merge guard for Claude agents"
 put "$templates/claude/hooks/block-merge.sh" .claude/hooks/block-merge.sh

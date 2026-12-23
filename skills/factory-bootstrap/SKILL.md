@@ -14,7 +14,7 @@ Read the project's `AGENTS.md` and `factory.yml`, and look at what the repo alre
 Run the `grilling` skill, with `domain-modeling` alongside it, until the human confirms each of these is settled:
 
 - **Scope**: what the project is, who uses it, what is out of scope, the deadline.
-- **Stack**: languages, frameworks, package manager, database, hosting.
+- **Stack**: languages, frameworks, package manager, database, hosting. Recommend from the stacks in [STACKS.md](STACKS.md): a Go backend for speed, with a Vite React or Astro frontend.
 - **Tools**: which optional tools from the blueprint's `tools/README.md` the project needs (browser checks, live docs, containers), and any project-specific ones.
 - **Base**: the skeleton every feature builds on: folder layout, app shell, shared types, test setup, a first page or endpoint that runs.
 - **Seams for parallel work**: the module boundaries that let features proceed side by side, and the shared files that need an owner.
@@ -29,10 +29,9 @@ Run the `grilling` skill, with `domain-modeling` alongside it, until the human c
 
 On a branch `feature/bootstrap`:
 
-1. Scaffold the base with the stack's own generator where one exists.
-2. Make `./check` real: lint, types, formatting and tests for this stack, plus the secret scan already in it. Done when `./check` is green on the base and red when you break a test on purpose.
-3. Make `./setup` install everything a fresh worktree needs.
-4. Add one test at each agreed seam, so workers see where tests go.
+1. Scaffold each module with the generator in [STACKS.md](STACKS.md) and add every tool its row lists.
+2. Make `./check` call one `check_<stack> <folder>` line per module, and `./setup` one `setup_<stack> <folder>` line; the functions live in `.factory/lib.sh`. Done when `./check` is green on the base, and red each time you plant an unused variable, a type error, a badly formatted line and a failing test.
+3. Add one test at each agreed seam, so workers see where tests go.
 
 ## 4. Hand over
 

@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-# The gate every change passes. Fill in this project's lint, type, format and test commands.
-set -euo pipefail
-cd "$(dirname "$0")"
-# shellcheck source=/dev/null
-. ./.factory/check-common.sh
-
-echo "./check is red: fill in this project's checks in ./check" >&2
-exit 1

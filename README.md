@@ -16,7 +16,7 @@ The flow, roles and labels are described in [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
 - `AGENTS.md`: rules every agent follows (commits, comments, merging). Copied into each project.
 - `skills/`: `factory-bootstrap`, `factory-plan`, `factory-work`, `factory-review`, plus the helpers they use: `website-design`, `excalidraw`, `convert-documents-to-markdown`.
-- `templates/`: the files `init-project.sh` copies into a project.
+- `templates/`: the files `init-project.sh` copies into a project, including `factory-lib.sh` with the checks for Go, Node/TypeScript (React, Vite, Astro) and Python.
 - `tools/`: the CLI tools agents need, and how to install them.
 - `docs/`: the workflow and its diagram.
 

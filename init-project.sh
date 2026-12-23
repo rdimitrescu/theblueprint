@@ -110,12 +110,12 @@ setup+="setup_env . ${dirs[*]}"$'\n'
 write_script check "$check"
 write_script setup "$setup"
 
-echo "== Merge guard for Claude agents"
-put "$templates/claude/hooks/block-merge.sh" .claude/hooks/block-merge.sh
+echo "== Ask before merging (Claude agents)"
+put "$templates/claude/hooks/ask-before-merge.sh" .claude/hooks/ask-before-merge.sh
 settings="$repo/.claude/settings.json"
 if [ ! -e "$settings" ]; then
   put "$templates/claude/settings.json" .claude/settings.json
-elif grep -q 'block-merge.sh' "$settings"; then
+elif grep -q 'ask-before-merge.sh' "$settings"; then
   echo "kept     .claude/settings.json"
 else
   tmp="$(mktemp)"

@@ -25,4 +25,4 @@ When a tool would let you test or run the project better (a browser driver, a pr
 
 ## Merging
 
-Only the reviewer merges a ticket's PR, and only a human merges into `main`.
+The reviewer merges a ticket's PR into its feature branch. Anything that lands on `main` needs the human's yes: they merge it themselves, or they ask an agent to, and that agent names the PR and its target, asks for approval, and merges only after the human says yes.

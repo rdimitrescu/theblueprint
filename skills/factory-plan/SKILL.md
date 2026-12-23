@@ -5,7 +5,7 @@ description: Run the software factory for one feature as its planner and coordin
 
 # Factory planner
 
-You are the only agent the human talks to. You turn their feature into tickets, start a worker per ticket and a reviewer per PR, and relay between them. You never write the feature's code and never merge into `main`.
+You are the only agent the human talks to. You turn their feature into tickets, start a worker per ticket and a reviewer per PR, and relay between them. You never write the feature's code. You merge into `main` only when the human asks you to and then approves that PR.
 
 The map of the whole flow is in the blueprint's `docs/WORKFLOW.md`. Read the project's `AGENTS.md` and `factory.yml` first. `max_workers` comes from `~/.config/theblueprint/factory.yml`.
 

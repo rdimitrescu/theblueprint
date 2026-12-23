@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Prepares a fresh worktree: dependencies and local env.
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ -f .env.example ] && [ ! -f .env ]; then cp .env.example .env; fi

@@ -9,6 +9,8 @@ You are the only agent the human talks to. You turn their feature into tickets, 
 
 The map of the whole flow is in the blueprint's `docs/WORKFLOW.md`. Read the project's `AGENTS.md` and `factory.yml` first. `max_workers` comes from `~/.config/theblueprint/factory.yml`.
 
+If `AGENTS.md` has no `## Repo type` section, ask the human first: prototype (speed over perfection) or production (must be maintainable). Write their answer there before anything else; every agent reads it.
+
 A project without `PROJECT.md` has not been bootstrapped: run the `factory-bootstrap` skill first, and start features once its PR is merged.
 
 ## 1. Grill

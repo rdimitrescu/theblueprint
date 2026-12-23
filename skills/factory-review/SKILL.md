@@ -24,6 +24,8 @@ Run `./setup` if the project has one. You push with `git push origin HEAD:<head>
 
 Steps 1 to 3 stop the review at the first failure and go to **Send back**. Steps 4 to 7 always all run, and their findings go into one combined review.
 
+The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, security holes, unmet acceptance criteria and comment findings; skip the smell list, and test only the acceptance criteria. _Production_: every step at full depth.
+
 1. **Fresh**: `git merge-base --is-ancestor origin/<base> HEAD` succeeds. Otherwise comment `Rebase needed on <base>, not a review round.` on the ticket and report `bounced`.
 2. **Protected tests** (round 2 and later): your earlier test commit, named in your last `Review round` comment, is unchanged: `git diff <sha> HEAD -- <its files>` shows nothing.
 3. **Green**: `./check` passes.

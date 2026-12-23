@@ -13,6 +13,9 @@ Read the project's `AGENTS.md` and `factory.yml`, and look at what the repo alre
 
 Run the `grilling` skill, with `domain-modeling` alongside it, until the human confirms each of these is settled:
 
+- **Repo type**, asked first, because it sets how every agent trades speed against care:
+  - _Prototype_: "This is a prototype. Speed over perfection." Agents take shortcuts and skip edge cases.
+  - _Production_: "Production code. Must be maintainable." Agents follow best practices and test edge cases.
 - **Scope**: what the project is, who uses it, what is out of scope, the deadline.
 - **Stack**: languages, frameworks, package manager, database, hosting. Recommend from the stacks in [STACKS.md](STACKS.md): a Go backend for speed, with a Vite React or Astro frontend.
 - **Tools**: which optional tools from the blueprint's `tools/README.md` the project needs (browser checks, live docs, containers), and any project-specific ones.
@@ -21,6 +24,7 @@ Run the `grilling` skill, with `domain-modeling` alongside it, until the human c
 
 ## 2. Write the context
 
+- A `## Repo type` section in `AGENTS.md` holding the chosen sentence, word for word.
 - `PROJECT.md` at the root: scope, stack, how to run the app, the module map. Keep it under one page; it is read by every agent on every ticket.
 - `GLOSSARY.md` and `docs/adr/`: written as the grilling resolves terms and decisions.
 - A pointer to `PROJECT.md` in `AGENTS.md`.

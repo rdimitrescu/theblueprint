@@ -6,6 +6,8 @@ How one feature goes from an idea to `main`. The procedures live in the skills: 
 
 ## New projects
 
+The planner's first question on any project is its repo type: prototype (speed over perfection) or production (must be maintainable). The answer goes into the project's `AGENTS.md`, and workers and reviewers set their depth by it.
+
 Before the first feature, the planner runs [`factory-bootstrap`](../skills/factory-bootstrap/SKILL.md): a grilling on scope, stack and tools, then `PROJECT.md`, a real `./check` and a base the human merges. After that, several people can each run a feature at once.
 
 ## Roles

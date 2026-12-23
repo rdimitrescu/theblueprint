@@ -67,7 +67,7 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 
 Orca keeps a finished worker's agent and workspace until you release them, so close each one as soon as nothing more can come to it. Work out each worker's path from `orca orchestration worker-list`.
 
-- **A reviewer reports**, whatever its verdict: each round gets a fresh reviewer, so release it with `orca orchestration worker-release --dispatch <id>`, then remove its workspace with `orca worktree rm --worktree path:<path> --delete-branch`.
+- **A reviewer reports**, whatever its verdict: each round gets a fresh reviewer, so release it with `orca orchestration worker-release --dispatch <id>`, then remove its workspace with `orca worktree rm --worktree path:<path>`. A reviewer pushes everything it makes to the PR and works on a detached HEAD, so its local branches hold nothing else: delete its review branch and any `detached-<its workspace name>-*` branch Orca saved, with `git branch -D`.
 - **A ticket is closed** (its PR merged): release its worker the same way, then `orca worktree rm --worktree path:<path> --delete-branch`. Orca deletes the local branch only once it is merged.
 - **An escalated ticket** keeps its worker until the human decides.
 

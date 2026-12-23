@@ -59,7 +59,7 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 - **Worker reports a green PR**: start a reviewer the same way, with the `reviewer` values from `factory.yml`, `--name review-<name>` (`review-<name>-<round>` from round 2), `--task-title` and `--display-name` set to `R#<n> <title>` (`R#<n> (<round>) <title>` from round 2), and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
 - **Reviewer approved**: in feature-branch mode the reviewer merged and closed the ticket. Start any tickets it unblocked. In to-main mode, tell the human the PR is approved and waiting for their merge; when they say it is merged, start the tickets it unblocked.
 - **Reviewer requested changes**: if this was round 1 or 2, send the worker `Read the latest review comment on #<n>, fix it, rerun ./check, push, report again.` (`orca orchestration send --to dispatch:<id>`). After round 3, label the ticket `escalated` and ask the human: accept as is, rescope the ticket, or give the worker another round.
-- **Reviewer bounced a stale PR**: send the worker `Rebase on <base>, rerun ./check, push, report again.` This is not a round.
+- **Reviewer bounced a stale PR**: send the worker `Pull, rebase on <base>, rerun ./check, push, report again.` This is not a round; the next reviewer's spec line ends with `After rebase.`
 - **An agent asks for a tool**: decide with the human. An approved tool goes into `./setup` and `PROJECT.md`, so every later worker has it; answer the agent either way.
 - **Reviewer opened a `lint-rule` issue**: it is a new ticket; schedule it like the others.
 
@@ -68,7 +68,7 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 Orca keeps a finished worker's agent and workspace until you release them, so close each one as soon as nothing more can come to it. Work out each worker's path from `orca orchestration worker-list`.
 
 - **A reviewer reports**, whatever its verdict: each round gets a fresh reviewer, so release it with `orca orchestration worker-release --dispatch <id>`, then remove its workspace with `orca worktree rm --worktree path:<path>`. A reviewer pushes everything it makes to the PR and works on a detached HEAD, so its local branches hold nothing else: delete its review branch and any `detached-<its workspace name>-*` branch Orca saved, with `git branch -D`.
-- **A ticket is closed** (its PR merged): release its worker the same way, then `orca worktree rm --worktree path:<path> --delete-branch`. Orca deletes the local branch only once it is merged.
+- **A ticket is closed** (its PR merged): release its worker the same way, then `orca worktree rm --worktree path:<path> --delete-branch` (Orca deletes the local branch only once it is merged) and delete the branch on GitHub with `git push origin --delete <branch>`.
 - **An escalated ticket** keeps its worker until the human decides.
 
 Never pass `--force`. If `worktree rm` refuses because of uncommitted or unpushed work, leave the workspace and tell the human which one.

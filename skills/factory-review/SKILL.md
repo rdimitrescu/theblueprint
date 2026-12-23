@@ -24,6 +24,8 @@ Run `./setup` if the project has one. You push with `git push origin HEAD:<head>
 
 Steps 1 to 3 stop the review at the first failure and go to **Send back**. Steps 4 to 7 always all run, and their findings go into one combined review.
 
+After a rebase bounce your dispatch says `After rebase`: run steps 1 to 3, and step 6 if the ticket changes UI, then approve. The code was already reviewed; only the rebase is new.
+
 The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, security holes, unmet acceptance criteria and comment findings; skip the smell list, and test only the acceptance criteria. _Production_: every step at full depth.
 
 1. **Fresh**: `git merge-base --is-ancestor origin/<base> HEAD` succeeds. Otherwise comment `Rebase needed on <base>, not a review round.` on the ticket and report `bounced`.
@@ -52,11 +54,11 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
    - _Spec_: every acceptance criterion is met, nothing unasked was added.
    Look for bugs, missing error handling and security holes as well.
 6. **UI**: if the ticket changes UI, start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px. Put the screenshot paths in your comment.
-7. **Your tests**: write tests for the acceptance criteria and edge cases the worker's tests miss. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
+7. **Your tests**: write tests for the acceptance criteria and edge cases the worker's tests miss. Test what this ticket must do, never that later tickets' work is absent. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
 
 ## Approve
 
-Every step passed with no findings. Comment `Review round <round>: approved` on the ticket, with a short summary.
+Every step passed with no findings. Run step 1 again first: the base may have moved during your review, and a stale PR bounces instead. Then comment `Review round <round>: approved` on the ticket, with a short summary.
 
 - Feature-branch mode (`merge_into: feature-branch`): `gh pr merge <pr> --merge`, then close the ticket with `gh issue close <n>` and remove its status label (keep `<slug>`). Leave the branch in place; the worker's worktree uses it.
 - To-main mode (`merge_into: main`): label the ticket `approved` and remove `in-review`. The human merges into `main`, which closes the ticket.

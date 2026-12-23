@@ -36,4 +36,4 @@ When the ticket changes UI, green tests are not enough: start the app and use `/
 ## When you are sent back
 
 - **Review comment**: `git pull` first, because the reviewer may have pushed tests. Fix every finding in the latest `Review round` comment on the ticket. The reviewer's test commit named in that comment stays exactly as it is: make those tests pass by fixing the code. Commit, rerun `./check`, push, label the ticket `in-review`, remove `changes-requested`, and report again.
-- **Rebase**: `git fetch`, rebase on the base branch, rerun `./check`, `git push --force-with-lease`, label the ticket `in-review`, and report again.
+- **Rebase**: `git pull` first, because the reviewer may have pushed tests; after a plain fetch `--force-with-lease` no longer protects them. Then rebase on the base branch, check the reviewer's test files are still there, rerun `./check`, `git push --force-with-lease`, label the ticket `in-review`, and report again.

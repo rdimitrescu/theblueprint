@@ -16,7 +16,7 @@ The models come from the project's `factory.yml`.
 
 - **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts workers and reviewers, relays reviews, and opens the final PR. On production repos it then turns mistakes reviewers found on two or more tickets into `lint-rule` tickets for the next feature.
 - **Worker** (main model, medium effort): builds one ticket test-first until `./check` is green, walks any UI change in a browser, then opens a PR.
-- **Reviewer** (secondary model, medium effort): inspects the PR, cleans up comments, adds its own tests, and merges or sends the PR back. Antigravity still asks before each command until its auto mode is set up: approve its prompts in the reviewer's terminal, and don't always-allow `gh`, because no Gemini hook asks before a merge into `main`.
+- **Reviewer** (secondary model, medium effort): inspects the PR, cleans up comments, adds its own tests, and merges or sends the PR back. The reviewer is Gemini so that reviews don't use the human's Claude usage. A planted-bug test in December 2026 found Gemini caught as many bugs as a Claude reviewer (9 of 9 each) at about twice the time, so keep it on Gemini. Antigravity still asks before each command until its auto mode is set up: approve its prompts in the reviewer's terminal, and don't always-allow `gh`, because no Gemini hook asks before a merge into `main`.
 
 ## The loop
 

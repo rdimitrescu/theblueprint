@@ -24,7 +24,7 @@ Run `./setup` if the project has one. You push with `git push origin HEAD:<head>
 
 Steps 1 to 3 stop the review at the first failure and go to **Send back**. Steps 4 to 7 always all run, and their findings go into one combined review.
 
-After a rebase bounce your dispatch says `After rebase`: run steps 1 to 3, and step 6 if the ticket changes UI, then approve. The code was already reviewed; only the rebase is new.
+After a rebase bounce your dispatch says `After rebase`: run steps 1 to 3, and step 6 if the diff changes what renders, then approve. The code was already reviewed; only the rebase is new.
 
 The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, security holes, unmet acceptance criteria and comment findings; skip the smell list, and test only the acceptance criteria. _Production_: every step at full depth.
 
@@ -53,7 +53,7 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
      - _Refused bequest_: inheritance mostly overridden becomes composition.
    - _Spec_: every acceptance criterion is met, nothing unasked was added.
    Look for bugs, missing error handling and security holes as well.
-6. **UI**: if the ticket changes UI, start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px. Put the screenshot paths in your comment.
+6. **UI**: when the diff changes what renders (markup, components, styles), start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px, and put the screenshot paths in your comment. Logic behind the screen, such as parsing, calculations or storage, is proven by `./check` and your tests: skip the walk for it.
 7. **Your tests**: write tests for the acceptance criteria and edge cases the worker's tests miss. Test what this ticket must do, never that later tickets' work is absent. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
 
 ## Approve

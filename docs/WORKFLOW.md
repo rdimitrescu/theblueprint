@@ -15,7 +15,7 @@ Before the first feature, the planner runs [`/factory-bootstrap`](../skills/fact
 The models come from the project's `factory.yml`.
 
 - **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts workers and reviewers, relays reviews, and opens the final PR. On production repos it then turns mistakes reviewers found on two or more tickets into `lint-rule` tickets for the next feature.
-- **Worker** (main model, medium effort): builds one ticket test-first until `./check` is green, walks any UI change in a browser, then opens a PR.
+- **Worker** (main model, medium effort): builds one ticket test-first until `./check` is green, walks the app in a browser when the diff changes what renders, then opens a PR.
 - **Reviewer** (secondary model, medium effort): inspects the PR, cleans up comments, adds its own tests, and merges or sends the PR back. The reviewer is Gemini so that reviews don't use the human's Claude usage. A planted-bug test in December 2026 found Gemini caught as many bugs as a Claude reviewer (9 of 9 each) at about twice the time, so keep it on Gemini. `setup-machine.sh` starts Antigravity in auto mode, so the reviewer runs without prompts, and installs a hook that blocks any merge or push into `main`: the reviewer merges only into feature branches. Auto mode still refuses the odd command it judges risky; the reviewer then stops and waits, so look at its terminal when a review takes over 10 minutes.
 
 ## The loop

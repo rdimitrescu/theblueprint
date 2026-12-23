@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run once per computer: installs the agent tools, fetches the pinned upstream skills,
-# links every skill for Claude and Gemini, and stores this machine's worker limit.
+# links every skill for Claude and Gemini, guards and auto-approves the Gemini reviewer,
+# and stores this machine's worker limit.
 #
 # Usage: ./setup-machine.sh [--max-workers N]   (default 6; a rerun keeps the last value)
 set -euo pipefail
@@ -22,7 +23,7 @@ max_workers=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --max-workers) max_workers="${2:?--max-workers needs a number}"; shift 2 ;;
-    -h|--help) sed -n '2,5p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -97,6 +98,24 @@ if command -v playwright-cli >/dev/null; then
   [ -f "$HOME/.agents/skills/playwright-cli/SKILL.md" ] \
     || (cd "$(mktemp -d)" && playwright-cli install --skills agents -g >/dev/null)
   link_skill playwright-cli "$HOME/.agents/skills/playwright-cli" keep-existing
+fi
+
+echo "== Gemini reviewer: merge guard, then auto mode"
+gemini_hooks="$HOME/.gemini/config/hooks.json"
+gemini_settings="$HOME/.gemini/antigravity-cli/settings.json"
+guard="$blueprint/templates/gemini/hooks/block-merge-to-main.sh"
+if command -v jq >/dev/null && [ -x "$guard" ]; then
+  mkdir -p "$(dirname "$gemini_hooks")" "$(dirname "$gemini_settings")"
+  [ -s "$gemini_hooks" ] || echo '{}' > "$gemini_hooks"
+  [ -s "$gemini_settings" ] || echo '{}' > "$gemini_settings"
+  jq --arg guard "$guard" \
+    '.theblueprint = {PreToolUse: [{matcher: "*", hooks: [{type: "command", command: $guard, timeout: 30}]}]}' \
+    "$gemini_hooks" > "$gemini_hooks.tmp" && mv "$gemini_hooks.tmp" "$gemini_hooks"
+  echo "ok       $gemini_hooks blocks merges and pushes to main"
+  jq '.agentMode = "auto"' "$gemini_settings" > "$gemini_settings.tmp" && mv "$gemini_settings.tmp" "$gemini_settings"
+  echo "ok       $gemini_settings starts every Antigravity session in auto mode"
+else
+  problems+=("install jq, then rerun to set up the Gemini merge guard and auto mode")
 fi
 
 echo "== Machine config"

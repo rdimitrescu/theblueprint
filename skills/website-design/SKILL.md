@@ -1,3 +1,12 @@
+---
+name: website-design
+description: Rules for building or changing a website or web UI (React, Vite, Tailwind, shadcn). Use when a task adds pages, components, styling or layout.
+---
+
+# Website design
+
+Pick components from [references/react-components.md](references/react-components.md): it lists the approved libraries, their install commands and the components already in use.
+
 Tech Stack: React 19, Typescript 6, Vite 8, Tailwind CSS v4
 
 Do not do the following things when making the website:

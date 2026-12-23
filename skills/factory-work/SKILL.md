@@ -22,10 +22,14 @@ Follow the `/tdd` skill at the test seams the ticket lists. The repo type in `AG
 
 Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `/website-design` skill.
 
+## See it work (UI tickets)
+
+When the ticket changes UI, green tests are not enough: start the app and use `/playwright-cli` to walk every acceptance step at 360, 768 and 1440 px, the same walk the reviewer does. Save the screenshots outside the repo, in `/tmp/ticket-<n>/`. Anything broken, cut off or unreadable is a bug: fix it, rerun `./check`, and walk again. Done when every step works at all three widths.
+
 ## Hand over
 
 1. Commit following `AGENTS.md`, rerun `./check` (its secret scan reads commits), then push the branch.
-2. Open a PR into the base branch from your dispatch. Its body starts with `Closes #<n>`.
+2. Open a PR into the base branch from your dispatch. Its body starts with `Closes #<n>`; on a UI ticket, list the screenshot paths below it.
 3. Label the ticket `in-review` and remove `in-progress`.
 4. Report `worker_done` with the PR number.
 

@@ -15,7 +15,7 @@ Before the first feature, the planner runs [`/factory-bootstrap`](../skills/fact
 The models come from the project's `factory.yml`.
 
 - **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts workers and reviewers, relays reviews, and opens the final PR. On production repos it then turns mistakes reviewers found on two or more tickets into `lint-rule` tickets for the next feature.
-- **Worker** (main model, medium effort): builds one ticket test-first until `./check` is green, then opens a PR.
+- **Worker** (main model, medium effort): builds one ticket test-first until `./check` is green, walks any UI change in a browser, then opens a PR.
 - **Reviewer** (secondary model, medium effort): inspects the PR, cleans up comments, adds its own tests, and merges or sends the PR back.
 
 ## The loop

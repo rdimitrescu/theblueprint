@@ -1,0 +1,873 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 80,
+   "y": 10,
+   "width": 739.1999999999999,
+   "height": 35.0,
+   "text": "AI software factory: one feature, end to end",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "human",
+   "type": "ellipse",
+   "x": 80,
+   "y": 80,
+   "width": 240,
+   "height": 90,
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "human-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "human-t",
+   "type": "text",
+   "x": 80,
+   "y": 102.5,
+   "width": 240,
+   "height": 45.0,
+   "text": "Human\n(talks only to planner)",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "containerId": "human",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "planner",
+   "type": "rectangle",
+   "x": 80,
+   "y": 240,
+   "width": 240,
+   "height": 100,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "id": "planner-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "planner-t",
+   "type": "text",
+   "x": 80,
+   "y": 256.25,
+   "width": 240,
+   "height": 67.5,
+   "text": "Planner / coordinator\nClaude Opus \u00b7 high\ngrilling, to-tickets",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "containerId": "planner",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "issues",
+   "type": "rectangle",
+   "x": 80,
+   "y": 420,
+   "width": 240,
+   "height": 100,
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "id": "issues-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "issues-t",
+   "type": "text",
+   "x": 80,
+   "y": 436.25,
+   "width": 240,
+   "height": 67.5,
+   "text": "GitHub issues\nlabels: <feature>, ready\nparent issue = spec",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "containerId": "issues",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "final",
+   "type": "rectangle",
+   "x": 80,
+   "y": 760,
+   "width": 240,
+   "height": 90,
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "id": "final-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "final-t",
+   "type": "text",
+   "x": 80,
+   "y": 782.5,
+   "width": 240,
+   "height": 45.0,
+   "text": "feature/<slug> \u2192 main\nhuman checks, then merges",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "containerId": "final",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "worker",
+   "type": "rectangle",
+   "x": 620,
+   "y": 240,
+   "width": 280,
+   "height": 100,
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "id": "worker-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "worker-t",
+   "type": "text",
+   "x": 620,
+   "y": 256.25,
+   "width": 280,
+   "height": 67.5,
+   "text": "Worker \u00d7N (max 6)\nClaude Opus \u00b7 medium\nfactory-work \u00b7 tdd",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "containerId": "worker",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "check",
+   "type": "diamond",
+   "x": 860,
+   "y": 520,
+   "width": 280,
+   "height": 160,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "check-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "check-t",
+   "type": "text",
+   "x": 860,
+   "y": 570.0,
+   "width": 280,
+   "height": 60.0,
+   "text": "auto checks\n./check: lint, types,\ntests, secrets",
+   "fontSize": 16,
+   "fontFamily": 5,
+   "containerId": "check",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "reviewer",
+   "type": "rectangle",
+   "x": 380,
+   "y": 540,
+   "width": 280,
+   "height": 120,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "id": "reviewer-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "reviewer-t",
+   "type": "text",
+   "x": 380,
+   "y": 555.0,
+   "width": 280,
+   "height": 90.0,
+   "text": "Reviewer\nGemini Neon \u00b7 medium\ninspect, clean comments,\nadd tests, rerun ./check",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "containerId": "reviewer",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "merged",
+   "type": "rectangle",
+   "x": 380,
+   "y": 760,
+   "width": 280,
+   "height": 90,
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "id": "merged-t",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "merged-t",
+   "type": "text",
+   "x": 380,
+   "y": 782.5,
+   "width": 280,
+   "height": 45.0,
+   "text": "merge into feature/<slug>\nclose issue",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "containerId": "merged",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "h-p",
+   "type": "arrow",
+   "x": 170,
+   "y": 174,
+   "width": 0,
+   "height": 62,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     62
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "h-p-l",
+   "type": "text",
+   "x": 29.599999999999994,
+   "y": 184,
+   "width": 134.4,
+   "height": 52.5,
+   "text": "feature idea,\nanswers,\napproves tickets",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "right"
+  },
+  {
+   "id": "p-h",
+   "type": "arrow",
+   "x": 230,
+   "y": 236,
+   "width": 0,
+   "height": 62,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -62
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "p-h-l",
+   "type": "text",
+   "x": 236,
+   "y": 184,
+   "width": 100.8,
+   "height": 52.5,
+   "text": "questions,\nticket list,\nescalations",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "p-i",
+   "type": "arrow",
+   "x": 200,
+   "y": 344,
+   "width": 0,
+   "height": 72,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     72
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "p-i-l",
+   "type": "text",
+   "x": 206,
+   "y": 362,
+   "width": 159.6,
+   "height": 17.5,
+   "text": "one issue per slice",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "p-w",
+   "type": "arrow",
+   "x": 324,
+   "y": 262,
+   "width": 292,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     292,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "p-w-l",
+   "type": "text",
+   "x": 400,
+   "y": 240,
+   "width": 142.79999999999998,
+   "height": 17.5,
+   "text": "dispatch a ticket",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "w-p",
+   "type": "arrow",
+   "x": 616,
+   "y": 316,
+   "width": 292,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -292,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed"
+  },
+  {
+   "id": "w-p-l",
+   "type": "text",
+   "x": 400,
+   "y": 292,
+   "width": 92.39999999999999,
+   "height": 17.5,
+   "text": "worker_done",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "w-c",
+   "type": "arrow",
+   "x": 860,
+   "y": 344,
+   "width": 140,
+   "height": 172,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     140,
+     172
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "w-c-l",
+   "type": "text",
+   "x": 946,
+   "y": 400,
+   "width": 92.39999999999999,
+   "height": 35.0,
+   "text": "commit,\nrun ./check",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "c-w",
+   "type": "arrow",
+   "x": 1144,
+   "y": 600,
+   "width": 276,
+   "height": 310,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     36,
+     -310
+    ],
+    [
+     -240,
+     -310
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "c-w-l",
+   "type": "text",
+   "x": 1186,
+   "y": 430,
+   "width": 58.8,
+   "height": 52.5,
+   "text": "red:\nfix and\nrerun",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#e03131",
+   "textAlign": "left"
+  },
+  {
+   "id": "c-r",
+   "type": "arrow",
+   "x": 856,
+   "y": 600,
+   "width": 192,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -192,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "c-r-l",
+   "type": "text",
+   "x": 680,
+   "y": 548,
+   "width": 126.0,
+   "height": 35.0,
+   "text": "green: PR open,\nreviewer starts",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "r-w",
+   "type": "arrow",
+   "x": 560,
+   "y": 536,
+   "width": 130,
+   "height": 192,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     130,
+     -192
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "r-w-l",
+   "type": "text",
+   "x": 366,
+   "y": 392,
+   "width": 184.79999999999998,
+   "height": 70.0,
+   "text": "changes requested:\nreview on the issue,\nplanner relays\n(3rd: escalate to you)",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#e03131",
+   "textAlign": "left"
+  },
+  {
+   "id": "r-m",
+   "type": "arrow",
+   "x": 520,
+   "y": 664,
+   "width": 0,
+   "height": 92,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     92
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid"
+  },
+  {
+   "id": "r-m-l",
+   "type": "text",
+   "x": 526,
+   "y": 690,
+   "width": 126.0,
+   "height": 35.0,
+   "text": "approved:\nreviewer merges",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "m-f",
+   "type": "arrow",
+   "x": 376,
+   "y": 805,
+   "width": 52,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -52,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed"
+  },
+  {
+   "id": "m-f-l",
+   "type": "text",
+   "x": 80,
+   "y": 862,
+   "width": 344.4,
+   "height": 17.5,
+   "text": "all tickets merged: planner opens this PR",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg-h",
+   "type": "text",
+   "x": 860,
+   "y": 740,
+   "width": 64.8,
+   "height": 22.5,
+   "text": "Legend",
+   "fontSize": 18,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg0",
+   "type": "rectangle",
+   "x": 860,
+   "y": 774,
+   "width": 30,
+   "height": 20,
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "leg0t",
+   "type": "text",
+   "x": 900,
+   "y": 775,
+   "width": 42.0,
+   "height": 17.5,
+   "text": "human",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg1",
+   "type": "rectangle",
+   "x": 860,
+   "y": 804,
+   "width": 30,
+   "height": 20,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "leg1t",
+   "type": "text",
+   "x": 900,
+   "y": 805,
+   "width": 218.4,
+   "height": 17.5,
+   "text": "planner (main model, high)",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg2",
+   "type": "rectangle",
+   "x": 860,
+   "y": 834,
+   "width": 30,
+   "height": 20,
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "leg2t",
+   "type": "text",
+   "x": 900,
+   "y": 835,
+   "width": 226.79999999999998,
+   "height": 17.5,
+   "text": "worker (main model, medium)",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg3",
+   "type": "rectangle",
+   "x": 860,
+   "y": 864,
+   "width": 30,
+   "height": 20,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "leg3t",
+   "type": "text",
+   "x": 900,
+   "y": 865,
+   "width": 218.4,
+   "height": 17.5,
+   "text": "reviewer (secondary model)",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg4",
+   "type": "rectangle",
+   "x": 860,
+   "y": 894,
+   "width": 30,
+   "height": 20,
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "leg4t",
+   "type": "text",
+   "x": 900,
+   "y": 895,
+   "width": 100.8,
+   "height": 17.5,
+   "text": "GitHub state",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg5",
+   "type": "rectangle",
+   "x": 860,
+   "y": 924,
+   "width": 30,
+   "height": 20,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "leg5t",
+   "type": "text",
+   "x": 900,
+   "y": 925,
+   "width": 33.6,
+   "height": 17.5,
+   "text": "gate",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg-a1",
+   "type": "text",
+   "x": 860,
+   "y": 960,
+   "width": 226.79999999999998,
+   "height": 17.5,
+   "text": "\u2500\u2500\u2500 flow    - - - async    ",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "left"
+  },
+  {
+   "id": "leg-a2",
+   "type": "text",
+   "x": 1050,
+   "y": 960,
+   "width": 126.0,
+   "height": 17.5,
+   "text": "\u2500\u2500\u2500 review loop",
+   "fontSize": 14,
+   "fontFamily": 5,
+   "strokeColor": "#e03131",
+   "textAlign": "left"
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

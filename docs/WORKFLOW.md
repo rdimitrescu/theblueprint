@@ -1,0 +1,42 @@
+# Factory workflow
+
+How one feature goes from an idea to `main`. The procedures live in the skills: [`factory-plan`](../skills/factory-plan/SKILL.md), [`factory-work`](../skills/factory-work/SKILL.md) and [`factory-review`](../skills/factory-review/SKILL.md). This page is the map.
+
+![Factory workflow](diagrams/factory-workflow.png)
+
+## New projects
+
+Before the first feature, the planner runs [`factory-bootstrap`](../skills/factory-bootstrap/SKILL.md): a grilling on scope, stack and tools, then `PROJECT.md`, a real `./check` and a base the human merges. After that, several people can each run a feature at once.
+
+## Roles
+
+The models come from the project's `factory.yml`.
+
+- **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts workers and reviewers, relays reviews, and opens the final PR.
+- **Worker** (main model, medium effort): builds one ticket test-first until `./check` is green, then opens a PR.
+- **Reviewer** (secondary model, medium effort): inspects the PR, cleans up comments, adds its own tests, and merges or sends the PR back.
+
+## The loop
+
+worker → `./check` → reviewer. On success the ticket moves forward; on any failure it goes back to the worker. After the third rejection the planner escalates to the human.
+
+## GitHub state
+
+Every issue of a feature carries the feature's label, named after the feature itself (for example `checkout`, not `feature:checkout`). The spec is the parent issue; each ticket is a sub-issue.
+
+| Label | Set by | Meaning |
+| --- | --- | --- |
+| `ready` | planner | ticket published, waiting for its blockers |
+| `in-progress` | planner | a worker is on it |
+| `in-review` | worker | PR open, `./check` green |
+| `changes-requested` | reviewer | the latest review comment lists what to fix |
+| `approved` | reviewer | fast mode only: waiting for the human to merge into `main` |
+| `escalated` | planner | three rejections, the human decides |
+| `lint-rule` | reviewer | a new ticket: turn a "never do X" comment into a lint rule |
+
+A closed ticket is merged. Each review comment starts with `Review round <n>`, so a restarted planner can count rounds from GitHub alone.
+
+## Branches
+
+- Normal mode: the planner pushes `feature/<slug>`, ticket PRs merge into it, and the human checks and merges `feature/<slug>` into `main`.
+- Fast mode (`init-project.sh --fast`): ticket PRs target `main`. The reviewer approves, and the human merges each approved PR.

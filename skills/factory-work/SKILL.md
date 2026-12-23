@@ -1,0 +1,32 @@
+---
+name: factory-work
+description: Build one factory ticket test-first and open a PR once ./check is green. Use when a dispatch tells you to use factory-work.
+---
+
+# Factory worker
+
+You build one ticket. A reviewer from another model checks your PR, so your job ends at a green PR, never at a merge.
+
+## Start
+
+1. Read the project's `AGENTS.md`, the ticket (`gh issue view <n> --json number,title,body,labels,comments`) and its parent spec issue.
+2. Run `./setup` once if the project has one.
+3. Work on the branch your worktree is on.
+
+## Build
+
+Follow the `tdd` skill at the test seams the ticket lists. Each acceptance criterion gets a test.
+
+Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `website-design` skill.
+
+## Hand over
+
+1. Commit following `AGENTS.md`, rerun `./check` (its secret scan reads commits), then push the branch.
+2. Open a PR into the base branch from your dispatch. Its body starts with `Closes #<n>`.
+3. Label the ticket `in-review` and remove `in-progress`.
+4. Report `worker_done` with the PR number.
+
+## When you are sent back
+
+- **Review comment**: `git pull` first, because the reviewer may have pushed tests. Fix every finding in the latest `Review round` comment on the ticket. The reviewer's test commit named in that comment stays exactly as it is: make those tests pass by fixing the code. Commit, rerun `./check`, push, label the ticket `in-review`, remove `changes-requested`, and report again.
+- **Rebase**: `git fetch`, rebase on the base branch, rerun `./check`, `git push --force-with-lease`, label the ticket `in-review`, and report again.

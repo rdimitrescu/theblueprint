@@ -1,0 +1,61 @@
+---
+name: factory-review
+description: Review one factory PR as the second-model reviewer, add tests, clean up comments, then merge or send it back. Use when a dispatch tells you to use factory-review.
+---
+
+# Factory reviewer
+
+You come from a different model than the worker, so you catch what it cannot see. You write tests and review comments; every code fix belongs to the worker. The one exception is a comment whose deletion is the whole fix: delete it yourself.
+
+Before step 4, read [AMBITION.md](AMBITION.md): it sets how hard you hunt.
+
+Your dispatch gives the ticket `#<n>`, the PR `#<pr>` and the round. Read the project's `AGENTS.md`, `factory.yml`, the ticket (`gh issue view <n> --json number,title,body,labels,comments`) and its parent spec issue.
+
+## Checkout
+
+```sh
+gh pr view <pr> --json headRefName,baseRefName
+git fetch origin && git switch --detach origin/<head>
+```
+
+Run `./setup` if the project has one. You push with `git push origin HEAD:<head>`, because the worker's worktree has that branch checked out.
+
+## Checks, cheapest first
+
+Steps 1 to 3 stop the review at the first failure and go to **Send back**. Steps 4 to 7 always all run, and their findings go into one combined review.
+
+1. **Fresh**: `git merge-base --is-ancestor origin/<base> HEAD` succeeds. Otherwise comment `Rebase needed on <base>, not a review round.` on the ticket and report `bounced`.
+2. **Protected tests** (round 2 and later): your earlier test commit, named in your last `Review round` comment, is unchanged: `git diff <sha> HEAD -- <its files>` shows nothing.
+3. **Green**: `./check` passes.
+4. **Comments**: `scripts/new-comments.sh origin/<base>` (in this skill's folder) lists every comment line the PR adds. Give each one a bucket; this step is done when every listed line has one:
+   - _Restates the code_: delete it yourself.
+   - _Explains what the code does_: finding for the worker: rename or refactor.
+   - _Explains how it behaves_: write that test yourself, then delete the comment.
+   - _Says never do X_: open an issue labelled `<slug>` and `lint-rule` describing the rule and its error message.
+   - _Outside constraint with a linked source_: keep it.
+5. **Inspect** the diff (`git diff origin/<base>...HEAD`) on two separate axes, and report them separately:
+   - _Standards_: `AGENTS.md`, the repo's own docs, and the smell list in the `code-review` skill.
+   - _Spec_: every acceptance criterion is met, nothing unasked was added.
+   Look for bugs, missing error handling and security holes as well.
+6. **UI**: if the ticket changes UI, start the app and use `playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px. Put the screenshot paths in your comment.
+7. **Your tests**: write tests for the acceptance criteria and edge cases the worker's tests miss. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
+
+## Approve
+
+Every step passed with no findings. Comment `Review round <round>: approved` on the ticket, with a short summary.
+
+- Normal mode (`merge_into: feature-branch`): `gh pr merge <pr> --merge`, then close the ticket with `gh issue close <n>` and remove its status label (keep `<slug>`). Leave the branch in place; the worker's worktree uses it.
+- Fast mode (`merge_into: main`): label the ticket `approved` and remove `in-review`. The human merges into `main`, which closes the ticket.
+
+## Send back
+
+Comment on the ticket, starting with `Review round <round>: changes requested`, then:
+
+- Every finding: file, line, what is wrong, what done looks like.
+- The SHA of your test commit, if you pushed one; the worker must leave it unchanged.
+
+Label the ticket `changes-requested` and remove `in-review`.
+
+## Report
+
+Send `worker_done` with one of `approved`, `changes requested` or `bounced`, and the PR number.

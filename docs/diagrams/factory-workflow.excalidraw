@@ -1,869 +1,1959 @@
 {
  "type": "excalidraw",
  "version": 2,
+ "source": "theblueprint",
  "elements": [
+  {
+   "id": "band-ship",
+   "type": "rectangle",
+   "x": 30,
+   "y": 1656.25,
+   "width": 1960,
+   "height": 360.5,
+   "backgroundColor": "transparent",
+   "strokeColor": "#868e96",
+   "strokeStyle": "dotted",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "band-review",
+   "type": "rectangle",
+   "x": 30,
+   "y": 1241.0,
+   "width": 1960,
+   "height": 393.25,
+   "backgroundColor": "transparent",
+   "strokeColor": "#868e96",
+   "strokeStyle": "dotted",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "band-build",
+   "type": "rectangle",
+   "x": 30,
+   "y": 682.5,
+   "width": 1960,
+   "height": 536.5,
+   "backgroundColor": "transparent",
+   "strokeColor": "#868e96",
+   "strokeStyle": "dotted",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "band-plan",
+   "type": "rectangle",
+   "x": 30,
+   "y": 310,
+   "width": 1960,
+   "height": 350.5,
+   "backgroundColor": "transparent",
+   "strokeColor": "#868e96",
+   "strokeStyle": "dotted",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "roundness": {
+    "type": 3
+   }
+  },
   {
    "id": "title",
    "type": "text",
-   "x": 80,
-   "y": 10,
-   "width": 739.1999999999999,
-   "height": 35.0,
-   "text": "AI software factory: one feature, end to end",
-   "fontSize": 28,
+   "x": 30,
+   "y": 24,
+   "width": 1800,
+   "height": 42.5,
+   "text": "AI software factory: how one feature goes from idea to main",
+   "fontSize": 34,
    "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "human",
-   "type": "ellipse",
-   "x": 80,
-   "y": 80,
-   "width": 240,
-   "height": 90,
-   "backgroundColor": "#e9ecef",
-   "fillStyle": "solid",
-   "strokeColor": "#1e1e1e",
-   "boundElements": [
-    {
-     "id": "human-t",
-     "type": "text"
-    }
-   ]
-  },
-  {
-   "id": "human-t",
-   "type": "text",
-   "x": 80,
-   "y": 102.5,
-   "width": 240,
-   "height": 45.0,
-   "text": "Human\n(talks only to planner)",
-   "fontSize": 18,
-   "fontFamily": 5,
-   "containerId": "human",
-   "textAlign": "center",
-   "verticalAlign": "middle",
+   "textAlign": "left",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "planner",
+   "id": "subtitle",
+   "type": "text",
+   "x": 30,
+   "y": 76,
+   "width": 1800,
+   "height": 21.25,
+   "text": "Read top to bottom. Each column is one agent; you only ever talk to the planner. Every ticket runs steps 3 to 6 in parallel with the others.",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#495057"
+  },
+  {
+   "id": "setup",
    "type": "rectangle",
-   "x": 80,
-   "y": 240,
-   "width": 240,
-   "height": 100,
-   "backgroundColor": "#a5d8ff",
+   "x": 170,
+   "y": 120,
+   "width": 1800,
+   "height": 81.75,
+   "backgroundColor": "#f8f9fa",
    "fillStyle": "solid",
-   "strokeColor": "#1e1e1e",
    "roundness": {
     "type": 3
    },
-   "boundElements": [
-    {
-     "id": "planner-t",
-     "type": "text"
-    }
-   ]
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
   },
   {
-   "id": "planner-t",
+   "id": "setup-t",
    "type": "text",
-   "x": 80,
-   "y": 256.25,
-   "width": 240,
-   "height": 67.5,
-   "text": "Planner / coordinator\n/factory-plan\n/grilling, /to-tickets",
-   "fontSize": 18,
+   "x": 170,
+   "y": 136,
+   "width": 1800,
+   "height": 25.0,
+   "text": "0 \u00b7 Set up once",
+   "fontSize": 20,
    "fontFamily": 5,
-   "containerId": "planner",
    "textAlign": "center",
-   "verticalAlign": "middle",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "setup-b",
+   "type": "text",
+   "x": 182,
+   "y": 167.0,
+   "width": 1776,
+   "height": 18.75,
+   "text": "./setup-machine.sh per computer: tools, skills, Gemini auto mode and its merge guard. ./init-project.sh per repo: rules, ./check, labels, and the question: prototype or production?",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "lane-human",
+   "type": "rectangle",
+   "x": 170,
+   "y": 252,
+   "width": 280,
+   "height": 36,
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-human-t",
+   "type": "text",
+   "x": 170,
+   "y": 260,
+   "width": 280,
+   "height": 21.25,
+   "text": "Human (you)",
+   "fontSize": 17,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-planner",
+   "type": "rectangle",
+   "x": 550,
+   "y": 252,
+   "width": 280,
+   "height": 36,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-planner-t",
+   "type": "text",
+   "x": 550,
+   "y": 260,
+   "width": 280,
+   "height": 21.25,
+   "text": "Planner \u00b7 Claude Opus, high",
+   "fontSize": 17,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-worker",
+   "type": "rectangle",
+   "x": 930,
+   "y": 252,
+   "width": 280,
+   "height": 36,
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-worker-t",
+   "type": "text",
+   "x": 930,
+   "y": 260,
+   "width": 280,
+   "height": 21.25,
+   "text": "Worker \u00d7N \u00b7 Claude Opus, medium",
+   "fontSize": 17,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-reviewer",
+   "type": "rectangle",
+   "x": 1310,
+   "y": 252,
+   "width": 280,
+   "height": 36,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-reviewer-t",
+   "type": "text",
+   "x": 1310,
+   "y": 260,
+   "width": 280,
+   "height": 21.25,
+   "text": "Reviewer \u00b7 Gemini, medium",
+   "fontSize": 17,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-github",
+   "type": "rectangle",
+   "x": 1690,
+   "y": 252,
+   "width": 280,
+   "height": 36,
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-github-t",
+   "type": "text",
+   "x": 1690,
+   "y": 260,
+   "width": 280,
+   "height": 21.25,
+   "text": "GitHub (the shared state)",
+   "fontSize": 17,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "idea",
+   "type": "rectangle",
+   "x": 170,
+   "y": 344,
+   "width": 280,
+   "height": 100.5,
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "idea-t",
+   "type": "text",
+   "x": 170,
+   "y": 360,
+   "width": 280,
+   "height": 25.0,
+   "text": "Describe the feature",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "idea-b",
+   "type": "text",
+   "x": 182,
+   "y": 391.0,
+   "width": 256,
+   "height": 37.5,
+   "text": "Answer the planner's questions,\nthen approve the ticket list.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "grill",
+   "type": "rectangle",
+   "x": 550,
+   "y": 344,
+   "width": 280,
+   "height": 119.25,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "grill-t",
+   "type": "text",
+   "x": 550,
+   "y": 360,
+   "width": 280,
+   "height": 25.0,
+   "text": "1 \u00b7 Grill and write the spec",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "grill-b",
+   "type": "text",
+   "x": 562,
+   "y": 391.0,
+   "width": 256,
+   "height": 56.25,
+   "text": "/grilling: asks until nothing\nis assumed. The spec becomes\nthe parent issue.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "tickets",
+   "type": "rectangle",
+   "x": 550,
+   "y": 507.25,
+   "width": 280,
+   "height": 119.25,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "tickets-t",
+   "type": "text",
+   "x": 550,
+   "y": 523.25,
+   "width": 280,
+   "height": 25.0,
+   "text": "2 \u00b7 Cut tickets",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "tickets-b",
+   "type": "text",
+   "x": 562,
+   "y": 554.25,
+   "width": 256,
+   "height": 56.25,
+   "text": "/to-tickets: thin slices that\neach work end to end, with\nblocked-by links.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
    "id": "issues",
    "type": "rectangle",
-   "x": 80,
-   "y": 420,
-   "width": 240,
-   "height": 100,
+   "x": 1690,
+   "y": 507.25,
+   "width": 280,
+   "height": 100.5,
    "backgroundColor": "#ffec99",
    "fillStyle": "solid",
-   "strokeColor": "#1e1e1e",
    "roundness": {
     "type": 3
    },
-   "boundElements": [
-    {
-     "id": "issues-t",
-     "type": "text"
-    }
-   ]
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
   },
   {
    "id": "issues-t",
    "type": "text",
-   "x": 80,
-   "y": 436.25,
-   "width": 240,
-   "height": 67.5,
-   "text": "GitHub issues\nlabels: <feature>, ready\nparent issue = spec",
-   "fontSize": 18,
+   "x": 1690,
+   "y": 523.25,
+   "width": 280,
+   "height": 25.0,
+   "text": "Issues",
+   "fontSize": 20,
    "fontFamily": 5,
-   "containerId": "issues",
    "textAlign": "center",
-   "verticalAlign": "middle",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "final",
-   "type": "rectangle",
-   "x": 80,
-   "y": 760,
-   "width": 240,
-   "height": 90,
-   "backgroundColor": "#ffec99",
-   "fillStyle": "solid",
+   "id": "issues-b",
+   "type": "text",
+   "x": 1702,
+   "y": 554.25,
+   "width": 256,
+   "height": 37.5,
+   "text": "Parent issue = spec. One issue\nper ticket, labelled ready.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "a-idea",
+   "type": "arrow",
+   "x": 454,
+   "y": 380.25,
+   "width": 92,
+   "height": 9.375,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     92,
+     9.375
+    ]
+   ],
+   "endArrowhead": "arrow",
    "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-idea-l",
+   "type": "text",
+   "x": 464,
+   "y": 338.25,
+   "width": 80,
+   "height": 35.0,
+   "text": "idea,\nanswers",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-ask",
+   "type": "arrow",
+   "x": 546,
+   "y": 419.625,
+   "width": 92,
+   "height": 9.375,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     -92,
+     -9.375
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-ask-l",
+   "type": "text",
+   "x": 464,
+   "y": 416.25,
+   "width": 80,
+   "height": 35.0,
+   "text": "questions,\ntickets",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-cut",
+   "type": "arrow",
+   "x": 690.0,
+   "y": 467.25,
+   "width": 0.0,
+   "height": 36.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     36.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-open",
+   "type": "arrow",
+   "x": 834,
+   "y": 566.875,
+   "width": 852,
+   "height": 9.375,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     852,
+     -9.375
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-open-l",
+   "type": "text",
+   "x": 850,
+   "y": 542.875,
+   "width": 200,
+   "height": 17.5,
+   "text": "opens the issues",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "band-plan-l",
+   "type": "text",
+   "x": 44,
+   "y": 326,
+   "width": 110,
+   "height": 55.0,
+   "text": "1\nPLAN",
+   "fontSize": 22,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#868e96"
+  },
+  {
+   "id": "dispatch",
+   "type": "rectangle",
+   "x": 550,
+   "y": 716.5,
+   "width": 280,
+   "height": 119.25,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
    "roundness": {
     "type": 3
    },
-   "boundElements": [
-    {
-     "id": "final-t",
-     "type": "text"
-    }
-   ]
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
   },
   {
-   "id": "final-t",
+   "id": "dispatch-t",
    "type": "text",
-   "x": 80,
-   "y": 782.5,
-   "width": 240,
-   "height": 45.0,
-   "text": "feature/<slug> \u2192 main\nhuman checks, then merges",
-   "fontSize": 18,
+   "x": 550,
+   "y": 732.5,
+   "width": 280,
+   "height": 25.0,
+   "text": "3 \u00b7 Dispatch",
+   "fontSize": 20,
    "fontFamily": 5,
-   "containerId": "final",
    "textAlign": "center",
-   "verticalAlign": "middle",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "worker",
+   "id": "dispatch-b",
+   "type": "text",
+   "x": 562,
+   "y": 763.5,
+   "width": 256,
+   "height": 56.25,
+   "text": "One worker per ready ticket, up\nto 6 at once, each in its own\nOrca workspace and branch.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "build",
    "type": "rectangle",
-   "x": 620,
-   "y": 240,
+   "x": 930,
+   "y": 716.5,
    "width": 280,
-   "height": 100,
+   "height": 119.25,
    "backgroundColor": "#b2f2bb",
    "fillStyle": "solid",
-   "strokeColor": "#1e1e1e",
    "roundness": {
     "type": 3
    },
-   "boundElements": [
-    {
-     "id": "worker-t",
-     "type": "text"
-    }
-   ]
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
   },
   {
-   "id": "worker-t",
+   "id": "build-t",
    "type": "text",
-   "x": 620,
-   "y": 267.5,
+   "x": 930,
+   "y": 732.5,
    "width": 280,
-   "height": 45.0,
-   "text": "Worker \u00d7N (max 6)\n/factory-work \u00b7 /tdd",
-   "fontSize": 18,
+   "height": 25.0,
+   "text": "4 \u00b7 Build test-first",
+   "fontSize": 20,
    "fontFamily": 5,
-   "containerId": "worker",
    "textAlign": "center",
-   "verticalAlign": "middle",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "build-b",
+   "type": "text",
+   "x": 942,
+   "y": 763.5,
+   "width": 256,
+   "height": 56.25,
+   "text": "/tdd: write a failing test,\nmake it pass, refactor. Repeat\nper behaviour.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
    "id": "check",
    "type": "diamond",
-   "x": 860,
-   "y": 520,
+   "x": 930,
+   "y": 875.75,
    "width": 280,
-   "height": 160,
+   "height": 150,
    "backgroundColor": "#ffc9c9",
    "fillStyle": "solid",
    "strokeColor": "#1e1e1e",
-   "boundElements": [
-    {
-     "id": "check-t",
-     "type": "text"
-    }
-   ]
+   "strokeWidth": 2
   },
   {
    "id": "check-t",
    "type": "text",
-   "x": 860,
-   "y": 570.0,
+   "x": 930,
+   "y": 924.75,
    "width": 280,
-   "height": 60.0,
-   "text": "auto checks\n./check: lint, types,\ntests, secrets",
-   "fontSize": 16,
+   "height": 23.75,
+   "text": "./check green?",
+   "fontSize": 19,
    "fontFamily": 5,
-   "containerId": "check",
    "textAlign": "center",
-   "verticalAlign": "middle",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "reviewer",
-   "type": "rectangle",
-   "x": 380,
-   "y": 540,
+   "id": "check-b",
+   "type": "text",
+   "x": 930,
+   "y": 952.75,
    "width": 280,
-   "height": 120,
-   "backgroundColor": "#d0bfff",
+   "height": 32.5,
+   "text": "lint \u00b7 types \u00b7 format \u00b7 tests\nbuild \u00b7 secret scan",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "pr",
+   "type": "rectangle",
+   "x": 930,
+   "y": 1065.75,
+   "width": 280,
+   "height": 119.25,
+   "backgroundColor": "#b2f2bb",
    "fillStyle": "solid",
-   "strokeColor": "#1e1e1e",
    "roundness": {
     "type": 3
    },
-   "boundElements": [
-    {
-     "id": "reviewer-t",
-     "type": "text"
-    }
-   ]
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
   },
   {
-   "id": "reviewer-t",
+   "id": "pr-t",
    "type": "text",
-   "x": 380,
-   "y": 566.25,
+   "x": 930,
+   "y": 1081.75,
    "width": 280,
-   "height": 67.5,
-   "text": "Reviewer \u00b7 /factory-review\ninspect, clean comments,\nadd tests, rerun ./check",
-   "fontSize": 18,
+   "height": 25.0,
+   "text": "5 \u00b7 See it work, open PR",
+   "fontSize": 20,
    "fontFamily": 5,
-   "containerId": "reviewer",
    "textAlign": "center",
-   "verticalAlign": "middle",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "pr-b",
+   "type": "text",
+   "x": 942,
+   "y": 1112.75,
+   "width": 256,
+   "height": 56.25,
+   "text": "Browser walk only if the diff\nchanges what renders. PR into\nfeature/<slug>.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "pull",
+   "type": "rectangle",
+   "x": 1690,
+   "y": 1065.75,
+   "width": 280,
+   "height": 100.5,
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "pull-t",
+   "type": "text",
+   "x": 1690,
+   "y": 1081.75,
+   "width": 280,
+   "height": 25.0,
+   "text": "Pull request",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "pull-b",
+   "type": "text",
+   "x": 1702,
+   "y": 1112.75,
+   "width": 256,
+   "height": 37.5,
+   "text": "Into feature/<slug>, labelled\nin-review.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "a-dispatch",
+   "type": "arrow",
+   "x": 690.0,
+   "y": 630.5,
+   "width": 0.0,
+   "height": 82.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     82.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-start",
+   "type": "arrow",
+   "x": 834,
+   "y": 776.125,
+   "width": 92,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     92,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-start-l",
+   "type": "text",
+   "x": 844,
+   "y": 752.125,
+   "width": 80,
+   "height": 17.5,
+   "text": "one ticket",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-check",
+   "type": "arrow",
+   "x": 1070.0,
+   "y": 839.75,
+   "width": 0.0,
+   "height": 32.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     32.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-red",
+   "type": "arrow",
+   "x": 1214,
+   "y": 950.75,
+   "width": 36,
+   "height": 174.625,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     36,
+     0.0
+    ],
+    [
+     36,
+     -174.625
+    ],
+    [
+     0,
+     -174.625
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-red-l",
+   "type": "text",
+   "x": 1258,
+   "y": 845.4375,
+   "width": 200,
+   "height": 35.0,
+   "text": "red: fix\nand rerun",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e03131"
+  },
+  {
+   "id": "a-green",
+   "type": "arrow",
+   "x": 1070.0,
+   "y": 1029.75,
+   "width": 0.0,
+   "height": 32.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     32.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-green-l",
+   "type": "text",
+   "x": 1078.0,
+   "y": 1033.75,
+   "width": 200,
+   "height": 17.5,
+   "text": "green",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-pr",
+   "type": "arrow",
+   "x": 1214,
+   "y": 1125.375,
+   "width": 472,
+   "height": 9.375,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     472,
+     -9.375
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-pr-l",
+   "type": "text",
+   "x": 1230,
+   "y": 1101.375,
+   "width": 200,
+   "height": 17.5,
+   "text": "pushes, opens PR",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "band-build-l",
+   "type": "text",
+   "x": 44,
+   "y": 698.5,
+   "width": 110,
+   "height": 55.0,
+   "text": "2\nBUILD",
+   "fontSize": 22,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#868e96"
+  },
+  {
+   "id": "fresh",
+   "type": "diamond",
+   "x": 1310,
+   "y": 1275.0,
+   "width": 280,
+   "height": 140,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "fresh-t",
+   "type": "text",
+   "x": 1310,
+   "y": 1319.0,
+   "width": 280,
+   "height": 23.75,
+   "text": "Fresh and green?",
+   "fontSize": 19,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "fresh-b",
+   "type": "text",
+   "x": 1310,
+   "y": 1347.0,
+   "width": 280,
+   "height": 32.5,
+   "text": "branch up to date with base\n./check passes",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "review",
+   "type": "rectangle",
+   "x": 1310,
+   "y": 1459.0,
+   "width": 280,
+   "height": 119.25,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "review-t",
+   "type": "text",
+   "x": 1310,
+   "y": 1475.0,
+   "width": 280,
+   "height": 25.0,
+   "text": "6 \u00b7 Review",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "review-b",
+   "type": "text",
+   "x": 1322,
+   "y": 1506.0,
+   "width": 256,
+   "height": 56.25,
+   "text": "Comments, standards, spec, UI\nwalk if it renders. Adds its\nown tests, reruns ./check.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
    "id": "merged",
    "type": "rectangle",
-   "x": 380,
-   "y": 760,
+   "x": 1690,
+   "y": 1459.0,
    "width": 280,
-   "height": 90,
+   "height": 119.25,
    "backgroundColor": "#ffec99",
    "fillStyle": "solid",
-   "strokeColor": "#1e1e1e",
    "roundness": {
     "type": 3
    },
-   "boundElements": [
-    {
-     "id": "merged-t",
-     "type": "text"
-    }
-   ]
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
   },
   {
    "id": "merged-t",
    "type": "text",
-   "x": 380,
-   "y": 782.5,
+   "x": 1690,
+   "y": 1475.0,
    "width": 280,
-   "height": 45.0,
-   "text": "merge into feature/<slug>\nclose issue",
-   "fontSize": 18,
+   "height": 25.0,
+   "text": "Merged",
+   "fontSize": 20,
    "fontFamily": 5,
-   "containerId": "merged",
    "textAlign": "center",
-   "verticalAlign": "middle",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "h-p",
-   "type": "arrow",
-   "x": 170,
-   "y": 174,
-   "width": 0,
-   "height": 62,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     62
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "h-p-l",
+   "id": "merged-b",
    "type": "text",
-   "x": 29.599999999999994,
-   "y": 184,
-   "width": 134.4,
-   "height": 52.5,
-   "text": "feature idea,\nanswers,\napproves tickets",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "right"
+   "x": 1702,
+   "y": 1506.0,
+   "width": 256,
+   "height": 56.25,
+   "text": "Reviewer merges into\nfeature/<slug> and closes the\nissue.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
-   "id": "p-h",
-   "type": "arrow",
-   "x": 230,
-   "y": 236,
-   "width": 0,
-   "height": 62,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     -62
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "p-h-l",
-   "type": "text",
-   "x": 236,
-   "y": 184,
-   "width": 100.8,
-   "height": 52.5,
-   "text": "questions,\nticket list,\nescalations",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "p-i",
-   "type": "arrow",
-   "x": 200,
-   "y": 344,
-   "width": 0,
-   "height": 72,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     72
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "p-i-l",
-   "type": "text",
-   "x": 206,
-   "y": 362,
-   "width": 159.6,
-   "height": 17.5,
-   "text": "one issue per slice",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "p-w",
-   "type": "arrow",
-   "x": 324,
-   "y": 262,
-   "width": 292,
-   "height": 0,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     292,
-     0
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "p-w-l",
-   "type": "text",
-   "x": 400,
-   "y": 240,
-   "width": 142.79999999999998,
-   "height": 17.5,
-   "text": "dispatch a ticket",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "w-p",
-   "type": "arrow",
-   "x": 616,
-   "y": 316,
-   "width": 292,
-   "height": 0,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     -292,
-     0
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "dashed"
-  },
-  {
-   "id": "w-p-l",
-   "type": "text",
-   "x": 400,
-   "y": 292,
-   "width": 92.39999999999999,
-   "height": 17.5,
-   "text": "worker_done",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "w-c",
-   "type": "arrow",
-   "x": 860,
-   "y": 344,
-   "width": 140,
-   "height": 172,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     140,
-     172
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "w-c-l",
-   "type": "text",
-   "x": 946,
-   "y": 400,
-   "width": 92.39999999999999,
-   "height": 35.0,
-   "text": "commit,\nrun ./check",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "c-w",
-   "type": "arrow",
-   "x": 1144,
-   "y": 600,
-   "width": 276,
-   "height": 310,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     36,
-     0
-    ],
-    [
-     36,
-     -310
-    ],
-    [
-     -240,
-     -310
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#e03131",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "c-w-l",
-   "type": "text",
-   "x": 1186,
-   "y": 430,
-   "width": 58.8,
-   "height": 52.5,
-   "text": "red:\nfix and\nrerun",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#e03131",
-   "textAlign": "left"
-  },
-  {
-   "id": "c-r",
-   "type": "arrow",
-   "x": 856,
-   "y": 600,
-   "width": 192,
-   "height": 0,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     -192,
-     0
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "c-r-l",
-   "type": "text",
-   "x": 680,
-   "y": 548,
-   "width": 126.0,
-   "height": 35.0,
-   "text": "green: PR open,\nreviewer starts",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "r-w",
-   "type": "arrow",
-   "x": 560,
-   "y": 536,
-   "width": 130,
-   "height": 192,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     130,
-     -192
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#e03131",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "r-w-l",
-   "type": "text",
-   "x": 366,
-   "y": 392,
-   "width": 184.79999999999998,
-   "height": 70.0,
-   "text": "changes requested:\nreview on the issue,\nplanner relays\n(3rd: escalate to you)",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#e03131",
-   "textAlign": "left"
-  },
-  {
-   "id": "r-m",
-   "type": "arrow",
-   "x": 520,
-   "y": 664,
-   "width": 0,
-   "height": 92,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     92
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "solid"
-  },
-  {
-   "id": "r-m-l",
-   "type": "text",
-   "x": 526,
-   "y": 690,
-   "width": 126.0,
-   "height": 35.0,
-   "text": "approved:\nreviewer merges",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "m-f",
-   "type": "arrow",
-   "x": 376,
-   "y": 805,
-   "width": 52,
-   "height": 0,
-   "points": [
-    [
-     0,
-     0
-    ],
-    [
-     -52,
-     0
-    ]
-   ],
-   "endArrowhead": "arrow",
-   "strokeColor": "#1e1e1e",
-   "strokeWidth": 2,
-   "strokeStyle": "dashed"
-  },
-  {
-   "id": "m-f-l",
-   "type": "text",
-   "x": 80,
-   "y": 862,
-   "width": 344.4,
-   "height": 17.5,
-   "text": "all tickets merged: planner opens this PR",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "leg-h",
-   "type": "text",
-   "x": 860,
-   "y": 740,
-   "width": 64.8,
-   "height": 22.5,
-   "text": "Legend",
-   "fontSize": 18,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "leg0",
+   "id": "relay",
    "type": "rectangle",
-   "x": 860,
-   "y": 774,
-   "width": 30,
-   "height": 20,
-   "backgroundColor": "#e9ecef",
-   "fillStyle": "solid",
-   "strokeColor": "#1e1e1e"
-  },
-  {
-   "id": "leg0t",
-   "type": "text",
-   "x": 900,
-   "y": 775,
-   "width": 42.0,
-   "height": 17.5,
-   "text": "human",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
-  },
-  {
-   "id": "leg1",
-   "type": "rectangle",
-   "x": 860,
-   "y": 804,
-   "width": 30,
-   "height": 20,
+   "x": 550,
+   "y": 1459.0,
+   "width": 280,
+   "height": 119.25,
    "backgroundColor": "#a5d8ff",
    "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "relay-t",
+   "type": "text",
+   "x": 550,
+   "y": 1475.0,
+   "width": 280,
+   "height": 25.0,
+   "text": "Relay",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "leg1t",
+   "id": "relay-b",
    "type": "text",
-   "x": 900,
-   "y": 805,
-   "width": 218.4,
-   "height": 17.5,
-   "text": "planner (main model, high)",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
+   "x": 562,
+   "y": 1506.0,
+   "width": 256,
+   "height": 56.25,
+   "text": "Sends the findings to the same\nworker. Closes finished\nworkspaces.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
-   "id": "leg2",
+   "id": "escalate",
    "type": "rectangle",
-   "x": 860,
-   "y": 834,
-   "width": 30,
-   "height": 20,
-   "backgroundColor": "#b2f2bb",
+   "x": 170,
+   "y": 1459.0,
+   "width": 280,
+   "height": 100.5,
+   "backgroundColor": "#e9ecef",
    "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "escalate-t",
+   "type": "text",
+   "x": 170,
+   "y": 1475.0,
+   "width": 280,
+   "height": 25.0,
+   "text": "Escalation",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "leg2t",
+   "id": "escalate-b",
    "type": "text",
-   "x": 900,
-   "y": 835,
-   "width": 226.79999999999998,
-   "height": 17.5,
-   "text": "worker (main model, medium)",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
+   "x": 182,
+   "y": 1506.0,
+   "width": 256,
+   "height": 37.5,
+   "text": "Only if a ticket fails review 3\ntimes: you decide.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
-   "id": "leg3",
+   "id": "a-reviewer",
+   "type": "arrow",
+   "x": 1830.0,
+   "y": 1170.25,
+   "width": 236.0,
+   "height": 174.75,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     174.75
+    ],
+    [
+     -236.0,
+     174.75
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-reviewer-l",
+   "type": "text",
+   "x": 1838.0,
+   "y": 1255.0,
+   "width": 140,
+   "height": 35.0,
+   "text": "planner starts\na reviewer",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-stale",
+   "type": "arrow",
+   "x": 1306,
+   "y": 1345.0,
+   "width": 196.0,
+   "height": 156.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     -196.0,
+     0.0
+    ],
+    [
+     -196.0,
+     -156.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1
+  },
+  {
+   "id": "a-stale-l",
+   "type": "text",
+   "x": 1118.0,
+   "y": 1353.0,
+   "width": 220,
+   "height": 35.0,
+   "text": "stale: worker rebases,\nthen a light re-review",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e03131"
+  },
+  {
+   "id": "a-review",
+   "type": "arrow",
+   "x": 1450.0,
+   "y": 1419.0,
+   "width": 0.0,
+   "height": 36.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     36.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-review-l",
+   "type": "text",
+   "x": 1458.0,
+   "y": 1425.0,
+   "width": 40,
+   "height": 17.5,
+   "text": "yes",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-merge",
+   "type": "arrow",
+   "x": 1594,
+   "y": 1518.625,
+   "width": 92,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     92,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-merge-l",
+   "type": "text",
+   "x": 1604,
+   "y": 1494.625,
+   "width": 80,
+   "height": 17.5,
+   "text": "approved",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-changes",
+   "type": "arrow",
+   "x": 1306,
+   "y": 1518.625,
+   "width": 472,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     -472,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-changes-l",
+   "type": "text",
+   "x": 990,
+   "y": 1494.625,
+   "width": 200,
+   "height": 17.5,
+   "text": "changes requested",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e03131"
+  },
+  {
+   "id": "a-again",
+   "type": "arrow",
+   "x": 690.0,
+   "y": 1455.0,
+   "width": 0.0,
+   "height": 615.25,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -615.25
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-again-l",
+   "type": "text",
+   "x": 698.0,
+   "y": 875.75,
+   "width": 200,
+   "height": 35.0,
+   "text": "back to the\nsame worker",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e03131"
+  },
+  {
+   "id": "a-escalate",
+   "type": "arrow",
+   "x": 546,
+   "y": 1518.625,
+   "width": 92,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     -92,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1
+  },
+  {
+   "id": "a-escalate-l",
+   "type": "text",
+   "x": 464,
+   "y": 1494.625,
+   "width": 80,
+   "height": 17.5,
+   "text": "3rd round",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e03131"
+  },
+  {
+   "id": "band-review-l",
+   "type": "text",
+   "x": 44,
+   "y": 1257.0,
+   "width": 110,
+   "height": 55.0,
+   "text": "3\nREVIEW",
+   "fontSize": 22,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#868e96"
+  },
+  {
+   "id": "feature-pr",
    "type": "rectangle",
-   "x": 860,
-   "y": 864,
-   "width": 30,
-   "height": 20,
-   "backgroundColor": "#d0bfff",
+   "x": 550,
+   "y": 1690.25,
+   "width": 280,
+   "height": 119.25,
+   "backgroundColor": "#a5d8ff",
    "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "feature-pr-t",
+   "type": "text",
+   "x": 550,
+   "y": 1706.25,
+   "width": 280,
+   "height": 25.0,
+   "text": "7 \u00b7 Feature PR",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "leg3t",
+   "id": "feature-pr-b",
    "type": "text",
-   "x": 900,
-   "y": 865,
-   "width": 285.59999999999997,
-   "height": 17.5,
-   "text": "reviewer (secondary model, medium)",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
+   "x": 562,
+   "y": 1737.25,
+   "width": 256,
+   "height": 56.25,
+   "text": "When every ticket is merged:\none PR from feature/<slug> into\nmain.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
-   "id": "leg4",
+   "id": "human-merge",
    "type": "rectangle",
-   "x": 860,
-   "y": 894,
-   "width": 30,
-   "height": 20,
+   "x": 170,
+   "y": 1690.25,
+   "width": 280,
+   "height": 100.5,
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "human-merge-t",
+   "type": "text",
+   "x": 170,
+   "y": 1706.25,
+   "width": 280,
+   "height": 25.0,
+   "text": "Check and merge",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "human-merge-b",
+   "type": "text",
+   "x": 182,
+   "y": 1737.25,
+   "width": 256,
+   "height": 37.5,
+   "text": "You test the feature and merge\nit. The only merge into main.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "main",
+   "type": "rectangle",
+   "x": 1690,
+   "y": 1690.25,
+   "width": 280,
+   "height": 81.75,
    "backgroundColor": "#ffec99",
    "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "main-t",
+   "type": "text",
+   "x": 1690,
+   "y": 1706.25,
+   "width": 280,
+   "height": 25.0,
+   "text": "main",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "leg4t",
+   "id": "main-b",
    "type": "text",
-   "x": 900,
-   "y": 895,
-   "width": 100.8,
-   "height": 17.5,
-   "text": "GitHub state",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
+   "x": 1702,
+   "y": 1737.25,
+   "width": 256,
+   "height": 18.75,
+   "text": "Updated only by you.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
-   "id": "leg5",
+   "id": "learn",
    "type": "rectangle",
-   "x": 860,
-   "y": 924,
-   "width": 30,
-   "height": 20,
-   "backgroundColor": "#ffc9c9",
+   "x": 550,
+   "y": 1853.5,
+   "width": 280,
+   "height": 119.25,
+   "backgroundColor": "#a5d8ff",
    "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "learn-t",
+   "type": "text",
+   "x": 550,
+   "y": 1869.5,
+   "width": 280,
+   "height": 25.0,
+   "text": "8 \u00b7 Learn (production)",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
    "strokeColor": "#1e1e1e"
   },
   {
-   "id": "leg5t",
+   "id": "learn-b",
    "type": "text",
-   "x": 900,
-   "y": 925,
-   "width": 33.6,
-   "height": 17.5,
-   "text": "gate",
-   "fontSize": 14,
-   "fontFamily": 5,
-   "strokeColor": "#1e1e1e",
-   "textAlign": "left"
+   "x": 562,
+   "y": 1900.5,
+   "width": 256,
+   "height": 56.25,
+   "text": "Mistakes reviewers flagged on\n2+ tickets become lint-rule\nissues.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   },
   {
-   "id": "leg-a1",
-   "type": "text",
-   "x": 860,
-   "y": 960,
-   "width": 226.79999999999998,
-   "height": 17.5,
-   "text": "\u2500\u2500\u2500 flow    - - - async    ",
-   "fontSize": 14,
-   "fontFamily": 5,
+   "id": "a-all",
+   "type": "arrow",
+   "x": 1830.0,
+   "y": 1582.25,
+   "width": 996.0,
+   "height": 167.625,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     32.0
+    ],
+    [
+     -950.0,
+     32.0
+    ],
+    [
+     -950.0,
+     167.625
+    ],
+    [
+     -996.0,
+     167.625
+    ]
+   ],
+   "endArrowhead": "arrow",
    "strokeColor": "#1e1e1e",
-   "textAlign": "left"
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
   },
   {
-   "id": "leg-a2",
+   "id": "a-all-l",
    "type": "text",
-   "x": 1050,
-   "y": 960,
-   "width": 126.0,
+   "x": 1330,
+   "y": 1592.25,
+   "width": 200,
    "height": 17.5,
-   "text": "\u2500\u2500\u2500 review loop",
+   "text": "all tickets merged",
    "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-ready",
+   "type": "arrow",
+   "x": 546,
+   "y": 1749.875,
+   "width": 92,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     -92,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-ready-l",
+   "type": "text",
+   "x": 464,
+   "y": 1757.875,
+   "width": 80,
+   "height": 35.0,
+   "text": "ready\nfor you",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-learn",
+   "type": "arrow",
+   "x": 690.0,
+   "y": 1813.5,
+   "width": 0.0,
+   "height": 36.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     36.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#868e96",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 1
+  },
+  {
+   "id": "a-main",
+   "type": "arrow",
+   "x": 310.0,
+   "y": 1794.75,
+   "width": 1520.0,
+   "height": 220.75,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     202.0
+    ],
+    [
+     1520.0,
+     202.0
+    ],
+    [
+     1520.0,
+     -18.75
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1
+  },
+  {
+   "id": "a-main-l",
+   "type": "text",
+   "x": 940,
+   "y": 1974.75,
+   "width": 300,
+   "height": 17.5,
+   "text": "you merge feature/<slug> into main",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "band-ship-l",
+   "type": "text",
+   "x": 44,
+   "y": 1672.25,
+   "width": 110,
+   "height": 55.0,
+   "text": "4\nSHIP",
+   "fontSize": 22,
    "fontFamily": 5,
-   "strokeColor": "#e03131",
-   "textAlign": "left"
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#868e96"
+  },
+  {
+   "id": "rails",
+   "type": "rectangle",
+   "x": 170,
+   "y": 2046.75,
+   "width": 880.0,
+   "height": 100.5,
+   "backgroundColor": "#f8f9fa",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "rails-t",
+   "type": "text",
+   "x": 170,
+   "y": 2062.75,
+   "width": 880.0,
+   "height": 25.0,
+   "text": "Safety rails",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "rails-b",
+   "type": "text",
+   "x": 182,
+   "y": 2093.75,
+   "width": 856.0,
+   "height": 37.5,
+   "text": "Claude agents ask you before any merge or push to main. Gemini is blocked from merging into main by a\nhook. Reviewers merge only into feature/<slug>. ./check scans every commit for secrets.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "modes",
+   "type": "rectangle",
+   "x": 1090.0,
+   "y": 2046.75,
+   "width": 880.0,
+   "height": 100.5,
+   "backgroundColor": "#f8f9fa",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "modes-t",
+   "type": "text",
+   "x": 1090.0,
+   "y": 2062.75,
+   "width": 880.0,
+   "height": 25.0,
+   "text": "Prototype or production",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "modes-b",
+   "type": "text",
+   "x": 1102.0,
+   "y": 2093.75,
+   "width": 856.0,
+   "height": 37.5,
+   "text": "Prototype: review checks bugs, security and acceptance criteria only; no Learn step. Production: full\nreview and Learn. With --to-main, ticket PRs target main and you merge each one.",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
   }
  ],
  "appState": {

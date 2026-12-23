@@ -38,11 +38,17 @@ Feature-branch mode (`merge_into: feature-branch`): push `feature/<slug>` from t
 
 A ticket can start when every blocker is closed. Keep at most `max_workers` workers active, and start them in groups of up to 4 from one shell command. Start blocked tickets yourself once their blockers close, rather than through Orca task dependencies, which release on `worker_done` before review.
 
+Every worker and reviewer is named after its ticket, so the human can tell at a glance what each one is doing:
+
+- `<title>`: the ticket's issue title, exactly as on GitHub, for example `Split a bill and see what each person pays`.
+- `<name>`: two to four lowercase words for what the ticket builds, joined by hyphens, for example `split-calculator`. It becomes the branch name.
+
 For each ticket, write a spec file with one line, `Use the /factory-work skill. Ticket #<n>. Base branch <base>.`, then:
 
 ```sh
 orca orchestration worker-start --environment local --spec-file <file> \
-  --worktree new-child --name <slug>-<n> --base-branch <base> \
+  --worktree new-child --name <name> --base-branch <base> \
+  --task-title 'Worker: <title>' --display-name 'Worker: <title>' \
   --agent <worker.agent> --model <worker.model> --effort <worker.effort>
 ```
 
@@ -50,7 +56,7 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 
 ## 5. Relay
 
-- **Worker reports a green PR**: start a reviewer the same way, with the `reviewer` values from `factory.yml`, `--name review-<n>-r<round>` and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
+- **Worker reports a green PR**: start a reviewer the same way, with the `reviewer` values from `factory.yml`, `--name review-<name>` (`review-<name>-<round>` from round 2), `--task-title` and `--display-name` set to `Review: <title>` (`Review, round <round>: <title>` from round 2), and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
 - **Reviewer approved**: in feature-branch mode the reviewer merged and closed the ticket. Start any tickets it unblocked. In to-main mode, tell the human the PR is approved and waiting for their merge; when they say it is merged, start the tickets it unblocked.
 - **Reviewer requested changes**: if this was round 1 or 2, send the worker `Read the latest review comment on #<n>, fix it, rerun ./check, push, report again.` (`orca orchestration send --to dispatch:<id>`). After round 3, label the ticket `escalated` and ask the human: accept as is, rescope the ticket, or give the worker another round.
 - **Reviewer bounced a stale PR**: send the worker `Rebase on <base>, rerun ./check, push, report again.` This is not a round.

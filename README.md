@@ -23,7 +23,7 @@ The planner first asks which one the repo is, and every agent sets its depth by 
 
 - `AGENTS.md`: rules every agent follows (commits, comments, merging). Copied into each project.
 - `skills/`: `/factory-bootstrap`, `/factory-plan`, `/factory-work`, `/factory-review`, plus the helpers they use: `/website-design`, `/excalidraw`, `/convert-documents-to-markdown`.
-- `templates/`: the files `init-project.sh` copies into a project, including `factory-lib.sh` with the checks for Go, Node/TypeScript (React, Vite, Astro) and Python.
+- `templates/`: the files `init-project.sh` copies into a project, including `factory-lib.sh` with the checks for Go, Node/TypeScript (React, Vite, Astro), Python and C.
 - `tools/`: the CLI tools agents need, and how to install them.
 - `docs/`: the workflow and its diagram.
 

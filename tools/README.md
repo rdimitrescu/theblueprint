@@ -16,6 +16,7 @@ Command-line tools the agents use. `setup-machine.sh` checks the core ones and i
 
 - **Go**: `go` and `golangci-lint` v2 (golangci-lint.run/welcome/install).
 - **Node / TypeScript** (React, Vite, Astro): Node, at the version Astro asks for when it is used.
+- **C**: `cmake`, `clang-format` and `clang-tidy`. `sudo apt install cmake clang-format clang-tidy`.
 - **Python**: `uv`, which installs ruff, mypy and pytest per project.
 
 What each stack's `./check` runs: `skills/factory-bootstrap/STACKS.md`.

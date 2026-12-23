@@ -17,7 +17,7 @@ Run the `/grilling` skill, with `/domain-modeling` alongside it, until the human
   - _Prototype_: "This is a prototype. Speed over perfection." Agents take shortcuts and skip edge cases.
   - _Production_: "Production code. Must be maintainable." Agents follow best practices and test edge cases.
 - **Scope**: what the project is, who uses it, what is out of scope, the deadline.
-- **Stack**: languages, frameworks, package manager, database, hosting. Recommend from the stacks in [STACKS.md](STACKS.md): a Go backend for speed, with a Vite React or Astro frontend.
+- **Stack**: languages, frameworks, package manager, database, hosting. Recommend from the stacks in [STACKS.md](STACKS.md): a Go backend for speed, with a Vite React or Astro frontend, and C where the project needs it.
 - **Tools**: which optional tools from the blueprint's `tools/README.md` the project needs (browser checks, live docs, containers), and any project-specific ones.
 - **Base**: the skeleton every feature builds on: folder layout, app shell, shared types, test setup, a first page or endpoint that runs.
 - **Seams for parallel work**: the module boundaries that let features proceed side by side, and the shared files that need an owner.

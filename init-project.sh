@@ -77,6 +77,9 @@ for dir in "$repo" "$repo"/*/; do
   [ -f "$dir/go.mod" ] && modules+=("go:$rel")
   [ -f "$dir/package.json" ] && modules+=("node:$rel")
   { [ -f "$dir/pyproject.toml" ] || [ -f "$dir/requirements.txt" ]; } && modules+=("python:$rel")
+  if [[ " ${modules[*]} " != *" c:. "* ]] && { [ -f "$dir/CMakeLists.txt" ] || compgen -G "$dir/*.c" >/dev/null; }; then
+    modules+=("c:$rel")
+  fi
 done
 if [ "${#modules[@]}" -eq 0 ]; then echo "stack    none found yet (/factory-bootstrap sets it up)"; fi
 for m in "${modules[@]}"; do echo "module   ${m%%:*} in ${m#*:}"; done
@@ -103,7 +106,7 @@ for m in "${modules[@]}"; do
   [ "${m#*:}" = . ] || dirs+=("${m#*:}")
 done
 if [ "${#modules[@]}" -eq 0 ]; then
-  check+='red "no modules yet: add check_go, check_node or check_python lines for this project"'$'\n'
+  check+='red "no modules yet: add check_go, check_node, check_python or check_c lines for this project"'$'\n'
 fi
 check+="check_secrets"$'\n'"echo; echo \"./check is green\""$'\n'
 setup+="setup_env . ${dirs[*]}"$'\n'

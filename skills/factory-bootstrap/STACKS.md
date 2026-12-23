@@ -26,4 +26,11 @@ Every module needs a linter, a formatter, a type check and a test runner, or `./
 - Add: `uv add --dev ruff mypy pytest`.
 - `check_python` runs `ruff check`, `ruff format --check`, `mypy`, `pytest`.
 
+## C (CMake)
+
+- Scaffold: a `CMakeLists.txt` with the code as a library, `enable_testing()`, and one test executable per module registered with `add_test` (plain `assert.h` works; add Unity through `FetchContent` when tests grow). Ignore `build/` in `.gitignore`.
+- Add: a `.clang-format` (`clang-format -style=llvm -dump-config > .clang-format`), and a `.clang-tidy` when the default checks need changing.
+- Machine: `cmake`, `clang-format`, `clang-tidy`, and gcc or clang.
+- `check_c` runs `clang-format`, builds with `-Wall -Wextra -Wpedantic -Werror`, runs `clang-tidy` (the project's `.clang-tidy`, else the static analyzer plus `bugprone`, `performance` and `portability` checks), then `ctest` with the address and undefined-behaviour sanitizers on.
+
 A stack not listed here gets its own `check_<stack>` and `setup_<stack>` functions in `.factory/lib.sh`, following the same pattern.

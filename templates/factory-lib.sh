@@ -95,6 +95,41 @@ setup_python() (
   if [ -f uv.lock ] || [ -f pyproject.toml ]; then uv sync; else pip install -r requirements.txt; fi
 )
 
+# ---------- C (CMake) ----------
+
+c_build=build/check
+c_flags="-Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer"
+c_sources() { git ls-files -co --exclude-standard -- "$@" ':(exclude)build'; }
+
+c_configure() {
+  [ -f CMakeLists.txt ] || red "add a CMakeLists.txt to $(pwd) (see /factory-bootstrap's STACKS.md)"
+  cmake -S . -B "$c_build" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+    -DCMAKE_C_FLAGS="$c_flags" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+}
+
+c_format() { c_sources '*.c' '*.h' | xargs -r clang-format --dry-run --Werror; }
+c_default_tidy_checks='clang-analyzer-*,bugprone-*,-bugprone-easily-swappable-parameters,performance-*,portability-*'
+
+c_lint() {
+  local checks=()
+  [ -f .clang-tidy ] || checks=(--checks="$c_default_tidy_checks")
+  c_sources '*.c' | xargs -r clang-tidy -p "$c_build" --quiet --warnings-as-errors='*' "${checks[@]}"
+}
+
+check_c() (
+  cd "$1" || exit 1
+  need cmake "https://cmake.org/download"
+  need clang-format "apt install clang-format"
+  need clang-tidy "apt install clang-tidy"
+  step "c: format ($1)" c_format
+  step "c: configure ($1)" c_configure
+  step "c: build, warnings are errors ($1)" cmake --build "$c_build" -j
+  step "c: lint ($1)" c_lint
+  step "c: test, with address and undefined-behaviour sanitizers ($1)" ctest --test-dir "$c_build" --output-on-failure --no-tests=error
+)
+
+setup_c() ( cd "$1" && c_configure )
+
 # ---------- Every project ----------
 
 check_secrets() {

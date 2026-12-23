@@ -10,7 +10,7 @@ Every module needs a linter, a formatter, a type check and a test runner, or `./
 
 ## Vite + React + TypeScript
 
-- Scaffold: `npm create vite@latest <folder> -- --template react-ts` (ESLint included).
+- Scaffold: `npm create vite@latest <folder> -- --template react-ts`. Its `lint` script runs Oxlint; add `--eslint` for ESLint instead.
 - Add: `npm i -D prettier vitest @testing-library/react jsdom`, a `"test": "vitest"` script, and `npx prettier --write .` once.
 - `check_node` runs `lint`, `tsc -b`, `prettier --check`, `vitest run`, `build`.
 

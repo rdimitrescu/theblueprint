@@ -7,7 +7,7 @@ description: Rules for building or changing a website or web UI (React, Vite, Ta
 
 Pick components from [references/react-components.md](references/react-components.md): it lists the approved libraries, their install commands and the components already in use.
 
-Tech Stack: React 19, Typescript 6, Vite 8, Tailwind CSS v4
+Tech Stack: React 19, Typescript 6, Vite 8, Tailwind CSS v4. When the project's `PROJECT.md` chose other styling, that choice wins; the rest of this skill still applies.
 
 Do not do the following things when making the website:
 - Don't use other colours than ones explicitly mentioned in the design-system

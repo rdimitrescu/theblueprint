@@ -34,7 +34,7 @@ Every issue of a feature carries the feature's label, named after the feature it
 | `changes-requested` | reviewer | the latest review comment lists what to fix |
 | `approved` | reviewer | fast mode only: waiting for the human to merge into `main` |
 | `escalated` | planner | three rejections, the human decides |
-| `lint-rule` | reviewer | a new ticket: turn a "never do X" comment into a lint rule |
+| `lint-rule` | reviewer, planner | a new ticket: turn a "never do X" comment, or a mistake reviewers found on two or more tickets (production repos), into a lint rule, type or test |
 
 A closed ticket is merged. Each review comment starts with `Review round <n>`, so a restarted planner can count rounds from GitHub alone.
 

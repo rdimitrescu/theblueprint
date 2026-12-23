@@ -28,6 +28,8 @@ Pick a short `<slug>` for the feature. Follow the `/to-tickets` skill (read its 
 
 Create the `<slug>` label first (`gh label create <slug>`).
 
+Open `lint-rule` issues left by an earlier feature's **Learn** step join this feature: give each the `<slug>` and `ready` labels and schedule it like your own tickets.
+
 ## 3. Branch
 
 Normal mode (`merge_into: feature-branch`): push `feature/<slug>` from the latest `main`. Fast mode (`merge_into: main`): the base is `main`.
@@ -61,6 +63,17 @@ When every ticket is closed:
 
 - Normal mode: open a PR from `feature/<slug>` to `main` whose body closes the parent issue, and tell the human it is ready for them to check and merge.
 - Fast mode: everything is already on `main`; close the parent issue and tell the human the feature is done.
+
+## 7. Learn (production repos only)
+
+Skip this on a prototype repo. Each reviewer sees one PR; you are the only agent who sees them all, so you find the mistakes that repeat across tickets. Run it once the feature is finished:
+
+1. Read every `Review round` comment on the feature's tickets (`gh issue list --label <slug> --state all`, then each ticket's comments).
+2. Group the findings by the mistake behind them, whatever words the reviewers used. A mistake found on two or more tickets is a **repeated mistake**.
+3. For each one, open an issue labelled `lint-rule` (and no feature label) naming the mistake, the tickets it hit, and the most deterministic fix: a lint rule whose error message names the root-cause fix, a type or API that makes the mistake impossible, or a shared test helper. Propose a one-line rule for `AGENTS.md` only when none of those fits.
+4. Tell the human what you opened; the next feature schedules them.
+
+Done when every repeated mistake has an issue, or you have told the human there were none.
 
 ## Resuming
 

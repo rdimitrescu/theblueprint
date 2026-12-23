@@ -8,13 +8,12 @@ set -euo pipefail
 UPSTREAM_REPO="https://github.com/mattpocock/skills.git"
 UPSTREAM_SHA="688f28b1fffc493a91d0d92f4a41ec1a8a853194"
 UPSTREAM_SKILLS=(
-  engineering/tdd
-  engineering/code-review
-  engineering/codebase-design
+  productivity/grilling
+  productivity/grill-me
+  engineering/grill-with-docs
   engineering/domain-modeling
   engineering/to-tickets
-  engineering/setup-matt-pocock-skills
-  productivity/grilling
+  engineering/tdd
 )
 NPM_TOOLS=("@playwright/cli:playwright-cli" "@excalidraw/cli:excalidraw")
 SYSTEM_TOOLS=(git gh jq rg gitleaks node npm)

@@ -21,8 +21,6 @@ repo="$(cd "$repo" && pwd)"
 
 blueprint="$(cd "$(dirname "$0")" && pwd)"
 templates="$blueprint/templates"
-vendor="${XDG_DATA_HOME:-$HOME/.local/share}/theblueprint/mattpocock-skills"
-tracker_templates="$vendor/skills/engineering/setup-matt-pocock-skills"
 
 put() {
   local src="$1" dest="$repo/$2"
@@ -63,12 +61,8 @@ else
 fi
 
 echo "== Tracker docs"
-if [ -d "$tracker_templates" ]; then
-  put "$tracker_templates/issue-tracker-github.md" docs/agents/issue-tracker.md
-  put "$tracker_templates/domain.md" docs/agents/domain.md
-else
-  echo "skipped  docs/agents (run setup-machine.sh first)"
-fi
+put "$templates/docs-agents/issue-tracker.md" docs/agents/issue-tracker.md
+put "$templates/docs-agents/domain.md" docs/agents/domain.md
 
 echo "== Factory config"
 if [ -e "$repo/factory.yml" ]; then echo "kept     factory.yml"

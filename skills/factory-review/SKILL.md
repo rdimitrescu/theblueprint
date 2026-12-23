@@ -34,7 +34,19 @@ Steps 1 to 3 stop the review at the first failure and go to **Send back**. Steps
    - _Says never do X_: open an issue labelled `<slug>` and `lint-rule` describing the rule and its error message.
    - _Outside constraint with a linked source_: keep it.
 5. **Inspect** the diff (`git diff origin/<base>...HEAD`) on two separate axes, and report them separately:
-   - _Standards_: `AGENTS.md`, the repo's own docs, and the smell list in the `code-review` skill.
+   - _Standards_: `AGENTS.md` and the repo's own docs first; then these smells, each a judgement call the repo's docs can overrule:
+     - _Mysterious name_: rename until the name says what it holds or does.
+     - _Duplicated code_: extract the shared shape.
+     - _Feature envy_: move the method onto the data it reaches into.
+     - _Data clumps_: fields that travel together become one type.
+     - _Primitive obsession_: a domain concept gets its own small type.
+     - _Repeated switches_: one map or polymorphism instead of the same cascade twice.
+     - _Shotgun surgery_: one change touching many files means they belong together.
+     - _Divergent change_: one module edited for unrelated reasons gets split.
+     - _Speculative generality_: abstraction the spec does not need gets inlined.
+     - _Message chains_: hide a long `a.b().c().d()` walk behind one method.
+     - _Middle man_: a function that only delegates gets cut.
+     - _Refused bequest_: inheritance mostly overridden becomes composition.
    - _Spec_: every acceptance criterion is met, nothing unasked was added.
    Look for bugs, missing error handling and security holes as well.
 6. **UI**: if the ticket changes UI, start the app and use `playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px. Put the screenshot paths in your comment.

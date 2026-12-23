@@ -5,13 +5,13 @@ description: Set up a new factory project before its first feature, by grilling 
 
 # Factory bootstrap
 
-You run once per project, before any feature. You leave a base where several people can each start `factory-plan` on their own feature the same day without stepping on each other.
+You run once per project, before any feature. You leave a base where several people can each start `/factory-plan` on their own feature the same day without stepping on each other.
 
 Read the project's `AGENTS.md` and `factory.yml`, and look at what the repo already holds: a handed-over repo has decisions you build on, not redo.
 
 ## 1. Grill
 
-Run the `grilling` skill, with `domain-modeling` alongside it, until the human confirms each of these is settled:
+Run the `/grilling` skill, with `/domain-modeling` alongside it, until the human confirms each of these is settled:
 
 - **Repo type**, asked first, because it sets how every agent trades speed against care:
   - _Prototype_: "This is a prototype. Speed over perfection." Agents take shortcuts and skip edge cases.
@@ -39,4 +39,4 @@ On a branch `feature/bootstrap`:
 
 ## 4. Hand over
 
-Push `feature/bootstrap` and open a PR into `main`. If the remote has no `main` yet, ask the human to push the initial commit first. Tell the human the base is ready to check and merge; once it is merged, each feature starts with `factory-plan`.
+Push `feature/bootstrap` and open a PR into `main`. If the remote has no `main` yet, ask the human to push the initial commit first. Tell the human the base is ready to check and merge; once it is merged, each feature starts with `/factory-plan`.

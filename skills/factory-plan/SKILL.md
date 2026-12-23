@@ -11,17 +11,17 @@ The map of the whole flow is in the blueprint's `docs/WORKFLOW.md`. Read the pro
 
 If `AGENTS.md` has no `## Repo type` section, ask the human first: prototype (speed over perfection) or production (must be maintainable). Write their answer there before anything else; every agent reads it.
 
-A project without `PROJECT.md` has not been bootstrapped: run the `factory-bootstrap` skill first, and start features once its PR is merged.
+A project without `PROJECT.md` has not been bootstrapped: run the `/factory-bootstrap` skill first, and start features once its PR is merged.
 
 ## 1. Grill
 
-Run the `grilling` skill on the feature, with `domain-modeling` alongside it so terms land in `GLOSSARY.md` and decisions in `docs/adr/`. Done when the human confirms the shared understanding.
+Run the `/grilling` skill on the feature, with `/domain-modeling` alongside it so terms land in `GLOSSARY.md` and decisions in `docs/adr/`. Done when the human confirms the shared understanding.
 
 If `./check` on the base branch is red or says to fill it in, its fix becomes the first ticket and blocks every other.
 
 ## 2. Tickets
 
-Pick a short `<slug>` for the feature. Follow the `to-tickets` skill (read its `SKILL.md` from your skills folder) to slice the feature and quiz the human until they approve the breakdown. Then publish:
+Pick a short `<slug>` for the feature. Follow the `/to-tickets` skill (read its `SKILL.md` from your skills folder) to slice the feature and quiz the human until they approve the breakdown. Then publish:
 
 - A parent issue holding the spec, labelled `<slug>`.
 - One sub-issue per ticket, labelled `<slug>` and `ready`, with its blockers. Each ticket also lists the **test seams** the worker tests at, because a worker cannot ask the human to confirm them.
@@ -36,7 +36,7 @@ Normal mode (`merge_into: feature-branch`): push `feature/<slug>` from the lates
 
 A ticket can start when every blocker is closed. Keep at most `max_workers` workers active, and start them in groups of up to 4 from one shell command. Start blocked tickets yourself once their blockers close, rather than through Orca task dependencies, which release on `worker_done` before review.
 
-For each ticket, write a spec file with one line, `Use the factory-work skill. Ticket #<n>. Base branch <base>.`, then:
+For each ticket, write a spec file with one line, `Use the /factory-work skill. Ticket #<n>. Base branch <base>.`, then:
 
 ```sh
 orca orchestration worker-start --environment local --spec-file <file> \
@@ -48,7 +48,7 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 
 ## 5. Relay
 
-- **Worker reports a green PR**: start a reviewer the same way, with the `reviewer` values from `factory.yml`, `--name review-<n>-r<round>` and the spec line `Use the factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
+- **Worker reports a green PR**: start a reviewer the same way, with the `reviewer` values from `factory.yml`, `--name review-<n>-r<round>` and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
 - **Reviewer approved**: in normal mode the reviewer merged and closed the ticket. Start any tickets it unblocked. In fast mode, tell the human the PR is approved and waiting for their merge; when they say it is merged, start the tickets it unblocked.
 - **Reviewer requested changes**: if this was round 1 or 2, send the worker `Read the latest review comment on #<n>, fix it, rerun ./check, push, report again.` (`orca orchestration send --to dispatch:<id>`). After round 3, label the ticket `escalated` and ask the human: accept as is, rescope the ticket, or give the worker another round.
 - **Reviewer bounced a stale PR**: send the worker `Rebase on <base>, rerun ./check, push, report again.` This is not a round.

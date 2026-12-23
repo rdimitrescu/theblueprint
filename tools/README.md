@@ -9,8 +9,8 @@ Command-line tools the agents use. `setup-machine.sh` checks the core ones and i
 - **Playwright CLI**: lets workers and the reviewer open the app in a headless browser, click through it, screenshot it and read the console. `npm i -g @playwright/cli@latest`; `setup-machine.sh` installs its skill.
 - **ripgrep** (`rg`) and **jq**: fast code search and JSON filtering. `sudo apt install ripgrep jq`.
 - **gitleaks**: the secret scan in every project's `./check`, so an agent never pushes an API key. `sudo apt install gitleaks`, or a release binary from github.com/gitleaks/gitleaks.
-- **Excalidraw CLI**: renders diagrams for the `excalidraw` skill. `npm i -g @excalidraw/cli` (Node 22+).
-- **anydoc**: used by `convert-documents-to-markdown` through `npx`, so it needs no install.
+- **Excalidraw CLI**: renders diagrams for the `/excalidraw` skill. `npm i -g @excalidraw/cli` (Node 22+).
+- **anydoc**: used by `/convert-documents-to-markdown` through `npx`, so it needs no install.
 
 ## Per stack: install what the project uses
 

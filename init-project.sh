@@ -78,7 +78,7 @@ for dir in "$repo" "$repo"/*/; do
   [ -f "$dir/package.json" ] && modules+=("node:$rel")
   { [ -f "$dir/pyproject.toml" ] || [ -f "$dir/requirements.txt" ]; } && modules+=("python:$rel")
 done
-if [ "${#modules[@]}" -eq 0 ]; then echo "stack    none found yet (factory-bootstrap sets it up)"; fi
+if [ "${#modules[@]}" -eq 0 ]; then echo "stack    none found yet (/factory-bootstrap sets it up)"; fi
 for m in "${modules[@]}"; do echo "module   ${m%%:*} in ${m#*:}"; done
 
 script_head() {
@@ -143,5 +143,5 @@ else
 fi
 
 echo
-echo "Project ready. Commit the new files, then start the planner with the factory-plan skill"
-echo "(it runs factory-bootstrap first on a project without PROJECT.md)."
+echo "Project ready. Commit the new files, then start the planner with the /factory-plan skill"
+echo "(it runs /factory-bootstrap first on a project without PROJECT.md)."

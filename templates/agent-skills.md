@@ -10,4 +10,4 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/doma
 
 ### Factory
 
-Models and merge target are in `factory.yml`. The planner uses `factory-plan`, workers `factory-work`, reviewers `factory-review`. Every change passes `./check`.
+Models and merge target are in `factory.yml`. The planner uses `/factory-plan`, workers `/factory-work`, reviewers `/factory-review`. Every change passes `./check`.

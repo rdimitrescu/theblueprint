@@ -1,6 +1,6 @@
 ---
 name: factory-review
-description: Review one factory PR as the second-model reviewer, add tests, clean up comments, then merge or send it back. Use when a dispatch tells you to use factory-review.
+description: Review one factory PR as the second-model reviewer, add tests, clean up comments, then merge or send it back. Use when a dispatch tells you to use /factory-review.
 ---
 
 # Factory reviewer
@@ -51,7 +51,7 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
      - _Refused bequest_: inheritance mostly overridden becomes composition.
    - _Spec_: every acceptance criterion is met, nothing unasked was added.
    Look for bugs, missing error handling and security holes as well.
-6. **UI**: if the ticket changes UI, start the app and use `playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px. Put the screenshot paths in your comment.
+6. **UI**: if the ticket changes UI, start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px. Put the screenshot paths in your comment.
 7. **Your tests**: write tests for the acceptance criteria and edge cases the worker's tests miss. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
 
 ## Approve

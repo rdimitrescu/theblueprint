@@ -1,6 +1,6 @@
 # Factory workflow
 
-How one feature goes from an idea to `main`. The procedures live in the skills: [`factory-plan`](../skills/factory-plan/SKILL.md), [`factory-work`](../skills/factory-work/SKILL.md) and [`factory-review`](../skills/factory-review/SKILL.md). This page is the map.
+How one feature goes from an idea to `main`. The procedures live in the skills: [`/factory-plan`](../skills/factory-plan/SKILL.md), [`/factory-work`](../skills/factory-work/SKILL.md) and [`/factory-review`](../skills/factory-review/SKILL.md). This page is the map.
 
 ![Factory workflow](diagrams/factory-workflow.png)
 
@@ -8,7 +8,7 @@ How one feature goes from an idea to `main`. The procedures live in the skills: 
 
 The planner's first question on any project is its repo type: prototype (speed over perfection) or production (must be maintainable). The answer goes into the project's `AGENTS.md`, and workers and reviewers set their depth by it.
 
-Before the first feature, the planner runs [`factory-bootstrap`](../skills/factory-bootstrap/SKILL.md): a grilling on scope, stack and tools, then `PROJECT.md`, a real `./check` and a base the human merges. After that, several people can each run a feature at once.
+Before the first feature, the planner runs [`/factory-bootstrap`](../skills/factory-bootstrap/SKILL.md): a grilling on scope, stack and tools, then `PROJECT.md`, a real `./check` and a base the human merges. After that, several people can each run a feature at once.
 
 ## Roles
 

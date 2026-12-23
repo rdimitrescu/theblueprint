@@ -1,6 +1,6 @@
 ---
 name: factory-work
-description: Build one factory ticket test-first and open a PR once ./check is green. Use when a dispatch tells you to use factory-work.
+description: Build one factory ticket test-first and open a PR once ./check is green. Use when a dispatch tells you to use /factory-work.
 ---
 
 # Factory worker
@@ -15,12 +15,12 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 
 ## Build
 
-Follow the `tdd` skill at the test seams the ticket lists. The repo type in `AGENTS.md` sets the depth:
+Follow the `/tdd` skill at the test seams the ticket lists. The repo type in `AGENTS.md` sets the depth:
 
 - _Prototype_: one test per acceptance criterion, happy path only. Take the shortest route that works.
 - _Production_: each acceptance criterion plus its edge cases and error paths, written to be maintained.
 
-Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `website-design` skill.
+Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `/website-design` skill.
 
 ## Hand over
 

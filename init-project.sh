@@ -68,6 +68,11 @@ echo "== Factory config"
 if [ -e "$repo/factory.yml" ]; then echo "kept     factory.yml"
 else sed "s/MERGE_INTO/$merge_into/" "$templates/factory.yml" > "$repo/factory.yml"; echo "added    factory.yml (merge_into: $merge_into)"; fi
 
+echo "== Ignored agent output"
+ignored=.playwright-cli/
+if grep -qxF "$ignored" "$repo/.gitignore" 2>/dev/null; then echo "kept     $ignored in .gitignore"
+else echo "$ignored" >> "$repo/.gitignore"; echo "added    $ignored to .gitignore"; fi
+
 echo "== ./check and ./setup"
 modules=()
 for dir in "$repo" "$repo"/*/; do

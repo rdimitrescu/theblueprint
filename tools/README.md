@@ -6,7 +6,7 @@ Command-line tools the agents use. `setup-machine.sh` checks the core ones and i
 
 - **gh** (GitHub CLI): issues, labels, PRs and reviews. The planner, workers and reviewer all track work through it. `gh auth login` once.
 - **Orca CLI**: starts and supervises workers and reviewers. Ships with Orca.
-- **Playwright CLI**: lets workers and the reviewer open the app in a headless browser, click through it, screenshot it and read the console. `npm i -g @playwright/cli@latest`, then `playwright-cli install --skills -g` for its skill.
+- **Playwright CLI**: lets workers and the reviewer open the app in a headless browser, click through it, screenshot it and read the console. `npm i -g @playwright/cli@latest`; `setup-machine.sh` installs its skill.
 - **ripgrep** (`rg`) and **jq**: fast code search and JSON filtering. `sudo apt install ripgrep jq`.
 - **gitleaks**: the secret scan in every project's `./check`, so an agent never pushes an API key. `sudo apt install gitleaks`, or a release binary from github.com/gitleaks/gitleaks.
 - **Excalidraw CLI**: renders diagrams for the `excalidraw` skill. `npm i -g @excalidraw/cli` (Node 22+).

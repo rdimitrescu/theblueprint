@@ -15,7 +15,6 @@ UPSTREAM_SKILLS=(
   engineering/to-tickets
   engineering/setup-matt-pocock-skills
   productivity/grilling
-  productivity/writing-for-agents
 )
 NPM_TOOLS=("@playwright/cli:playwright-cli" "@excalidraw/cli:excalidraw")
 SYSTEM_TOOLS=(git gh jq rg gitleaks node npm)
@@ -95,6 +94,11 @@ done
 for path in "${UPSTREAM_SKILLS[@]}"; do
   link_skill "$(basename "$path")" "$vendor/skills/$path" keep-existing
 done
+if command -v playwright-cli >/dev/null; then
+  [ -f "$HOME/.agents/skills/playwright-cli/SKILL.md" ] \
+    || (cd "$(mktemp -d)" && playwright-cli install --skills agents -g >/dev/null)
+  link_skill playwright-cli "$HOME/.agents/skills/playwright-cli" keep-existing
+fi
 
 echo "== Machine config"
 if [ -z "$max_workers" ] && [ -f "$config_dir/factory.yml" ]; then
@@ -110,7 +114,6 @@ EOF
 echo "wrote    $config_dir/factory.yml (max_workers: $max_workers)"
 
 echo
-echo "Optional: run 'playwright-cli install --skills -g' for Playwright's own skill."
 if [ "${#problems[@]}" -eq 0 ]; then
   echo "Machine ready. Next: ./init-project.sh <repo>"
 else

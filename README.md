@@ -12,6 +12,13 @@ A reproducible AI software factory. You describe a feature to one planner agent.
 
 The flow, roles and labels are described in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
+## Prototype or production
+
+The planner first asks which one the repo is, and every agent sets its depth by the answer:
+
+- **Prototype**, speed over perfection: workers test the happy path, and the reviewer sends back only bugs, security holes and unmet acceptance criteria.
+- **Production**, built to be maintained: workers test edge cases and error paths, and the reviewer checks everything. After each feature the planner reads all its reviews, and every mistake found on two or more tickets becomes a `lint-rule` ticket (a lint rule, type or test that stops it for good), built with the next feature.
+
 ## Layout
 
 - `AGENTS.md`: rules every agent follows (commits, comments, merging). Copied into each project.

@@ -2,14 +2,14 @@
 # Run once per repo: adds the factory's files and GitHub labels. Safe to run again;
 # it never overwrites a file that already exists.
 #
-# Usage: ./init-project.sh <repo> [--fast]
-#   --fast  ticket PRs go straight to main (the human still merges each one)
+# Usage: ./init-project.sh <repo> [--to-main]
+#   --to-main  ticket PRs go straight to main (the human still merges each one)
 set -euo pipefail
 
 repo="" merge_into="feature-branch"
 while [ $# -gt 0 ]; do
   case "$1" in
-    --fast) merge_into="main"; shift ;;
+    --to-main) merge_into="main"; shift ;;
     -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
     -*) echo "Unknown option: $1" >&2; exit 1 ;;
     *) repo="$1"; shift ;;
@@ -134,7 +134,7 @@ ready|0e8a16|Ticket published, waiting for its blockers
 in-progress|fbca04|A worker is on it
 in-review|1d76db|PR open, ./check green
 changes-requested|d93f0b|See the latest review comment
-approved|5319e7|Fast mode: waiting for the human to merge
+approved|5319e7|To-main mode: waiting for the human to merge
 escalated|b60205|Three rejections: the human decides
 lint-rule|c5def5|Turn a "never do X" comment into a lint rule
 EOF

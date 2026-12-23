@@ -58,8 +58,8 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
 
 Every step passed with no findings. Comment `Review round <round>: approved` on the ticket, with a short summary.
 
-- Normal mode (`merge_into: feature-branch`): `gh pr merge <pr> --merge`, then close the ticket with `gh issue close <n>` and remove its status label (keep `<slug>`). Leave the branch in place; the worker's worktree uses it.
-- Fast mode (`merge_into: main`): label the ticket `approved` and remove `in-review`. The human merges into `main`, which closes the ticket.
+- Feature-branch mode (`merge_into: feature-branch`): `gh pr merge <pr> --merge`, then close the ticket with `gh issue close <n>` and remove its status label (keep `<slug>`). Leave the branch in place; the worker's worktree uses it.
+- To-main mode (`merge_into: main`): label the ticket `approved` and remove `in-review`. The human merges into `main`, which closes the ticket.
 
 ## Send back
 

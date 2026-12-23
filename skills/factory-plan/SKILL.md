@@ -32,7 +32,7 @@ Open `lint-rule` issues left by an earlier feature's **Learn** step join this fe
 
 ## 3. Branch
 
-Normal mode (`merge_into: feature-branch`): push `feature/<slug>` from the latest `main`. Fast mode (`merge_into: main`): the base is `main`.
+Feature-branch mode (`merge_into: feature-branch`): push `feature/<slug>` from the latest `main`. To-main mode (`merge_into: main`): the base is `main`.
 
 ## 4. Start workers
 
@@ -51,7 +51,7 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 ## 5. Relay
 
 - **Worker reports a green PR**: start a reviewer the same way, with the `reviewer` values from `factory.yml`, `--name review-<n>-r<round>` and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
-- **Reviewer approved**: in normal mode the reviewer merged and closed the ticket. Start any tickets it unblocked. In fast mode, tell the human the PR is approved and waiting for their merge; when they say it is merged, start the tickets it unblocked.
+- **Reviewer approved**: in feature-branch mode the reviewer merged and closed the ticket. Start any tickets it unblocked. In to-main mode, tell the human the PR is approved and waiting for their merge; when they say it is merged, start the tickets it unblocked.
 - **Reviewer requested changes**: if this was round 1 or 2, send the worker `Read the latest review comment on #<n>, fix it, rerun ./check, push, report again.` (`orca orchestration send --to dispatch:<id>`). After round 3, label the ticket `escalated` and ask the human: accept as is, rescope the ticket, or give the worker another round.
 - **Reviewer bounced a stale PR**: send the worker `Rebase on <base>, rerun ./check, push, report again.` This is not a round.
 - **An agent asks for a tool**: decide with the human. An approved tool goes into `./setup` and `PROJECT.md`, so every later worker has it; answer the agent either way.
@@ -61,8 +61,8 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 
 When every ticket is closed:
 
-- Normal mode: open a PR from `feature/<slug>` to `main` whose body closes the parent issue, and tell the human it is ready for them to check and merge.
-- Fast mode: everything is already on `main`; close the parent issue and tell the human the feature is done.
+- Feature-branch mode: open a PR from `feature/<slug>` to `main` whose body closes the parent issue, and tell the human it is ready for them to check and merge.
+- To-main mode: everything is already on `main`; close the parent issue and tell the human the feature is done.
 
 ## 7. Learn (production repos only)
 

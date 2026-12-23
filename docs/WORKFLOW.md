@@ -32,7 +32,7 @@ Every issue of a feature carries the feature's label, named after the feature it
 | `in-progress` | planner | a worker is on it |
 | `in-review` | worker | PR open, `./check` green |
 | `changes-requested` | reviewer | the latest review comment lists what to fix |
-| `approved` | reviewer | fast mode only: waiting for the human to merge into `main` |
+| `approved` | reviewer | to-main mode only: waiting for the human to merge into `main` |
 | `escalated` | planner | three rejections, the human decides |
 | `lint-rule` | reviewer, planner | a new ticket: turn a "never do X" comment, or a mistake reviewers found on two or more tickets (production repos), into a lint rule, type or test |
 
@@ -40,5 +40,5 @@ A closed ticket is merged. Each review comment starts with `Review round <n>`, s
 
 ## Branches
 
-- Normal mode: the planner pushes `feature/<slug>`, ticket PRs merge into it, and the human checks and merges `feature/<slug>` into `main`.
-- Fast mode (`init-project.sh --fast`): ticket PRs target `main`. The reviewer approves, and the human merges each approved PR.
+- Feature-branch mode: the planner pushes `feature/<slug>`, ticket PRs merge into it, and the human checks and merges `feature/<slug>` into `main`.
+- To-main mode (`init-project.sh --to-main`): ticket PRs target `main`. The reviewer approves, and the human merges each approved PR.

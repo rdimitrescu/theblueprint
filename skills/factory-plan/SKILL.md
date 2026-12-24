@@ -103,14 +103,16 @@ When every ticket is closed:
 
 ## 7. Learn (production repos only)
 
-Skip this on a prototype repo. Each reviewer sees one PR; you are the only agent who sees them all, so you find the mistakes that repeat across tickets. Run it once the feature is finished:
+Skip this on a prototype repo. Once the feature is finished, start a learner with the `worker` values from `factory.yml` and the spec line `Use the /factory-learn skill. Feature <slug>.`:
 
-1. Read every `Review round` comment on the feature's tickets (`gh issue list --label <slug> --state all`, then each ticket's comments).
-2. Group the findings by the mistake behind them, whatever words the reviewers used. A mistake found on two or more tickets is a **repeated mistake**.
-3. For each one, open an issue labelled `lint-rule` (and no feature label) naming the mistake, the tickets it hit, and the most deterministic fix: a lint rule whose error message names the root-cause fix, a type or API that makes the mistake impossible, or a shared test helper. Propose a one-line rule for `AGENTS.md` only when none of those fits.
-4. Tell the human what you opened; the next feature schedules them.
+```sh
+orca orchestration worker-start --environment local --spec-file <file> \
+  --worktree new-child --name learn-<slug> --base-branch main \
+  --task-title 'L <feature title>' --display-name 'L <feature title>' \
+  --agent <worker.agent> --model <worker.model> --effort <worker.effort>
+```
 
-Done when every repeated mistake has an issue, or you have told the human there were none.
+When it reports, release it, remove its workspace with `orca worktree rm --worktree path:<path>`, delete its local branch with `git branch -D`, and tell the human which `lint-rule` issues it opened; the next feature schedules them.
 
 ## Resuming
 

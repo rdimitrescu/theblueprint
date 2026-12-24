@@ -29,7 +29,7 @@ After a rebase bounce your dispatch says `After rebase`: run steps 1 to 3, and s
 The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, security holes, unmet acceptance criteria and comment findings; skip the smell list, and test only the acceptance criteria. _Production_: every step at full depth.
 
 1. **Fresh**: `git merge-base --is-ancestor origin/<base> HEAD` succeeds. Otherwise comment `Rebase needed on <base>, not a review round.` on the ticket and report `bounced`.
-2. **Protected tests**: only your own `Review tests for #<n>` commits have touched the test files of the test writer's commit (named in the ticket's latest `Tests ready` or `Tests fixed` comment) and, from round 2, of your earlier test commit (named in your last `Review round` comment): `git log --format=%s <sha>..HEAD -- <its test files>` lists nothing else.
+2. **Protected tests**: on a ticket with a `Tests ready` comment, only the test writer and reviewers change tests: in `git log --format='%h %s' --name-only origin/<base>..HEAD`, every commit that touches a test file has a subject starting `Tests for #<n>`, `Fix tests for #<n>` or `Review tests for #<n>`. On any other ticket, from round 2, your earlier test commit, named in your last `Review round` comment, is unchanged: `git diff <sha> HEAD -- <its files>` shows nothing.
 3. **Green**: `./check` passes.
 4. **Comments**: `scripts/new-comments.sh origin/<base>` (in this skill's folder) lists every comment line the PR adds. Give each one a bucket; this step is done when every listed line has one:
    - _Restates the code_: delete it yourself.

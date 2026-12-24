@@ -29,7 +29,7 @@ After a rebase bounce your dispatch says `After rebase`: run steps 1 to 3, and s
 The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, security holes, unmet acceptance criteria and comment findings; skip the smell list, and test only the acceptance criteria. _Production_: every step at full depth.
 
 1. **Fresh**: `git merge-base --is-ancestor origin/<base> HEAD` succeeds. Otherwise comment `Rebase needed on <base>, not a review round.` on the ticket and report `bounced`.
-2. **Protected tests** (round 2 and later): your earlier test commit, named in your last `Review round` comment, is unchanged: `git diff <sha> HEAD -- <its files>` shows nothing.
+2. **Protected tests**: only your own `Review tests for #<n>` commits have touched the test files of the test writer's commit (named in the ticket's latest `Tests ready` or `Tests fixed` comment) and, from round 2, of your earlier test commit (named in your last `Review round` comment): `git log --format=%s <sha>..HEAD -- <its test files>` lists nothing else.
 3. **Green**: `./check` passes.
 4. **Comments**: `scripts/new-comments.sh origin/<base>` (in this skill's folder) lists every comment line the PR adds. Give each one a bucket; this step is done when every listed line has one:
    - _Restates the code_: delete it yourself.
@@ -51,10 +51,10 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
      - _Message chains_: hide a long `a.b().c().d()` walk behind one method.
      - _Middle man_: a function that only delegates gets cut.
      - _Refused bequest_: inheritance mostly overridden becomes composition.
-   - _Spec_: every acceptance criterion is met, nothing unasked was added.
+   - _Spec_: every acceptance criterion is met, nothing unasked was added. When a test writer wrote the tests, check them against the ticket as well: a test that misreads a criterion, or a criterion or assumption left untested, is yours to fix in step 7, and your comment says what you changed.
    Look for bugs, missing error handling and security holes as well.
 6. **UI**: when the diff changes what renders (markup, components, styles), start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px, and put the screenshot paths in your comment. Then run `scripts/slop-check.sh origin/<base>` (in this skill's folder), adding `--scope app` for a screen people work in, such as a dashboard, a tool or settings. Each `FAIL` or `REFLEX` line is a finding for the worker unless `AGENTS.md` or `/website-design` says otherwise; `WARN` lines are your call. Logic behind the screen, such as parsing, calculations or storage, is proven by `./check` and your tests: skip the walk for it.
-7. **Your tests**: write tests for the acceptance criteria and edge cases the worker's tests miss. Test what this ticket must do, never that later tickets' work is absent. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
+7. **Your tests**: write tests for the acceptance criteria and edge cases the existing tests miss, and fix any test writer's test that misreads the ticket. Test what this ticket must do, never that later tickets' work is absent. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
 
 ## Approve
 

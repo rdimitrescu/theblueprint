@@ -4,7 +4,7 @@ import json
 import textwrap
 from pathlib import Path
 
-INK, MUTED, RED = "#1e1e1e", "#868e96", "#e03131"
+INK, MUTED, RED, PRODUCTION = "#1e1e1e", "#868e96", "#e03131", "#e8590c"
 FILL = {
     "human": "#e9ecef",
     "planner": "#a5d8ff",
@@ -169,11 +169,11 @@ pull = box("pull", "github", pass_y - 50, "Pull request",
            "Into the feature branch, labelled in-review.")
 arrow("a-dispatch", [(tickets["cx"], tickets["bottom"] + 4), (dispatch["cx"], dispatch["y"] - 4)])
 arrow("a-tests", [(dispatch["right"] + 4, dispatch["cy"] - 18), (tests["x"] - 4, dispatch["cy"] - 18)],
-      label="production: tests first", label_at=(dispatch["right"] + 20, dispatch["cy"] - 42), label_w=220)
+      color=PRODUCTION, label="production: tests first", label_at=(dispatch["right"] + 20, dispatch["cy"] - 42), label_w=220)
 arrow("a-proto", [(dispatch["right"] + 4, dispatch["cy"] + 22), (build["cx"], dispatch["cy"] + 22), (build["cx"], build["y"] - 4)],
       label="prototype: straight\nto the worker", label_at=(dispatch["right"] + 14, dispatch["cy"] + 30), label_w=build["cx"] - dispatch["right"] - 24)
 arrow("a-handover", [(tests["cx"], tests["bottom"] + 4), (tests["cx"], build["y"] + 30), (build["right"] + 4, build["y"] + 30)],
-      label="tests pushed: the worker\nstarts in the same workspace", label_at=(tests["cx"] + 8, tests["bottom"] + 8), label_w=240)
+      color=PRODUCTION, label="tests pushed: the worker\nstarts in the same workspace", label_at=(tests["cx"] + 8, tests["bottom"] + 8), label_w=240)
 arrow("a-check", [(build["cx"], build["bottom"] + 4), (check["cx"], check["y"] - 4)])
 arrow("a-red", [(check["right"] + 4, check["cy"]), (check["right"] + 40, check["cy"]),
                 (check["right"] + 40, build["bottom"] - 24), (build["right"] + 4, build["bottom"] - 24)],
@@ -226,7 +226,7 @@ arrow("a-ready", [(feature_pr["x"] - 4, feature_pr["cy"]), (human_merge["right"]
       label="ready\nfor you", label_at=(human_merge["right"] + 14, feature_pr["cy"] + 8), label_w=GAP - 20)
 production_tag("learn-tag", learn)
 arrow("a-learn", [(feature_pr["right"] + 4, level(feature_pr, learn)), (learn["x"] - 4, level(feature_pr, learn))],
-      color=MUTED, dashed=True)
+      color=PRODUCTION)
 merge_y = max(learn["bottom"], human_merge["bottom"], feature_pr["bottom"]) + 30
 arrow("a-main", [(human_merge["cx"], human_merge["bottom"] + 4), (human_merge["cx"], merge_y),
                  (main["cx"], merge_y), (main["cx"], main["bottom"] + 4)],

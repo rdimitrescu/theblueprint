@@ -139,8 +139,8 @@ build_top = plan_end + BAND_GAP
 dispatch = box("dispatch", "planner", build_top + PAD, "3 · Dispatch",
                "One worker per ready ticket, up to 6 at once, each in its own Orca workspace and branch.")
 build = box("build", "worker", build_top + PAD, "4 · Build test-first",
-            "/tdd: write a failing test, make it pass, refactor. Repeat per behaviour.")
-check = diamond("check", "worker", build["bottom"] + 40, "./check green?", "lint · types · format · tests\nbuild · secret scan")
+            "/tdd, one behaviour at a time: a test that fails, then just enough code to pass it. Until every criterion has a test.")
+check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=170)
 pr = box("pr", "worker", check["bottom"] + 40, "5 · See it work, open PR",
          "Browser walk only if the diff changes what renders. PR into feature/<slug>.")
 pull = box("pull", "github", pr["y"], "Pull request",
@@ -151,16 +151,16 @@ arrow("a-start", [(dispatch["right"] + 4, dispatch["cy"]), (build["x"] - 4, buil
 arrow("a-check", [(build["cx"], build["bottom"] + 4), (check["cx"], check["y"] - 4)])
 arrow("a-red", [(check["right"] + 4, check["cy"]), (check["right"] + 40, check["cy"]),
                 (check["right"] + 40, build["cy"]), (build["right"] + 4, build["cy"])],
-      color=RED, label="red: fix\nand rerun", label_at=(check["right"] + 48, (check["cy"] + build["cy"]) / 2 - 18))
+      color=RED, label="fails: fix\nthe cause,\nrun again", label_at=(check["right"] + 48, (check["cy"] + build["cy"]) / 2 - 18))
 arrow("a-green", [(check["cx"], check["bottom"] + 4), (pr["cx"], pr["y"] - 4)],
-      label="green", label_at=(check["cx"] + 8, check["bottom"] + 8))
+      label="passes", label_at=(check["cx"] + 8, check["bottom"] + 8))
 arrow("a-pr", [(pr["right"] + 4, pr["cy"]), (pull["x"] - 4, pull["cy"])],
       label="pushes, opens PR", label_at=(pr["right"] + 20, pr["cy"] - 24))
 build_end = band("band-build", build_top, pr["bottom"] + PAD - build_top, "2\nBUILD")
 
 # 3 REVIEW
 review_top = build_end + BAND_GAP
-fresh = diamond("fresh", "reviewer", review_top + PAD, "Fresh and green?", "branch up to date with base\n./check passes", h=140)
+fresh = diamond("fresh", "reviewer", review_top + PAD, "Up to date, passing?", "branch includes the latest base\n./check passes", h=140)
 review = box("review", "reviewer", fresh["bottom"] + 44, "6 · Review",
              "Comments, standards, spec, UI walk if it renders. Adds its own tests, reruns ./check.")
 merged = box("merged", "github", review["y"], "Merged",

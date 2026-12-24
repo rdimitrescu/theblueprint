@@ -81,13 +81,13 @@ def arrow(id_, points, color=INK, dashed=False, label=None, label_at=None, label
 
 
 def production_tag(id_, b):
-    x, y = b["right"] - 140, b["y"] - 13
+    x, y = b["right"] - 182, b["y"] - 13
     elements.append({
-        "id": id_, "type": "rectangle", "x": x, "y": y, "width": 128, "height": 26,
+        "id": id_, "type": "rectangle", "x": x, "y": y, "width": 170, "height": 26,
         "backgroundColor": FILL["production"], "fillStyle": "solid", "strokeColor": INK, "strokeWidth": 1,
         "roundness": {"type": 3}, "roughness": 0,
     })
-    text(f"{id_}-t", x, y + 4, 128, "production only", 14, family=5, align="center")
+    text(f"{id_}-t", x, y + 4, 170, "production mode only", 14, family=5, align="center")
 
 
 def band(id_, y, h, label):
@@ -104,11 +104,6 @@ text("title", 30, 24, 1800, "AI software factory: how one feature goes from idea
 text("subtitle", 30, 76, 1800,
      "Read top to bottom. Each column is one agent; you only ever talk to the planner. Every ticket runs steps 3 to 7 in parallel with the others.",
      17, color="#495057")
-
-legend_x = 1240
-production_tag("legend-tag", {"right": legend_x + 140, "y": 37})
-text("legend-tag-l", legend_x + 140, 30, 600, "skipped on prototype repos", 15, color="#495057")
-text("legend-lines", legend_x, 60, 740, "Lines starting Production: and Prototype: show how a step changes with the repo type", 15, color="#495057")
 
 setup = box("setup", "human", 120, "0 · Set up once",
             "./setup-machine.sh per computer: tools, skills, Gemini auto mode and its merge guard. ./init-project.sh per repo: rules, ./check, labels, and the question: prototype or production?",
@@ -225,7 +220,7 @@ arrow("a-all", [(merged["cx"], merged["bottom"] + 4), (merged["cx"], all_y),
 arrow("a-ready", [(feature_pr["x"] - 4, feature_pr["cy"]), (human_merge["right"] + 4, feature_pr["cy"])],
       label="ready\nfor you", label_at=(human_merge["right"] + 14, feature_pr["cy"] + 8), label_w=GAP - 20)
 production_tag("learn-tag", learn)
-arrow("a-learn", [(feature_pr["cx"] - 50, feature_pr["bottom"] + 4), (learn["cx"] - 50, learn["y"] - 4)],
+arrow("a-learn", [(feature_pr["cx"] - 80, feature_pr["bottom"] + 4), (learn["cx"] - 80, learn["y"] - 4)],
       color=MUTED, dashed=True)
 merge_y = learn["bottom"] + 24
 arrow("a-main", [(human_merge["cx"], human_merge["bottom"] + 4), (human_merge["cx"], merge_y),

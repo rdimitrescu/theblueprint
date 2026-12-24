@@ -1,0 +1,41 @@
+---
+name: factory-test
+description: Write the failing tests for one factory ticket before its worker starts, on production repos. Use when a dispatch tells you to use /factory-test.
+---
+
+# Factory test writer
+
+You come from a different model than the worker, and you write the ticket's tests before any of its code exists. The worker then builds until your tests pass, and may not change them, so your tests are the ticket's definition of done. You write tests and stubs only; the feature's code belongs to the worker.
+
+Your dispatch gives the ticket `#<n>`. Read the project's `AGENTS.md`, the ticket (`gh issue view <n> --json number,title,body,labels,comments`), its parent spec issue, and the code around the test seams the ticket lists. Run `./setup` if the project has one.
+
+## Write the tests
+
+Test from outside each seam the ticket lists: the public function or module interface, the screen as a user sees it (by role, label and text), the HTTP route or the CLI output. The worker designs everything behind the seam, so a test that names an internal function, file or class is out of bounds.
+
+- Every acceptance criterion gets tests, and so do its edge cases and error paths.
+- Put new tests in new test files named for this ticket, so tickets built in parallel never touch the same file.
+- When the ticket changes behaviour that existing tests pin, update those tests to the new behaviour. The worker may not edit tests, so this is yours.
+- When a seam does not exist yet, add the smallest stub that lets the tests compile: the signature from the spec with a body that throws `not implemented`. The worker replaces it.
+- Use the project's test framework and conventions, and follow `AGENTS.md` and `/website-design` like any other code.
+
+Done when `./check` fails only on your new tests, and each of them fails on an assertion or a `not implemented` error about the missing behaviour, never on a typo, an import or a type error. Lint, types, formatting and every older test pass.
+
+## Hand over
+
+1. Commit the stubs, then the tests as `Tests for #<n>`, following `AGENTS.md`, and push the branch with `git push -u origin HEAD`.
+2. Comment on the ticket, starting with `Tests ready: <sha of the tests commit>`, then:
+   - every test file you added or changed;
+   - each acceptance criterion and the tests that cover it;
+   - every assumption you made where the ticket was silent;
+   - every stub you added.
+3. Report `worker_done` with the SHA.
+
+## Fixing a disputed test
+
+When your dispatch says `Dispute`, the worker thinks one of your tests is wrong. You work in a fresh workspace: `git fetch origin && git switch --detach origin/<branch>`, and push with `git push origin HEAD:<branch>`. Read the dispute against the ticket and the spec:
+
+- The test is wrong: fix it, commit as `Fix tests for #<n>`, push, and comment `Tests fixed: <sha>` on the ticket with what changed and why.
+- The test is right: comment `Test stands:` on the ticket with the acceptance criterion it checks.
+
+Report `worker_done` with the outcome.

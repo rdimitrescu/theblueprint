@@ -163,7 +163,7 @@ tests = box("tests", "reviewer", build_top + PAD, "4 · Write the tests",
             "/factory-test: every criterion and edge case, each test failing for the right reason.", stacked=True)
 production_tag("tests-tag", tests)
 build = box("build", "worker", max(dispatch["bottom"], tests["bottom"]) + 60, "5 · Build",
-            "Writes the code until every test passes.", stacked=True)
+            "Writes the code until every test passes.\nFollows AGENTS.md and /website-design, and asks the planner when a test contradicts the ticket.", stacked=True)
 check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=150)
 pass_y = check["bottom"] + 40
 pull = box("pull", "github", pass_y - 50, "Pull request",
@@ -187,7 +187,7 @@ build_end = band("band-build", build_top, max(pull["bottom"], pass_y) + PAD - bu
 review_top = build_end + BAND_GAP
 fresh = diamond("fresh", "reviewer", review_top + PAD, "Still passing?", "branch includes the latest base\n./check passes", h=140)
 review = box("review", "reviewer", fresh["bottom"] + 44, "6 · Review",
-             "Production: full review and its own tests.\nPrototype: only bugs, security and unmet criteria.", stacked=True)
+             "Production: tests left untouched, every new comment, code standards, spec, UI walk at 3 widths, slop lint, then its own tests.\nPrototype: only bugs, security holes and unmet criteria.", stacked=True)
 merged = box("merged", "github", review["y"], "Merged",
              "Reviewer merges into the feature branch and closes the issue.")
 relay = box("relay", "planner", review["y"], "Relay",

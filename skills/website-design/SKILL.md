@@ -11,12 +11,27 @@ Tech Stack: React 19, Typescript 6, Vite 8, Tailwind CSS v4. When the project's 
 
 Do not do the following things when making the website:
 - Don't use other colours than ones explicitly mentioned in the design-system
-- Don’t add eyebrow labels, numbered section kickers (like “01 —”), or decorative accent lines above headings; let each heading stand on its own.
+- Don’t add eyebrow labels, numbered sections or section kickers (like “01 —”), or decorative accent lines above headings; let each heading stand on its own.
 - Never use emoji's.
 - Don't put a small pill badge (like "✨ New" or "Now in beta") above the hero headline.
-- Don't use em dashes.
+- Don't use em dashes, between words or anywhere else.
 - Don't add a dot grid, line grid, or noise texture to the background.
 - Don't use shimmer, animated gradient borders, or glow effects on buttons.
+- Don't use cream, beige or off-white backgrounds.
+- Don't set one word of a headline in italics or a different font.
+- Don't use the Instrument Serif font.
+- Don't use sparkle icons.
+- Don't put everything in a card; use cards only for a set of like items, never as the default wrapper for a section.
+- Don't lay out three icon cards in a row.
+- Don't give cards, quotes or callouts a coloured left border.
+- Don't add pulsing green dots or other "live" indicators.
+- Don't put blurry glows or blobs behind the hero.
+- Don't draw hills, waves or landscape shapes above the headline.
+- Don't use dithering, on images or backgrounds.
+- Don't fade, slide or reveal sections as the page scrolls.
+- Don't use the words "quiet" or "real" in copy.
+- Don't write two-word sentences ("Fast. Simple.").
+- Don't make up stats or numbers.
 - Don't show progress states: "in progress", "coming soon", "TODO", "beta", "next up", badges, apology notes, or promises of future pages.
 - Don't put a description under the page title when the first section says the same thing.
 - Don't cite sources on screen ("see chapter 4", "Figure 1"). That goes in code only.

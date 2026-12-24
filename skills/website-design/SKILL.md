@@ -42,3 +42,16 @@ Do not do the following things when making the website:
 - Don't let anything jump, grow or resize when switching tabs.
 - Don't hand-write components when an approved library has one.
 - Don't use components that aren't approved or already in the project.
+
+## Motion and interaction
+
+- Confirm success on the element the person used: expand it in place and pulse once, so their eye never loses it. Keep the same element; a "Saved" label alone or a swap to a new element is not enough.
+- Crossfade icon changes with a short blur, so the change reads as a morph. A hard swap looks like a glitch.
+- Let drags and scrolls stretch past the edge with resistance and spring back (rubber band). A hard stop feels broken.
+- Bring new elements, such as a dialog or a revealed panel, in with a mask or wipe; a plain fade is the fallback. This is for things entering, not for sections revealing on scroll.
+- Stage the focus: when one thing needs attention, dim the rest. If everything is loud, nothing is.
+- The more often an action is used, the less it animates. Everyday actions get little or no motion.
+- Fitts's law: make frequent targets big and close to where the pointer or thumb already is.
+- Hick's law: every extra choice slows people down, so cut menus to what is needed.
+- Doherty threshold: respond to every input within 400 ms. When the work takes longer, show the response at once and the result when it is ready.
+- Animate with transform and opacity, so motion never shifts the layout around it.

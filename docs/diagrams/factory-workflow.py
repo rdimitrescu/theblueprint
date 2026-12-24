@@ -4,7 +4,7 @@ import json
 import textwrap
 from pathlib import Path
 
-INK, MUTED, RED, PRODUCTION = "#1e1e1e", "#868e96", "#e03131", "#e8590c"
+INK, MUTED, RED, PRODUCTION = "#1e1e1e", "#868e96", "#e03131", "#ffd8a8"
 FILL = {
     "human": "#e9ecef",
     "planner": "#a5d8ff",
@@ -78,17 +78,18 @@ def diamond(id_, col, y, title, body, h=150):
 
 
 def arrow(id_, points, color=INK, dashed=False, label=None, label_at=None, label_align="left", label_w=200):
+    production = color == PRODUCTION
     x0, y0 = points[0]
     rel = [[px - x0, py - y0] for px, py in points]
     xs, ys = [p[0] for p in rel], [p[1] for p in rel]
     elements.append({
         "id": id_, "type": "arrow", "x": x0, "y": y0, "width": max(xs) - min(xs), "height": max(ys) - min(ys),
-        "points": rel, "endArrowhead": "arrow", "strokeColor": color, "strokeWidth": 2,
+        "points": rel, "endArrowhead": "arrow", "strokeColor": color, "strokeWidth": 4 if production else 2,
         "strokeStyle": "dashed" if dashed else "solid", "roughness": 0,
     })
     if label:
         lx, ly = label_at
-        text(f"{id_}-l", lx, ly, label_w, label, LABEL_SIZE, color=color, align=label_align)
+        text(f"{id_}-l", lx, ly, label_w, label, LABEL_SIZE, color=INK if production else color, align=label_align)
 
 
 def level(a, b, offset=0):

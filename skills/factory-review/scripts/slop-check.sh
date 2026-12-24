@@ -16,6 +16,8 @@ changed="$(git diff --name-only --diff-filter=d "$base"...HEAD -- \
 [ -n "$changed" ] || { echo "No UI files changed."; exit 0; }
 
 report="$(node "$sloplint" . --json "$@" || true)"
+jq -e '.findings | type == "array"' >/dev/null 2>&1 <<<"$report" \
+  || { echo "sloplint did not produce a report; its errors are above." >&2; exit 2; }
 findings="$(jq -r --arg changed "$changed" '
   ($changed | split("\n")) as $files
   | .findings[]

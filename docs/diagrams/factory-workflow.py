@@ -91,7 +91,7 @@ def band(id_, y, h, label):
 
 text("title", 30, 24, 1800, "AI software factory: how one feature goes from idea to main", 34, family=5)
 text("subtitle", 30, 76, 1800,
-     "Read top to bottom. Each column is one agent; you only ever talk to the planner. Every ticket runs steps 3 to 6 in parallel with the others.",
+     "Read top to bottom. Each column is one agent; you only ever talk to the planner. Every ticket runs steps 3 to 7 in parallel with the others.",
      17, color="#495057")
 
 setup = box("setup", "human", 120, "0 · Set up once",
@@ -102,7 +102,7 @@ lanes = {
     "human": "Human (you)",
     "planner": "Planner · Claude Opus, high",
     "worker": "Worker ×N · Claude Opus, medium",
-    "reviewer": "Reviewer · Gemini, medium",
+    "reviewer": "Gemini · tests and review, medium",
     "github": "GitHub (the shared state)",
 }
 for col, label in lanes.items():
@@ -137,21 +137,27 @@ plan_end = band("band-plan", plan_top, tickets["bottom"] + PAD - plan_top, "1\nP
 # 2 BUILD
 build_top = plan_end + BAND_GAP
 dispatch = box("dispatch", "planner", build_top + PAD, "3 · Dispatch",
-               "One worker per ready ticket, up to 6 at once, each in its own Orca workspace and branch.")
-build = box("build", "worker", build_top + PAD, "4 · Build test-first",
-            "/tdd, one behaviour at a time: a test that fails, then just enough code to pass it. Until every criterion has a test.")
+               "Each ready ticket gets its own Orca workspace and branch. Up to 6 test writers and workers at once.")
+tests = box("tests", "reviewer", build_top + PAD, "4 · Write the tests",
+            "/factory-test, production only: every criterion, edge cases included, each test failing for the right reason.")
+build = box("build", "worker", max(dispatch["bottom"], tests["bottom"]) + 60, "5 · Build",
+            "Makes the test writer's tests pass and may not change them. On a prototype it writes happy-path tests itself.")
 check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=170)
-pr = box("pr", "worker", check["bottom"] + 40, "5 · See it work, open PR",
+pr = box("pr", "worker", check["bottom"] + 40, "6 · See it work, open PR",
          "Browser walk only if the diff changes what renders. PR into feature/<slug>.")
 pull = box("pull", "github", pr["y"], "Pull request",
            "Into feature/<slug>, labelled in-review.")
 arrow("a-dispatch", [(tickets["cx"], tickets["bottom"] + 4), (dispatch["cx"], dispatch["y"] - 4)])
-arrow("a-start", [(dispatch["right"] + 4, dispatch["cy"]), (build["x"] - 4, build["cy"])],
-      label="one ticket", label_at=(dispatch["right"] + 14, dispatch["cy"] - 24), label_w=GAP - 20)
+arrow("a-tests", [(dispatch["right"] + 4, dispatch["cy"] - 18), (tests["x"] - 4, dispatch["cy"] - 18)],
+      label="production: tests first", label_at=(dispatch["right"] + 20, dispatch["cy"] - 42), label_w=220)
+arrow("a-proto", [(dispatch["right"] + 4, dispatch["cy"] + 22), (build["cx"], dispatch["cy"] + 22), (build["cx"], build["y"] - 4)],
+      label="prototype: straight\nto the worker", label_at=(dispatch["right"] + 14, dispatch["cy"] + 30), label_w=build["cx"] - dispatch["right"] - 24)
+arrow("a-handover", [(tests["cx"], tests["bottom"] + 4), (tests["cx"], build["y"] + 30), (build["right"] + 4, build["y"] + 30)],
+      label="tests pushed: the worker\nstarts in the same workspace", label_at=(tests["cx"] + 8, tests["bottom"] + 8), label_w=240)
 arrow("a-check", [(build["cx"], build["bottom"] + 4), (check["cx"], check["y"] - 4)])
 arrow("a-red", [(check["right"] + 4, check["cy"]), (check["right"] + 40, check["cy"]),
-                (check["right"] + 40, build["cy"]), (build["right"] + 4, build["cy"])],
-      color=RED, label="fails: fix\nthe cause,\nrun again", label_at=(check["right"] + 48, (check["cy"] + build["cy"]) / 2 - 18))
+                (check["right"] + 40, build["bottom"] - 24), (build["right"] + 4, build["bottom"] - 24)],
+      color=RED, label="fails: fix\nthe cause,\nrun again", label_at=(check["right"] + 48, (check["cy"] + build["bottom"]) / 2 - 24))
 arrow("a-green", [(check["cx"], check["bottom"] + 4), (pr["cx"], pr["y"] - 4)],
       label="passes", label_at=(check["cx"] + 8, check["bottom"] + 8))
 arrow("a-pr", [(pr["right"] + 4, pr["cy"]), (pull["x"] - 4, pull["cy"])],
@@ -161,7 +167,7 @@ build_end = band("band-build", build_top, pr["bottom"] + PAD - build_top, "2\nBU
 # 3 REVIEW
 review_top = build_end + BAND_GAP
 fresh = diamond("fresh", "reviewer", review_top + PAD, "Up to date, passing?", "branch includes the latest base\n./check passes", h=140)
-review = box("review", "reviewer", fresh["bottom"] + 44, "6 · Review",
+review = box("review", "reviewer", fresh["bottom"] + 44, "7 · Review",
              "Comments, standards, spec. UI walk and slop lint. Own tests, ./check.")
 merged = box("merged", "github", review["y"], "Merged",
              "Reviewer merges into feature/<slug> and closes the issue.")
@@ -188,12 +194,12 @@ review_end = band("band-review", review_top, all_y + 20 - review_top, "3\nREVIEW
 
 # 4 SHIP
 ship_top = review_end + BAND_GAP
-feature_pr = box("feature-pr", "planner", ship_top + PAD, "7 · Feature PR",
+feature_pr = box("feature-pr", "planner", ship_top + PAD, "8 · Feature PR",
                  "When every ticket is merged: one PR from feature/<slug> into main.")
 human_merge = box("human-merge", "human", feature_pr["y"], "Check and merge",
                   "You test the feature and merge it. The only merge into main.")
 main = box("main", "github", feature_pr["y"], "main", "Updated only by you.")
-learn = box("learn", "planner", feature_pr["bottom"] + 44, "8 · Learn (production)",
+learn = box("learn", "planner", feature_pr["bottom"] + 44, "9 · Learn (production)",
             "Mistakes reviewers flagged on 2+ tickets become lint-rule issues.")
 arrow("a-all", [(merged["cx"], merged["bottom"] + 4), (merged["cx"], all_y),
                 (feature_pr["right"] + 50, all_y), (feature_pr["right"] + 50, feature_pr["cy"]),
@@ -217,8 +223,8 @@ box("rails", "human", note_y, "Safety rails",
     "Reviewers merge only into feature/<slug>. ./check scans every commit for secrets.",
     kind="note", w=half)
 box("modes", "human", note_y, "Prototype or production",
-    "Prototype: review checks bugs, security and acceptance criteria only; no Learn step. "
-    "Production: full review and Learn. With --to-main, ticket PRs target main and you merge each one.",
+    "Prototype: no test writer, review checks bugs, security and acceptance criteria only, no Learn step. "
+    "Production: Gemini writes the tests first, full review and Learn. With --to-main, ticket PRs target main and you merge each one.",
     kind="note", w=half, x=LEFT + half + 40)
 
 doc = {"type": "excalidraw", "version": 2, "source": "theblueprint", "elements": elements,

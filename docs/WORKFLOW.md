@@ -1,6 +1,6 @@
 # Factory workflow
 
-How one feature goes from an idea to `main`. The procedures live in the skills: [`/factory-plan`](../skills/factory-plan/SKILL.md), [`/factory-work`](../skills/factory-work/SKILL.md) and [`/factory-review`](../skills/factory-review/SKILL.md). This page is the map.
+How one feature goes from an idea to `main`. The procedures live in the skills: [`/factory-plan`](../skills/factory-plan/SKILL.md), [`/factory-test`](../skills/factory-test/SKILL.md), [`/factory-work`](../skills/factory-work/SKILL.md) and [`/factory-review`](../skills/factory-review/SKILL.md). This page is the map.
 
 ![Factory workflow](diagrams/factory-workflow.png)
 
@@ -14,13 +14,14 @@ Before the first feature, the planner runs [`/factory-bootstrap`](../skills/fact
 
 The models come from the project's `factory.yml`.
 
-- **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts workers and reviewers, relays reviews, and opens the final PR. On production repos it then turns mistakes reviewers found on two or more tickets into `lint-rule` tickets for the next feature.
-- **Worker** (main model, medium effort): builds one ticket test-first until `./check` is green, walks the app in a browser when the diff changes what renders, then opens a PR.
+- **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts test writers, workers and reviewers, relays reviews, and opens the final PR. On production repos it then turns mistakes reviewers found on two or more tickets into `lint-rule` tickets for the next feature.
+- **Test writer** (secondary model, medium effort, production repos only): before a ticket's worker starts, writes the ticket's tests from its acceptance criteria, edge cases and error paths included, and confirms they fail for the right reason. A ticket with no new behaviour (a `./check` fix, a `lint-rule` ticket, a pure refactor) skips it. The worker may not change these tests, so a different model from the one writing the code decides when the ticket is done.
+- **Worker** (main model, medium effort): builds one ticket until `./check` is green: on production repos it makes the test writer's tests pass, on prototypes it writes one happy-path test per acceptance criterion itself. It then walks the app in a browser when the diff changes what renders and opens a PR.
 - **Reviewer** (secondary model, medium effort): inspects the PR, cleans up comments, adds its own tests, and merges or sends the PR back. When the diff changes what renders, it also walks the app and runs [Hallmark](https://github.com/Nutlope/hallmark)'s slop linter on the changed files; `setup-machine.sh` fetches only the linter, not the Hallmark skill. The reviewer is Gemini so that reviews don't use the human's Claude usage. A planted-bug test in December 2026 found Gemini caught as many bugs as a Claude reviewer (9 of 9 each) at about twice the time, so keep it on Gemini. `setup-machine.sh` starts Antigravity in auto mode, so the reviewer runs without prompts, and installs a hook that blocks any merge or push into `main`: the reviewer merges only into feature branches. Auto mode still refuses the odd command it judges risky; the reviewer then stops and waits, so look at its terminal when a review takes over 10 minutes.
 
 ## The loop
 
-worker → `./check` → reviewer. On success the ticket moves forward; on any failure it goes back to the worker. After the third rejection the planner escalates to the human.
+Production: test writer → worker → `./check` → reviewer. Prototype: worker → `./check` → reviewer. On success the ticket moves forward; on any failure it goes back to the worker. After the third rejection the planner escalates to the human.
 
 ## GitHub state
 
@@ -29,7 +30,7 @@ Every issue of a feature carries the feature's label, named after the feature it
 | Label | Set by | Meaning |
 | --- | --- | --- |
 | `ready` | planner | ticket published, waiting for its blockers |
-| `in-progress` | planner | a worker is on it |
+| `in-progress` | planner | a test writer or a worker is on it; a `Tests ready` comment marks the hand-over |
 | `in-review` | worker | PR open, `./check` green |
 | `changes-requested` | reviewer | the latest review comment lists what to fix |
 | `approved` | reviewer | to-main mode only: waiting for the human to merge into `main` |

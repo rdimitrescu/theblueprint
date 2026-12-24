@@ -1,6 +1,6 @@
 # theblueprint
 
-A reproducible AI software factory. You describe a feature to one planner agent. It turns the feature into GitHub issues, runs a Claude worker on each one, and puts every PR through automatic checks and a review by Gemini, a second model. You check the result and merge it into `main`.
+A reproducible AI software factory. You describe a feature to one planner agent. It turns the feature into GitHub issues, runs a Claude worker on each one (on production repos, after Gemini has written its tests), and puts every PR through automatic checks and a review by Gemini, a second model. You check the result and merge it into `main`.
 
 ![Factory workflow](docs/diagrams/factory-workflow.png)
 
@@ -16,13 +16,13 @@ The flow, roles and labels are described in [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
 The planner first asks which one the repo is, and every agent sets its depth by the answer:
 
-- **Prototype**, speed over perfection: workers test the happy path, and the reviewer sends back only bugs, security holes and unmet acceptance criteria.
-- **Production**, built to be maintained: workers test edge cases and error paths, and the reviewer checks everything. After each feature the planner reads all its reviews, and every mistake found on two or more tickets becomes a `lint-rule` ticket (a lint rule, type or test that stops it for good), built with the next feature.
+- **Prototype**, speed over perfection: workers write their own happy-path tests, and the reviewer sends back only bugs, security holes and unmet acceptance criteria.
+- **Production**, built to be maintained: before each worker starts, a Gemini test writer writes the ticket's tests, edge cases and error paths included, and the worker builds until they pass without changing them. The reviewer checks everything. After each feature the planner reads all its reviews, and every mistake found on two or more tickets becomes a `lint-rule` ticket (a lint rule, type or test that stops it for good), built with the next feature.
 
 ## Layout
 
 - `AGENTS.md`: rules every agent follows (commits, comments, merging). Copied into each project.
-- `skills/`: `/factory-bootstrap`, `/factory-plan`, `/factory-work`, `/factory-review`, plus the helpers they use: `/website-design`, `/excalidraw`, `/convert-documents-to-markdown`.
+- `skills/`: `/factory-bootstrap`, `/factory-plan`, `/factory-test`, `/factory-work`, `/factory-review`, plus the helpers they use: `/website-design`, `/excalidraw`, `/convert-documents-to-markdown`.
 - `templates/`: the files `init-project.sh` copies into a project, including `factory-lib.sh` with the checks for Go, Node/TypeScript (React, Vite, Astro), Python and C.
 - `tools/`: the CLI tools agents need, and how to install them.
 - `docs/`: the workflow and its diagram.

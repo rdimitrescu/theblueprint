@@ -41,10 +41,19 @@ def wrap(content, size, width):
     return "\n".join(line for part in content.split("\n") for line in textwrap.wrap(part, chars))
 
 
-def box(id_, col, y, title, body, kind=None, w=W, x=None):
+STACK = 9
+
+
+def box(id_, col, y, title, body, kind=None, w=W, x=None, stacked=False):
     x = COL[col] if x is None else x
     body = wrap(body, BODY_SIZE, w)
     h = 16 + TITLE_SIZE * 1.25 + 6 + len(body.split("\n")) * BODY_SIZE * 1.25 + 16
+    for depth in (2, 1) if stacked else ():
+        elements.append({
+            "id": f"{id_}-stack{depth}", "type": "rectangle", "x": x + depth * STACK, "y": y + depth * STACK,
+            "width": w, "height": h, "backgroundColor": FILL[kind or col], "fillStyle": "solid",
+            "roundness": {"type": 3}, "strokeColor": INK, "strokeWidth": 1.5,
+        })
     elements.append({
         "id": id_, "type": "rectangle", "x": x, "y": y, "width": w, "height": h,
         "backgroundColor": FILL[kind or col], "fillStyle": "solid", "roundness": {"type": 3},
@@ -52,7 +61,9 @@ def box(id_, col, y, title, body, kind=None, w=W, x=None):
     })
     text(f"{id_}-t", x, y + 16, w, title, TITLE_SIZE, family=5, align="center")
     text(f"{id_}-b", x + 12, y + 16 + TITLE_SIZE * 1.25 + 6, w - 24, body, BODY_SIZE, color="#343a40", align="center")
-    return {"x": x, "y": y, "w": w, "h": h, "cx": x + w / 2, "cy": y + h / 2, "bottom": y + h, "right": x + w}
+    extra = 2 * STACK if stacked else 0
+    return {"x": x, "y": y, "w": w, "h": h, "cx": x + w / 2, "cy": y + h / 2,
+            "bottom": y + h + extra, "right": x + w + extra}
 
 
 def diamond(id_, col, y, title, body, h=150):
@@ -105,11 +116,7 @@ def band(id_, y, h, label):
 
 
 text("title", 30, 24, 2100, "AI software factory: how one feature goes from idea to main", 46, family=5)
-text("subtitle", 30, 92, 2100,
-     "Read top to bottom. Each column is one agent; you only ever talk to the planner. Every ticket runs steps 3 to 7 in parallel with the others.",
-     22, color="#495057")
-
-LANE_Y = 142
+LANE_Y = 104
 
 lanes = {
     "human": "Human (you)",
@@ -152,13 +159,13 @@ build_top = plan_end + BAND_GAP
 dispatch = box("dispatch", "planner", build_top + PAD, "3 · Dispatch",
                "Each ready ticket gets its own Orca workspace and branch. Up to 6 test writers and workers at once.")
 tests = box("tests", "reviewer", build_top + PAD, "4 · Write the tests",
-            "/factory-test: every criterion, edge cases and error paths included, each test failing for the right reason.")
+            "/factory-test: every criterion, edge cases and error paths included, each test failing for the right reason.", stacked=True)
 production_tag("tests-tag", tests)
 build = box("build", "worker", max(dispatch["bottom"], tests["bottom"]) + 60, "5 · Build",
-            "Production: makes the test writer's tests pass, touching no test file.\nPrototype: writes one happy-path test per criterion itself.")
+            "Production: makes the test writer's tests pass, touching no test file.\nPrototype: writes one happy-path test per criterion itself.", stacked=True)
 check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=170)
 pr = box("pr", "worker", check["bottom"] + 40, "6 · See it work, open PR",
-         "Browser walk only if the diff changes what renders. PR into the feature branch.")
+         "Browser walk only if the diff changes what renders. PR into the feature branch.", stacked=True)
 pull = box("pull", "github", pr["y"], "Pull request",
            "Into the feature branch, labelled in-review.")
 arrow("a-dispatch", [(tickets["cx"], tickets["bottom"] + 4), (dispatch["cx"], dispatch["y"] - 4)])
@@ -180,9 +187,9 @@ build_end = band("band-build", build_top, pr["bottom"] + PAD - build_top, "2\nBU
 
 # 3 REVIEW
 review_top = build_end + BAND_GAP
-fresh = diamond("fresh", "reviewer", review_top + PAD, "Up to date, passing?", "branch includes the latest base\n./check passes", h=140)
+fresh = diamond("fresh", "reviewer", review_top + PAD, "Still passing?", "branch includes the latest base\n./check passes", h=140)
 review = box("review", "reviewer", fresh["bottom"] + 44, "7 · Review",
-             "Production: comments, standards, spec, UI walk, slop lint, own tests.\nPrototype: only bugs, security and unmet criteria.")
+             "Production: comments, standards, spec, UI walk, slop lint, own tests.\nPrototype: only bugs, security and unmet criteria.", stacked=True)
 merged = box("merged", "github", review["y"], "Merged",
              "Reviewer merges into the feature branch and closes the issue.")
 relay = box("relay", "planner", review["y"], "Relay",

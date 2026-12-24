@@ -15,7 +15,7 @@ FILL = {
     "note": "#f8f9fa",
     "production": "#ffd8a8",
 }
-W, GAP, LEFT = 340, 110, 150
+W, GAP, LEFT = 330, 105, 150
 COL = {name: LEFT + i * (W + GAP) for i, name in enumerate(["human", "planner", "worker", "reviewer", "github"])}
 RIGHT = COL["github"] + W
 TITLE_SIZE, BODY_SIZE, LABEL_SIZE = 25, 18, 17
@@ -119,7 +119,7 @@ text("title", 30, 24, 2100, "AI software factory: how one feature goes from idea
 LANE_Y = 104
 
 lanes = {
-    "human": "Human (you)",
+    "human": "Human",
     "planner": "Planner · Opus, high",
     "worker": "Worker · Opus, medium",
     "reviewer": "Tester + reviewer · Gemini, medium",
@@ -146,7 +146,7 @@ tickets = box("tickets", "planner", grill["bottom"] + 44, "2 · Cut tickets",
 issues = box("issues", "github", tickets["y"], "Issues",
              "Parent issue = spec. One issue per ticket, labelled ready.")
 arrow("a-idea", [(idea["right"] + 4, level(idea, grill, -16)), (grill["x"] - 4, level(idea, grill, -16))],
-      label="idea,\nanswers", label_at=(idea["right"] + 8, level(idea, grill, -62)), label_w=GAP - 10)
+      label="idea,\nanswers", label_at=(idea["right"] + 8, level(idea, grill, -70)), label_w=GAP - 10)
 arrow("a-ask", [(grill["x"] - 4, level(idea, grill, 16)), (idea["right"] + 4, level(idea, grill, 16))],
       label="questions,\ntickets", label_at=(idea["right"] + 8, level(idea, grill, 22)), label_w=GAP - 10)
 arrow("a-cut", [(grill["cx"], grill["bottom"] + 4), (tickets["cx"], tickets["y"] - 4)])
@@ -157,15 +157,15 @@ plan_end = band("band-plan", plan_top, tickets["bottom"] + PAD - plan_top, "1\nP
 # 2 BUILD
 build_top = plan_end + BAND_GAP
 dispatch = box("dispatch", "planner", build_top + PAD, "3 · Dispatch",
-               "Each ready ticket gets its own Orca workspace and branch. Up to 6 test writers and workers at once.")
+               "Each ready ticket gets its own workspace and branch, up to 6 at once.")
 tests = box("tests", "reviewer", build_top + PAD, "4 · Write the tests",
-            "/factory-test: every criterion, edge cases and error paths included, each test failing for the right reason.", stacked=True)
+            "/factory-test: every criterion and edge case, each test failing for the right reason.", stacked=True)
 production_tag("tests-tag", tests)
 build = box("build", "worker", max(dispatch["bottom"], tests["bottom"]) + 60, "5 · Build",
-            "Production: makes the test writer's tests pass, touching no test file.\nPrototype: writes one happy-path test per criterion itself.", stacked=True)
-check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=170)
+            "Writes the code until every test passes.", stacked=True)
+check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=150)
 pr = box("pr", "worker", check["bottom"] + 40, "6 · See it work, open PR",
-         "Browser walk only if the diff changes what renders. PR into the feature branch.", stacked=True)
+         "Browser walk if the UI changed, then a PR into the feature branch.", stacked=True)
 pull = box("pull", "github", pr["y"], "Pull request",
            "Into the feature branch, labelled in-review.")
 arrow("a-dispatch", [(tickets["cx"], tickets["bottom"] + 4), (dispatch["cx"], dispatch["y"] - 4)])
@@ -189,7 +189,7 @@ build_end = band("band-build", build_top, pr["bottom"] + PAD - build_top, "2\nBU
 review_top = build_end + BAND_GAP
 fresh = diamond("fresh", "reviewer", review_top + PAD, "Still passing?", "branch includes the latest base\n./check passes", h=140)
 review = box("review", "reviewer", fresh["bottom"] + 44, "7 · Review",
-             "Production: comments, standards, spec, UI walk, slop lint, own tests.\nPrototype: only bugs, security and unmet criteria.", stacked=True)
+             "Production: full review and its own tests.\nPrototype: only bugs, security and unmet criteria.", stacked=True)
 merged = box("merged", "github", review["y"], "Merged",
              "Reviewer merges into the feature branch and closes the issue.")
 relay = box("relay", "planner", review["y"], "Relay",
@@ -220,18 +220,17 @@ feature_pr = box("feature-pr", "planner", ship_top + PAD, "8 · Feature PR",
 human_merge = box("human-merge", "human", feature_pr["y"], "Check and merge",
                   "You test the feature and merge it. The only merge into main.")
 main = box("main", "github", feature_pr["y"], "main", "Updated only by you.")
-learn = box("learn", "planner", feature_pr["bottom"] + 44, "9 · Learn",
-            "Mistakes reviewers flagged on 2+ tickets become lint-rule issues.")
+learn = box("learn", "worker", feature_pr["y"], "9 · Learn",
+            "Mistakes reviewers flagged on 2+ tickets become lint-rule issues.", kind="planner")
 arrow("a-all", [(merged["cx"], merged["bottom"] + 4), (merged["cx"], all_y),
-                (feature_pr["right"] + 50, all_y), (feature_pr["right"] + 50, feature_pr["cy"]),
-                (feature_pr["right"] + 4, feature_pr["cy"])],
+                (feature_pr["cx"], all_y), (feature_pr["cx"], feature_pr["y"] - 4)],
       label="all tickets merged", label_at=(review["x"] + 20, all_y - 22))
 arrow("a-ready", [(feature_pr["x"] - 4, feature_pr["cy"]), (human_merge["right"] + 4, feature_pr["cy"])],
       label="ready\nfor you", label_at=(human_merge["right"] + 14, feature_pr["cy"] + 8), label_w=GAP - 20)
 production_tag("learn-tag", learn)
-arrow("a-learn", [(feature_pr["cx"] - 80, feature_pr["bottom"] + 4), (learn["cx"] - 80, learn["y"] - 4)],
+arrow("a-learn", [(feature_pr["right"] + 4, level(feature_pr, learn)), (learn["x"] - 4, level(feature_pr, learn))],
       color=MUTED, dashed=True)
-merge_y = learn["bottom"] + 24
+merge_y = max(learn["bottom"], human_merge["bottom"], feature_pr["bottom"]) + 30
 arrow("a-main", [(human_merge["cx"], human_merge["bottom"] + 4), (human_merge["cx"], merge_y),
                  (main["cx"], merge_y), (main["cx"], main["bottom"] + 4)],
       label="you merge the feature branch into main", label_at=(build["x"] + 10, merge_y - 22), label_w=300)

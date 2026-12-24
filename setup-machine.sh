@@ -14,7 +14,6 @@ UPSTREAM_SKILLS=(
   engineering/grill-with-docs
   engineering/domain-modeling
   engineering/to-tickets
-  engineering/tdd
 )
 HALLMARK_REPO="https://github.com/Nutlope/hallmark.git"
 HALLMARK_SHA="04977e15f3dfd6ee4b74c887dac3eb52665d6c92"

@@ -80,9 +80,14 @@ Style keys on any element: `strokeColor`, `backgroundColor`, `fillStyle` (`solid
 
 ## Style for explaining
 
-- Palette (fills): blue `#a5d8ff`, green `#b2f2bb`, yellow `#ffec99`, red `#ffc9c9`, violet `#d0bfff`, grey `#e9ecef`. Stroke `#1e1e1e`, muted `#868e96`, accent `#e03131`.
-- Colour means something: one colour per layer or kind (e.g. frontend blue, backend green, storage yellow, external grey). Say so in a small legend.
-- Flow goes left→right or top→bottom. Align boxes on a grid (multiples of 20); keep 100–140px between boxes.
-- Title at the top (`fontSize` 28), labels 20, notes 16. Short labels; put the detail in a note.
-- Solid arrows for calls, dashed for async/events/optional. Label an arrow with a free `text` next to its middle.
-- Group related boxes inside a dashed, `roughness: 0`, grey rectangle with a small label in its top-left. List the group first so it draws behind.
+The picture carries the explanation; the reader should need no sentence beside it.
+
+- **Every fact is a shape.** Leave out subtitles, captions, note boxes and legend paragraphs. When a sentence seems needed, draw it instead: columns for who does what, numbered steps and bands for order, stacked cards (two offset copies behind a box) for "many run in parallel", a tag on a box for "only in this mode", and separate labelled arrows for alternative paths.
+- **Only the flow.** One-time setup, safety rules and other background go in the README, not the diagram.
+- **Variants look the same everywhere.** One tag, with one wording and colour, marks every step that exists in only one mode. A step that behaves differently per mode holds one line per mode inside its box. An arrow that only one mode takes says which in its label.
+- **Parallel things share one format.** Column headers all follow one pattern (for example `Role · model, effort`), and each concept keeps one term. Use plain words over placeholders: `the feature branch`, not `feature/<slug>`.
+- **Colour means something:** one fill per role or kind, named by a header on the diagram itself. Palette (fills): blue `#a5d8ff`, green `#b2f2bb`, yellow `#ffec99`, red `#ffc9c9`, violet `#d0bfff`, grey `#e9ecef`, orange `#ffd8a8` for tags. Stroke `#1e1e1e`, muted `#868e96`, accent `#e03131`.
+- **Straight, level arrows.** Draw arrows with `roughness: 0`; boxes can stay hand-drawn. An arrow between two side-by-side boxes uses one y inside both boxes' vertical overlap, so it stays level when the boxes differ in height. Solid arrows for the main flow, dashed for optional or async, red for loops back.
+- **Labels clear of lines.** An arrow label sits above a horizontal line or beside a vertical one, never on it. Where there is no room, move the arrow.
+- **Made to be seen as an image** (a README, a post): fill the canvas. Big text (title 44, box titles 24, box text 18, arrow labels 17), tight gaps with just room for arrow labels, and a roughly square or 4:5 canvas. After enlarging, check every title fits its box, and shorten the words rather than let one overflow.
+- Flow goes top→bottom or left→right, on a grid. Group related boxes inside a dotted, `roughness: 0`, grey rectangle with a small label in its top-left, listed first so it draws behind.

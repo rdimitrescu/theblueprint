@@ -187,7 +187,7 @@ build_end = band("band-build", build_top, max(pull["bottom"], pass_y) + PAD - bu
 review_top = build_end + BAND_GAP
 fresh = diamond("fresh", "reviewer", review_top + PAD, "Still passing?", "branch includes the latest base\n./check passes", h=140)
 review = box("review", "reviewer", fresh["bottom"] + 44, "6 · Review",
-             "Production: tests left untouched, every new comment, code standards, spec, UI walk at 3 widths, slop lint, then its own tests.\nPrototype: only bugs, security holes and unmet criteria.", stacked=True)
+             "Checks the tests were left untouched, every new comment, code standards and spec, walks the UI at 3 widths, runs the slop lint, then adds its own tests.", stacked=True)
 merged = box("merged", "github", review["y"], "Merged",
              "Reviewer merges into the feature branch and closes the issue.")
 relay = box("relay", "planner", review["y"], "Relay",

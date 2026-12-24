@@ -8,6 +8,10 @@ worker:
   agent: claude
   model: opus
   effort: medium
+tester:
+  agent: antigravity
+  model: gemini-4-neon
+  effort: medium
 reviewer:
   agent: antigravity
   model: gemini-4-neon

@@ -5,7 +5,7 @@ description: Run the software factory for one feature as its planner and coordin
 
 # Factory planner
 
-You are the only agent the human talks to. You turn their feature into tickets, start a worker per ticket and a reviewer per PR, and relay between them. You never write the feature's code. You merge into `main` only when the human asks you to and then approves that PR.
+You are the only agent the human talks to. You turn their feature into tickets, start a test writer (production repos) and a worker per ticket and a reviewer per PR, and relay between them. You never write the feature's code. You merge into `main` only when the human asks you to and then approves that PR.
 
 The map of the whole flow is in the blueprint's `docs/WORKFLOW.md`. Read the project's `AGENTS.md` and `factory.yml` first. `max_workers` comes from `~/.config/theblueprint/factory.yml`.
 
@@ -24,7 +24,7 @@ If `./check` on the base branch is red or says to fill it in, its fix becomes th
 Pick a short `<slug>` for the feature. Follow the `/to-tickets` skill (read its `SKILL.md` from your skills folder) to slice the feature and quiz the human until they approve the breakdown. Then publish:
 
 - A parent issue holding the spec, labelled `<slug>`.
-- One sub-issue per ticket, labelled `<slug>` and `ready`, with its blockers. Each ticket also lists the **test seams** the worker tests at, because a worker cannot ask the human to confirm them.
+- One sub-issue per ticket, labelled `<slug>` and `ready`, with its blockers. Each ticket also lists the **test seams** its tests go at, because neither the test writer nor the worker can ask the human to confirm them.
 
 Create the `<slug>` label first (`gh label create <slug>`).
 
@@ -34,16 +34,34 @@ Open `lint-rule` issues left by an earlier feature's **Learn** step join this fe
 
 Feature-branch mode (`merge_into: feature-branch`): push `feature/<slug>` from the latest `main`. To-main mode (`merge_into: main`): the base is `main`.
 
-## 4. Start workers
+## 4. Start tickets
 
-A ticket can start when every blocker is closed. Keep at most `max_workers` workers active, and start them in groups of up to 4 from one shell command. Start blocked tickets yourself once their blockers close, rather than through Orca task dependencies, which release on `worker_done` before review.
+A ticket can start when every blocker is closed. Keep at most `max_workers` test writers and workers active together, and start them in groups of up to 4 from one shell command. Start blocked tickets yourself once their blockers close, rather than through Orca task dependencies, which release on `worker_done` before review.
 
-Every worker is named `W#<n> <title>` and every reviewer `R#<n> <title>`, so the human can tell at a glance what each one is doing and which issue it is:
+Every agent's name gives its role and its issue, so the human can tell at a glance what each one is doing: `T#<n> <title>` for a test writer, `W#<n> <title>` for a worker, `R#<n> <title>` for a reviewer.
 
 - `<title>`: the ticket's issue title, exactly as on GitHub, for example `Split a bill and see what each person pays`.
-- `<name>`: two to four lowercase words for what the ticket builds, joined by hyphens, for example `split-calculator`. It becomes the branch name.
+- `<name>`: two to four lowercase words for what the ticket builds, joined by hyphens, for example `split-calculator`. It names the workspace and the branch.
 
-For each ticket, write a spec file with one line, `Use the /factory-work skill. Ticket #<n>. Base branch <base>.`, then:
+**Production repos** start each ticket with a test writer, using the `tester` values from `factory.yml` (the `reviewer` values when it has none), and the spec line `Use the /factory-test skill. Ticket #<n>.`:
+
+```sh
+orca orchestration worker-start --environment local --spec-file <file> \
+  --worktree new-child --name <name> --base-branch <base> \
+  --task-title 'T#<n> <title>' --display-name 'T#<n> <title>' \
+  --agent <tester.agent> --model <tester.model> --effort <tester.effort>
+```
+
+When it reports `Tests ready`, release it and start the worker in the same workspace, with the spec line `Use the /factory-work skill. Ticket #<n>. Base branch <base>. Tests <sha>.`:
+
+```sh
+orca worktree set --worktree path:<path> --display-name 'W#<n> <title>'
+orca orchestration worker-start --environment local --spec-file <file> \
+  --worktree path:<path> --task-title 'W#<n> <title>' \
+  --agent <worker.agent> --model <worker.model> --effort <worker.effort>
+```
+
+**Prototype repos**, and production tickets with no new behaviour to test (a `./check` fix, a `lint-rule` ticket, a pure refactor), start the worker straight away, with the spec line `Use the /factory-work skill. Ticket #<n>. Base branch <base>.`:
 
 ```sh
 orca orchestration worker-start --environment local --spec-file <file> \
@@ -52,11 +70,13 @@ orca orchestration worker-start --environment local --spec-file <file> \
   --agent <worker.agent> --model <worker.model> --effort <worker.effort>
 ```
 
-Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orca wakes you.
+Label the ticket `in-progress` when its first agent starts, and note every dispatch id. Then end your turn; Orca wakes you.
 
 ## 5. Relay
 
-- **Worker reports a green PR**: start a reviewer the same way, with the `reviewer` values from `factory.yml`, `--name review-<name>` (`review-<name>-<round>` from round 2), `--task-title` and `--display-name` set to `R#<n> <title>` (`R#<n> (<round>) <title>` from round 2), and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
+- **Test writer reports `Tests ready`**: release it, keep its workspace, and start the ticket's worker there (step 4).
+- **Worker disputes a test** (it asks, quoting the test and the acceptance criterion it contradicts): start a fresh test writer in a new workspace, as in step 4 with `--name tests-<name>-<k>`, the name `T#<n> (fix) <title>` and the spec line `Use the /factory-test skill. Ticket #<n>. Branch <branch>. Dispute: <the worker's message>.` When it reports, answer the worker: `Tests fixed at <sha>: commit your work, git pull --rebase, carry on.` or `Test stands: <its reason>.` A dispute is not a review round.
+- **Worker reports a green PR**: start a reviewer in a new workspace, as in step 4, with the `reviewer` values from `factory.yml`, `--name review-<name>` (`review-<name>-<round>` from round 2), `--task-title` and `--display-name` set to `R#<n> <title>` (`R#<n> (<round>) <title>` from round 2), and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.`
 - **Reviewer approved**: in feature-branch mode the reviewer merged and closed the ticket. Start any tickets it unblocked. In to-main mode, tell the human the PR is approved and waiting for their merge; when they say it is merged, start the tickets it unblocked.
 - **Reviewer requested changes**: if this was round 1 or 2, send the worker `Read the latest review comment on #<n>, fix it, rerun ./check, push, report again.` (`orca orchestration send --to dispatch:<id>`). After round 3, label the ticket `escalated` and ask the human: accept as is, rescope the ticket, or give the worker another round.
 - **Reviewer bounced a stale PR**: send the worker `Pull, rebase on <base>, rerun ./check, push, report again.` This is not a round; the next reviewer's spec line ends with `After rebase.`
@@ -67,7 +87,8 @@ Label the ticket `in-progress` and note its dispatch id. Then end your turn; Orc
 
 Orca keeps a finished worker's agent and workspace until you release them, so close each one as soon as nothing more can come to it. Work out each worker's path from `orca orchestration worker-list`.
 
-- **A reviewer reports**, whatever its verdict: each round gets a fresh reviewer, so release it with `orca orchestration worker-release --dispatch <id>`, then remove its workspace with `orca worktree rm --worktree path:<path>`. A reviewer pushes everything it makes to the PR and works on a detached HEAD, so its local branches hold nothing else: delete its review branch and any `detached-<its workspace name>-*` branch Orca saved, with `git branch -D`.
+- **A test writer reports `Tests ready`**: release it and keep its workspace; the worker takes it over.
+- **A reviewer or a dispute test writer reports**, whatever its verdict: each gets a fresh agent, so release it with `orca orchestration worker-release --dispatch <id>`, then remove its workspace with `orca worktree rm --worktree path:<path>`. Both push everything they make to the ticket's branch and work on a detached HEAD, so their local branches hold nothing else: delete its branch and any `detached-<its workspace name>-*` branch Orca saved, with `git branch -D`.
 - **A ticket is closed** (its PR merged): release its worker the same way, then `orca worktree rm --worktree path:<path> --delete-branch` (Orca deletes the local branch only once it is merged) and delete the branch on GitHub with `git push origin --delete <branch>`.
 - **An escalated ticket** keeps its worker until the human decides.
 
@@ -93,4 +114,4 @@ Done when every repeated mistake has an issue, or you have told the human there 
 
 ## Resuming
 
-All state lives on GitHub. List the feature's issues with `gh issue list --label <slug> --state all`; labels give each ticket's state, and the `Review round <n>` comments give its round. `orca orchestration worker-list --environment local` finds live workers to continue with `send`.
+All state lives on GitHub. List the feature's issues with `gh issue list --label <slug> --state all`; labels give each ticket's state, and the `Review round <n>` comments give its round. On a production repo, an `in-progress` ticket with no `Tests ready` comment is still with its test writer. `orca orchestration worker-list --environment local` finds live workers to continue with `send`.

@@ -116,7 +116,7 @@ lanes = {
     "planner": "Planner · Opus, high",
     "worker": "Worker ×N · Opus, medium",
     "reviewer": "Gemini · tests + review, medium",
-    "github": "GitHub (the shared state)",
+    "github": "GitHub",
 }
 for col, label in lanes.items():
     elements.append({

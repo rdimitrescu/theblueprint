@@ -10,7 +10,6 @@ Pick components from [references/react-components.md](references/react-component
 Tech Stack: React 19, Typescript 6, Vite 8, Tailwind CSS v4. When the project's `PROJECT.md` chose other styling, that choice wins; the rest of this skill still applies.
 
 Do not do the following things when making the website:
-- Don't use other colours than ones explicitly mentioned in the design-system
 - Don’t add eyebrow labels, numbered sections or section kickers (like “01 —”), or decorative accent lines above headings; let each heading stand on its own.
 - Never use emoji's.
 - Don't put a small pill badge (like "✨ New" or "Now in beta") above the hero headline.

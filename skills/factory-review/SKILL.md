@@ -53,7 +53,7 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
      - _Refused bequest_: inheritance mostly overridden becomes composition.
    - _Spec_: every acceptance criterion is met, nothing unasked was added.
    Look for bugs, missing error handling and security holes as well.
-6. **UI**: when the diff changes what renders (markup, components, styles), start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px, and put the screenshot paths in your comment. Logic behind the screen, such as parsing, calculations or storage, is proven by `./check` and your tests: skip the walk for it.
+6. **UI**: when the diff changes what renders (markup, components, styles), start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px, and put the screenshot paths in your comment. Then run `scripts/slop-check.sh origin/<base>` (in this skill's folder), adding `--scope app` for a screen people work in, such as a dashboard, a tool or settings. Each `FAIL` or `REFLEX` line is a finding for the worker unless `AGENTS.md` or `/website-design` says otherwise; `WARN` lines are your call. Logic behind the screen, such as parsing, calculations or storage, is proven by `./check` and your tests: skip the walk for it.
 7. **Your tests**: write tests for the acceptance criteria and edge cases the worker's tests miss. Test what this ticket must do, never that later tickets' work is absent. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
 
 ## Approve

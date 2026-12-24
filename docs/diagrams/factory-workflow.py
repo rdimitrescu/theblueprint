@@ -121,8 +121,8 @@ LANE_Y = 104
 lanes = {
     "human": "Human (you)",
     "planner": "Planner · Opus, high",
-    "worker": "Worker ×N · Opus, medium",
-    "reviewer": "Gemini · tests + review, medium",
+    "worker": "Worker · Opus, medium",
+    "reviewer": "Tester + reviewer · Gemini, medium",
     "github": "GitHub",
 }
 for col, label in lanes.items():
@@ -131,7 +131,7 @@ for col, label in lanes.items():
         "backgroundColor": FILL[col], "fillStyle": "solid", "strokeColor": INK, "strokeWidth": 1,
         "roundness": {"type": 3}, "roughness": 0,
     })
-    text(f"lane-{col}-t", COL[col], LANE_Y + 9, W, label, 20, family=5, align="center")
+    text(f"lane-{col}-t", COL[col], LANE_Y + 10, W, label, 19, family=5, align="center")
 
 PAD, BAND_GAP = 34, 22
 

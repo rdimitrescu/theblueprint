@@ -1,6 +1,6 @@
 ---
 name: factory-work
-description: Build one factory ticket test-first and open a PR once ./check is green. Use when a dispatch tells you to use /factory-work.
+description: Build one factory ticket and open a PR once ./check is green. Use when a dispatch tells you to use /factory-work.
 ---
 
 # Factory worker
@@ -15,7 +15,9 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 
 ## Build
 
-Follow the `/tdd` skill at the test seams the ticket lists. The repo type in `AGENTS.md` sets the depth:
+**When your dispatch names `Tests <sha>`**, a test writer from another model has already written the ticket's tests; its `Tests ready` comment on the ticket lists them, with the assumptions it made and the stubs it added. Build until they pass. Those test files are the ticket's definition of done: leave them exactly as they are, and add no tests of your own. Replace the stubs with real code. When a test contradicts the ticket or the spec, ask the planner, quoting the test and the acceptance criterion, and carry on with the rest while you wait.
+
+**Otherwise** write the tests yourself, at the test seams the ticket lists. The repo type in `AGENTS.md` sets the depth:
 
 - _Prototype_: one test per acceptance criterion, happy path only. Take the shortest route that works.
 - _Production_: each acceptance criterion plus its edge cases and error paths, written to be maintained.
@@ -35,5 +37,5 @@ When your diff changes what renders (markup, components, styles), green tests ar
 
 ## When you are sent back
 
-- **Review comment**: `git pull` first, because the reviewer may have pushed tests. Fix every finding in the latest `Review round` comment on the ticket. The reviewer's test commit named in that comment stays exactly as it is: make those tests pass by fixing the code. Commit, rerun `./check`, push, label the ticket `in-review`, remove `changes-requested`, and report again.
-- **Rebase**: `git pull` first, because the reviewer may have pushed tests; after a plain fetch `--force-with-lease` no longer protects them. Then rebase on the base branch, check the reviewer's test files are still there, rerun `./check`, `git push --force-with-lease`, label the ticket `in-review`, and report again.
+- **Review comment**: `git pull` first, because the reviewer may have pushed tests. Fix every finding in the latest `Review round` comment on the ticket. The reviewer's test commit named in that comment, like the test writer's, stays exactly as it is: make those tests pass by fixing the code. Commit, rerun `./check`, push, label the ticket `in-review`, remove `changes-requested`, and report again.
+- **Rebase**: `git pull` first, because the reviewer may have pushed tests; after a plain fetch `--force-with-lease` no longer protects them. Then rebase on the base branch, check the test writer's and the reviewer's test files are still there, rerun `./check`, `git push --force-with-lease`, label the ticket `in-review`, and report again.

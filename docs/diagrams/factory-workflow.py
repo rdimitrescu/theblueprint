@@ -13,6 +13,7 @@ FILL = {
     "github": "#ffec99",
     "gate": "#ffc9c9",
     "note": "#f8f9fa",
+    "production": "#ffd8a8",
 }
 W, GAP, LEFT = 280, 100, 170
 COL = {name: LEFT + i * (W + GAP) for i, name in enumerate(["human", "planner", "worker", "reviewer", "github"])}
@@ -37,7 +38,7 @@ def text(id_, x, y, w, content, size, color=INK, family=2, align="left"):
 
 def wrap(content, size, width):
     chars = int((width - 24) / (size * 0.55))
-    return "\n".join(textwrap.wrap(content, chars))
+    return "\n".join(line for part in content.split("\n") for line in textwrap.wrap(part, chars))
 
 
 def box(id_, col, y, title, body, kind=None, w=W, x=None):
@@ -79,6 +80,16 @@ def arrow(id_, points, color=INK, dashed=False, label=None, label_at=None, label
         text(f"{id_}-l", lx, ly, label_w, label, LABEL_SIZE, color=color, align=label_align)
 
 
+def production_tag(id_, b):
+    x, y = b["right"] - 140, b["y"] - 13
+    elements.append({
+        "id": id_, "type": "rectangle", "x": x, "y": y, "width": 128, "height": 26,
+        "backgroundColor": FILL["production"], "fillStyle": "solid", "strokeColor": INK, "strokeWidth": 1,
+        "roundness": {"type": 3}, "roughness": 0,
+    })
+    text(f"{id_}-t", x, y + 4, 128, "production only", 14, family=5, align="center")
+
+
 def band(id_, y, h, label):
     elements.insert(0, {
         "id": id_, "type": "rectangle", "x": 30, "y": y, "width": RIGHT + 20 - 30, "height": h,
@@ -93,6 +104,11 @@ text("title", 30, 24, 1800, "AI software factory: how one feature goes from idea
 text("subtitle", 30, 76, 1800,
      "Read top to bottom. Each column is one agent; you only ever talk to the planner. Every ticket runs steps 3 to 7 in parallel with the others.",
      17, color="#495057")
+
+legend_x = 1240
+production_tag("legend-tag", {"right": legend_x + 140, "y": 37})
+text("legend-tag-l", legend_x + 140, 30, 600, "skipped on prototype repos", 15, color="#495057")
+text("legend-lines", legend_x, 60, 740, "Lines starting Production: and Prototype: show how a step changes with the repo type", 15, color="#495057")
 
 setup = box("setup", "human", 120, "0 · Set up once",
             "./setup-machine.sh per computer: tools, skills, Gemini auto mode and its merge guard. ./init-project.sh per repo: rules, ./check, labels, and the question: prototype or production?",
@@ -139,9 +155,10 @@ build_top = plan_end + BAND_GAP
 dispatch = box("dispatch", "planner", build_top + PAD, "3 · Dispatch",
                "Each ready ticket gets its own Orca workspace and branch. Up to 6 test writers and workers at once.")
 tests = box("tests", "reviewer", build_top + PAD, "4 · Write the tests",
-            "/factory-test, production only: every criterion, edge cases included, each test failing for the right reason.")
+            "/factory-test: every criterion, edge cases and error paths included, each test failing for the right reason.")
+production_tag("tests-tag", tests)
 build = box("build", "worker", max(dispatch["bottom"], tests["bottom"]) + 60, "5 · Build",
-            "Makes the test writer's tests pass and may not change them. On a prototype it writes happy-path tests itself.")
+            "Production: makes the test writer's tests pass, touching no test file.\nPrototype: writes one happy-path test per criterion itself.")
 check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=170)
 pr = box("pr", "worker", check["bottom"] + 40, "6 · See it work, open PR",
          "Browser walk only if the diff changes what renders. PR into feature/<slug>.")
@@ -168,7 +185,7 @@ build_end = band("band-build", build_top, pr["bottom"] + PAD - build_top, "2\nBU
 review_top = build_end + BAND_GAP
 fresh = diamond("fresh", "reviewer", review_top + PAD, "Up to date, passing?", "branch includes the latest base\n./check passes", h=140)
 review = box("review", "reviewer", fresh["bottom"] + 44, "7 · Review",
-             "Comments, standards, spec. UI walk and slop lint. Own tests, ./check.")
+             "Production: comments, standards, spec, UI walk, slop lint, own tests.\nPrototype: only bugs, security and unmet criteria.")
 merged = box("merged", "github", review["y"], "Merged",
              "Reviewer merges into feature/<slug> and closes the issue.")
 relay = box("relay", "planner", review["y"], "Relay",
@@ -181,15 +198,15 @@ arrow("a-stale", [(fresh["x"] - 4, fresh["cy"]), (pr["cx"] + 40, fresh["cy"]), (
       color=RED, dashed=True, label="stale: worker rebases,\nthen a light re-review", label_at=(pr["cx"] + 48, fresh["cy"] + 8), label_w=220)
 arrow("a-review", [(fresh["cx"], fresh["bottom"] + 4), (review["cx"], review["y"] - 4)],
       label="yes", label_at=(fresh["cx"] + 8, fresh["bottom"] + 10), label_w=40)
-arrow("a-merge", [(review["right"] + 4, review["cy"]), (merged["x"] - 4, merged["cy"])],
-      label="approved", label_at=(review["right"] + 14, review["cy"] - 24), label_w=GAP - 20)
-arrow("a-changes", [(review["x"] - 4, review["cy"]), (relay["right"] + 4, review["cy"])],
-      color=RED, label="changes requested", label_at=(build["x"] + 60, review["cy"] - 24))
+arrow("a-merge", [(review["right"] + 4, merged["cy"]), (merged["x"] - 4, merged["cy"])],
+      label="approved", label_at=(review["right"] + 14, merged["cy"] - 24), label_w=GAP - 20)
+arrow("a-changes", [(review["x"] - 4, relay["cy"]), (relay["right"] + 4, relay["cy"])],
+      color=RED, label="changes requested", label_at=(build["x"] + 60, relay["cy"] - 24))
 arrow("a-again", [(relay["cx"], relay["y"] - 4), (dispatch["cx"], dispatch["bottom"] + 4)],
       color=RED, label="back to the\nsame worker", label_at=(relay["cx"] + 8, dispatch["bottom"] + 40))
 arrow("a-escalate", [(relay["x"] - 4, relay["cy"]), (escalate["right"] + 4, relay["cy"])],
       color=RED, dashed=True, label="3rd round", label_at=(escalate["right"] + 14, relay["cy"] - 24), label_w=GAP - 20)
-all_y = merged["bottom"] + 36
+all_y = max(merged["bottom"], review["bottom"]) + 36
 review_end = band("band-review", review_top, all_y + 20 - review_top, "3\nREVIEW")
 
 # 4 SHIP
@@ -199,7 +216,7 @@ feature_pr = box("feature-pr", "planner", ship_top + PAD, "8 · Feature PR",
 human_merge = box("human-merge", "human", feature_pr["y"], "Check and merge",
                   "You test the feature and merge it. The only merge into main.")
 main = box("main", "github", feature_pr["y"], "main", "Updated only by you.")
-learn = box("learn", "planner", feature_pr["bottom"] + 44, "9 · Learn (production)",
+learn = box("learn", "planner", feature_pr["bottom"] + 44, "9 · Learn",
             "Mistakes reviewers flagged on 2+ tickets become lint-rule issues.")
 arrow("a-all", [(merged["cx"], merged["bottom"] + 4), (merged["cx"], all_y),
                 (feature_pr["right"] + 50, all_y), (feature_pr["right"] + 50, feature_pr["cy"]),
@@ -207,25 +224,14 @@ arrow("a-all", [(merged["cx"], merged["bottom"] + 4), (merged["cx"], all_y),
       label="all tickets merged", label_at=(review["x"] + 20, all_y - 22))
 arrow("a-ready", [(feature_pr["x"] - 4, feature_pr["cy"]), (human_merge["right"] + 4, feature_pr["cy"])],
       label="ready\nfor you", label_at=(human_merge["right"] + 14, feature_pr["cy"] + 8), label_w=GAP - 20)
-arrow("a-learn", [(feature_pr["cx"], feature_pr["bottom"] + 4), (learn["cx"], learn["y"] - 4)],
+production_tag("learn-tag", learn)
+arrow("a-learn", [(feature_pr["cx"] - 50, feature_pr["bottom"] + 4), (learn["cx"] - 50, learn["y"] - 4)],
       color=MUTED, dashed=True)
 merge_y = learn["bottom"] + 24
 arrow("a-main", [(human_merge["cx"], human_merge["bottom"] + 4), (human_merge["cx"], merge_y),
                  (main["cx"], merge_y), (main["cx"], main["bottom"] + 4)],
       label="you merge feature/<slug> into main", label_at=(build["x"] + 10, merge_y - 22), label_w=300)
 ship_end = band("band-ship", ship_top, merge_y + 20 - ship_top, "4\nSHIP")
-
-# Notes
-note_y = ship_end + 30
-half = (RIGHT - LEFT - 40) / 2
-box("rails", "human", note_y, "Safety rails",
-    "Claude agents ask you before any merge or push to main. Gemini is blocked from merging into main by a hook. "
-    "Reviewers merge only into feature/<slug>. ./check scans every commit for secrets.",
-    kind="note", w=half)
-box("modes", "human", note_y, "Prototype or production",
-    "Prototype: no test writer, review checks bugs, security and acceptance criteria only, no Learn step. "
-    "Production: Gemini writes the tests first, full review and Learn. With --to-main, ticket PRs target main and you merge each one.",
-    kind="note", w=half, x=LEFT + half + 40)
 
 doc = {"type": "excalidraw", "version": 2, "source": "theblueprint", "elements": elements,
        "appState": {"viewBackgroundColor": "#ffffff"}, "files": {}}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Run once per computer: installs the agent tools, fetches the pinned upstream skills,
-# links every skill for Claude and Gemini, guards and auto-approves the Gemini reviewer,
-# and stores this machine's worker limit.
+# Run once per computer: installs the agent tools, fetches the pinned upstream skills and
+# Hallmark's slop linter, links every skill for Claude and Gemini, guards and auto-approves
+# the Gemini reviewer, and stores this machine's worker limit.
 #
 # Usage: ./setup-machine.sh [--max-workers N]   (default 6; a rerun keeps the last value)
 set -euo pipefail
@@ -16,6 +16,8 @@ UPSTREAM_SKILLS=(
   engineering/to-tickets
   engineering/tdd
 )
+HALLMARK_REPO="https://github.com/Nutlope/hallmark.git"
+HALLMARK_SHA="04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
 NPM_TOOLS=("@playwright/cli:playwright-cli" "@excalidraw/cli:excalidraw")
 SYSTEM_TOOLS=(git gh jq rg gitleaks node npm)
 
@@ -39,7 +41,8 @@ if [ ! -d "$blueprint/skills" ]; then
   exit 1
 fi
 
-vendor="${XDG_DATA_HOME:-$HOME/.local/share}/theblueprint/mattpocock-skills"
+data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/theblueprint"
+vendor="$data_dir/mattpocock-skills"
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/theblueprint"
 agent_dirs=("$HOME/.claude/skills" "$HOME/.gemini/config/skills")
 problems=()
@@ -58,13 +61,21 @@ if command -v npm >/dev/null; then
   done
 fi
 
+checkout_pinned() {
+  local repo="$1" sha="$2" dir="$3"
+  if [ ! -d "$dir/.git" ]; then
+    mkdir -p "$(dirname "$dir")"
+    git clone --quiet "$repo" "$dir"
+  fi
+  git -C "$dir" fetch --quiet origin "$sha" 2>/dev/null || git -C "$dir" fetch --quiet origin
+  git -C "$dir" -c advice.detachedHead=false checkout --quiet "$sha"
+}
+
 echo "== Upstream skills at ${UPSTREAM_SHA:0:7}"
-if [ ! -d "$vendor/.git" ]; then
-  mkdir -p "$(dirname "$vendor")"
-  git clone --quiet "$UPSTREAM_REPO" "$vendor"
-fi
-git -C "$vendor" fetch --quiet origin "$UPSTREAM_SHA" 2>/dev/null || git -C "$vendor" fetch --quiet origin
-git -C "$vendor" -c advice.detachedHead=false checkout --quiet "$UPSTREAM_SHA"
+checkout_pinned "$UPSTREAM_REPO" "$UPSTREAM_SHA" "$vendor"
+
+echo "== Hallmark's slop linter at ${HALLMARK_SHA:0:7}, for reviews (the skill itself stays unlinked)"
+checkout_pinned "$HALLMARK_REPO" "$HALLMARK_SHA" "$data_dir/hallmark"
 
 link_skill() {
   local name="$1" target="$2" keep_existing="${3:-}" dir link

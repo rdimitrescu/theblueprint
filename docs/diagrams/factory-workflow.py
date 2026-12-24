@@ -164,9 +164,8 @@ production_tag("tests-tag", tests)
 build = box("build", "worker", max(dispatch["bottom"], tests["bottom"]) + 60, "5 · Build",
             "Writes the code until every test passes.", stacked=True)
 check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=150)
-pr = box("pr", "worker", check["bottom"] + 40, "6 · See it work, open PR",
-         "Browser walk if the UI changed, then a PR into the feature branch.", stacked=True)
-pull = box("pull", "github", pr["y"], "Pull request",
+pass_y = check["bottom"] + 40
+pull = box("pull", "github", pass_y - 50, "Pull request",
            "Into the feature branch, labelled in-review.")
 arrow("a-dispatch", [(tickets["cx"], tickets["bottom"] + 4), (dispatch["cx"], dispatch["y"] - 4)])
 arrow("a-tests", [(dispatch["right"] + 4, dispatch["cy"] - 18), (tests["x"] - 4, dispatch["cy"] - 18)],
@@ -179,16 +178,14 @@ arrow("a-check", [(build["cx"], build["bottom"] + 4), (check["cx"], check["y"] -
 arrow("a-red", [(check["right"] + 4, check["cy"]), (check["right"] + 40, check["cy"]),
                 (check["right"] + 40, build["bottom"] - 24), (build["right"] + 4, build["bottom"] - 24)],
       color=RED, label="fails: fix\nthe cause,\nrun again", label_at=(check["right"] + 48, (check["cy"] + build["bottom"]) / 2 - 24))
-arrow("a-green", [(check["cx"], check["bottom"] + 4), (pr["cx"], pr["y"] - 4)],
-      label="passes", label_at=(check["cx"] + 8, check["bottom"] + 8))
-arrow("a-pr", [(pr["right"] + 4, level(pr, pull)), (pull["x"] - 4, level(pr, pull))],
-      label="pushes, opens PR", label_at=(pr["right"] + 20, level(pr, pull) - 28))
-build_end = band("band-build", build_top, pr["bottom"] + PAD - build_top, "2\nBUILD")
+arrow("a-green", [(check["cx"], check["bottom"] + 4), (check["cx"], pass_y), (pull["x"] - 4, pass_y)],
+      label="passes: the worker pushes and opens a PR", label_at=(check["cx"] + 20, pass_y - 28), label_w=420)
+build_end = band("band-build", build_top, max(pull["bottom"], pass_y) + PAD - build_top, "2\nBUILD")
 
 # 3 REVIEW
 review_top = build_end + BAND_GAP
 fresh = diamond("fresh", "reviewer", review_top + PAD, "Still passing?", "branch includes the latest base\n./check passes", h=140)
-review = box("review", "reviewer", fresh["bottom"] + 44, "7 · Review",
+review = box("review", "reviewer", fresh["bottom"] + 44, "6 · Review",
              "Production: full review and its own tests.\nPrototype: only bugs, security and unmet criteria.", stacked=True)
 merged = box("merged", "github", review["y"], "Merged",
              "Reviewer merges into the feature branch and closes the issue.")
@@ -198,8 +195,8 @@ escalate = box("escalate", "human", review["y"], "Escalation",
                "Only if a ticket fails review 3 times: you decide.")
 arrow("a-reviewer", [(pull["cx"], pull["bottom"] + 4), (pull["cx"], fresh["cy"]), (fresh["right"] + 4, fresh["cy"])],
       label="planner starts\na reviewer", label_at=(pull["cx"] + 8, review_top + 14), label_w=140)
-arrow("a-stale", [(fresh["x"] - 4, fresh["cy"]), (pr["cx"] + 40, fresh["cy"]), (pr["cx"] + 40, pr["bottom"] + 4)],
-      color=RED, dashed=True, label="no: the worker updates\nits branch, then a quick\nre-review", label_at=(pr["cx"] + 50, fresh["cy"] - 72), label_w=200)
+arrow("a-stale", [(fresh["x"] - 4, fresh["cy"]), (build["x"] - 40, fresh["cy"]), (build["x"] - 40, build["cy"]), (build["x"] - 4, build["cy"])],
+      color=RED, dashed=True, label="no: the worker updates\nits branch, then a quick\nre-review", label_at=(build["x"] - 30, fresh["cy"] - 72), label_w=200)
 arrow("a-review", [(fresh["cx"], fresh["bottom"] + 4), (review["cx"], review["y"] - 4)],
       label="yes", label_at=(fresh["cx"] + 8, fresh["bottom"] + 10), label_w=40)
 arrow("a-merge", [(review["right"] + 4, merged["cy"]), (merged["x"] - 4, merged["cy"])],
@@ -215,13 +212,13 @@ review_end = band("band-review", review_top, all_y + 20 - review_top, "3\nREVIEW
 
 # 4 SHIP
 ship_top = review_end + BAND_GAP
-feature_pr = box("feature-pr", "planner", ship_top + PAD, "8 · Feature PR",
+feature_pr = box("feature-pr", "planner", ship_top + PAD, "7 · Feature PR",
                  "When every ticket is merged: one PR from the feature branch into main.")
 human_merge = box("human-merge", "human", feature_pr["y"], "Check and merge",
                   "You test the feature and merge it. The only merge into main.")
 main = box("main", "github", feature_pr["y"], "main", "Updated only by you.")
-learn = box("learn", "worker", feature_pr["y"], "9 · Learn",
-            "Mistakes reviewers flagged on 2+ tickets become lint-rule issues.", kind="planner")
+learn = box("learn", "worker", feature_pr["y"], "8 · Learn",
+            "A worker turns mistakes reviewers flagged on 2+ tickets into lint-rule issues.")
 arrow("a-all", [(merged["cx"], merged["bottom"] + 4), (merged["cx"], all_y),
                 (feature_pr["cx"], all_y), (feature_pr["cx"], feature_pr["y"] - 4)],
       label="all tickets merged", label_at=(review["x"] + 20, all_y - 22))

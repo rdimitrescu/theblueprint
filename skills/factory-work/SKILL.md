@@ -15,7 +15,7 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 
 ## Build
 
-**When your dispatch names `Tests <sha>`**, a test writer from another model has already written the ticket's tests; its `Tests ready` comment on the ticket lists them, with the assumptions it made and the stubs it added. Build until they pass. Those test files are the ticket's definition of done: leave them exactly as they are, and add no tests of your own. Replace the stubs with real code. When a test contradicts the ticket or the spec, ask the planner, quoting the test and the acceptance criterion, and carry on with the rest while you wait.
+**When your dispatch names `Tests <sha>`**, a test writer from another model has already written the ticket's tests; its `Tests ready` comment on the ticket lists them, with the assumptions it made and the stubs it added. Build until they pass. Tests are the test writer's job on this ticket: create, edit or delete no test file, new or old. Replace the stubs with real code. When a test, new or old, contradicts the ticket or the spec, ask the planner, quoting the test and the acceptance criterion, and carry on with the rest while you wait.
 
 **Otherwise** write the tests yourself, at the test seams the ticket lists. The repo type in `AGENTS.md` sets the depth:
 

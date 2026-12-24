@@ -23,7 +23,9 @@ Flags: `--theme dark`, `--transparent`, `--padding <px>`, `--scale <1-16>`. Outp
 2. One idea per diagram, 5–12 boxes. Split big systems into several diagrams.
 3. Write `docs/diagrams/<name>.excalidraw`, render it next to it as `<name>.png`.
 4. Open the PNG and check it: overlaps, cut-off text, arrows pointing at nothing. Fix and re-render.
-5. Commit both files. The `.excalidraw` opens and edits at excalidraw.com.
+5. Commit both files. The `.excalidraw` opens and edits at excalidraw.com. If a generator script made it (see below), commit that too.
+
+When a generator script sits next to a diagram, change the script and rerun it; never edit its `.excalidraw` by hand, because the next run overwrites it.
 
 ## File format
 
@@ -59,7 +61,7 @@ Omitted fields get defaults. The renderer does **not** lay anything out for you:
 - **Text height:** `lines × fontSize × 1.25`. Use `\n` for line breaks. Width ≈ `chars × fontSize × 0.6`.
 - **Arrows:** `x`/`y` is the start point, `points` are offsets from it. Compute them from the shape edges (start at the edge + 4px gap). Bend with extra points: `[[0,0],[0,80],[200,80]]`.
 - **`width`/`height` are required on every element.** For arrows and lines, use the bounding box of `points`, or the render fails.
-- **Many elements?** Write a small script that generates the JSON instead of placing everything by hand.
+- **Complex, or meant to last?** When the diagram is too complex to place by hand, or will be updated rather than drawn once to explain something, write a script that generates the JSON (`<name>.py` next to the `.excalidraw`). Compute positions from each other, so a box that grows pushes the rest down and arrows follow its edges. Keep the script in the repo; it is the diagram's source.
 - **Always set `fontFamily`**, or text falls back to a serif: `5` hand-drawn, `2` clean sans, `3` monospace (code, paths).
 - **Unique `id`s.** Readable ones (`api`, `api-t`, `api-db`) make edits easier.
 

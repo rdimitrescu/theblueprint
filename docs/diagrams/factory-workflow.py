@@ -191,21 +191,21 @@ build_end = band("band-build", build_top, max(pull["bottom"], pass_y) + PAD - bu
 
 # 3 REVIEW
 review_top = build_end + BAND_GAP
-fresh = diamond("fresh", "reviewer", review_top + PAD, "Still passing?", "branch includes the latest base\n./check passes", h=140)
+fresh = diamond("fresh", "reviewer", review_top + PAD, "Gate passes?", "pushed, up to date, tests untouched,\nslop lint, ./check: a script", h=150)
 review = box("review", "reviewer", fresh["bottom"] + 44, "6 · Review",
-             "Checks the tests were left untouched, every new comment, reuse and where code lives, performance, standards and spec, walks the UI at 3 widths, runs the slop lint, then adds its own tests.", stacked=True)
+             "Judges every new comment, reuse and where code lives, performance, standards, spec, bugs and security, walks the UI at 3 widths, then adds its own tests.", stacked=True)
 merged = box("merged", "github", review["y"], "Merged",
-             "Reviewer merges into the feature branch and closes the issue.")
+             "Planner reruns the gate, merges into the feature branch and closes the issue.")
 relay = box("relay", "planner", review["y"], "Relay",
             "Sends the findings to the same worker. Closes finished workspaces.")
 escalate = box("escalate", "human", review["y"], "Escalation",
                "Only if a ticket fails review 3 times: you decide.")
 arrow("a-reviewer", [(pull["cx"], pull["bottom"] + 4), (pull["cx"], fresh["cy"]), (fresh["right"] + 4, fresh["cy"])],
-      label="planner starts\na reviewer", label_at=(pull["cx"] + 8, review_top + 14), label_w=140)
+      label="planner runs\nthe gate", label_at=(pull["cx"] + 8, review_top + 14), label_w=140)
 arrow("a-stale", [(fresh["x"] - 4, fresh["cy"]), (build["x"] - 40, fresh["cy"]), (build["x"] - 40, build["cy"]), (build["x"] - 4, build["cy"])],
-      color=RED, dashed=True, label="no: the worker updates\nits branch, then a quick\nre-review", label_at=(build["x"] - 30, fresh["cy"] - 72), label_w=200)
+      color=RED, dashed=True, label="no: the worker fixes\nit, then the gate\nruns again", label_at=(build["x"] - 30, fresh["cy"] - 72), label_w=200)
 arrow("a-review", [(fresh["cx"], fresh["bottom"] + 4), (review["cx"], review["y"] - 4)],
-      label="yes", label_at=(fresh["cx"] + 8, fresh["bottom"] + 10), label_w=40)
+      label="yes: planner starts a reviewer", label_at=(fresh["cx"] + 8, fresh["bottom"] + 10), label_w=280)
 arrow("a-merge", [(review["right"] + 4, merged["cy"]), (merged["x"] - 4, merged["cy"])],
       label="approved", label_at=(review["right"] + 14, merged["cy"] - 30), label_w=GAP - 20)
 arrow("a-changes", [(review["x"] - 4, relay["cy"]), (relay["right"] + 4, relay["cy"])],

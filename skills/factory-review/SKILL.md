@@ -26,7 +26,7 @@ Steps 1 to 3 stop the review at the first failure and go to **Send back**. Steps
 
 After a rebase bounce your dispatch says `After rebase`: run steps 1 to 3, and step 6 if the diff changes what renders, then approve. The code was already reviewed; only the rebase is new.
 
-The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, security holes, unmet acceptance criteria and comment findings; skip the smell list, and test only the acceptance criteria. _Production_: every step at full depth.
+The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, security holes, unmet acceptance criteria and comment findings; skip the smell list and the _Structure_ and _Cost_ axes, except copies of existing code, and test only the acceptance criteria. _Production_: every step at full depth.
 
 1. **Fresh**: `git merge-base --is-ancestor origin/<base> HEAD` succeeds. Otherwise comment `Rebase needed on <base>, not a review round.` on the ticket and report `bounced`.
 2. **Protected tests**: on a ticket with a `Tests ready` comment, only the test writer and reviewers change tests: in `git log --format='%h %s' --name-only origin/<base>..HEAD`, every commit that touches a test file has a subject starting `Tests for #<n>`, `Fix tests for #<n>` or `Review tests for #<n>`. On any other ticket, from round 2, your earlier test commit, named in your last `Review round` comment, is unchanged: `git diff <sha> HEAD -- <its files>` shows nothing.
@@ -37,10 +37,18 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
    - _Explains how it behaves_: write that test yourself, then delete the comment.
    - _Says never do X_: open an issue labelled `<slug>` and `lint-rule` describing the rule and its error message.
    - _Outside constraint with a linked source_: keep it.
-5. **Inspect** the diff (`git diff origin/<base>...HEAD`) on two separate axes, and report them separately:
+5. **Inspect** the diff (`git diff origin/<base>...HEAD`) on four separate axes, and report them separately:
+   - _Structure_: read past the diff into the code around it.
+     - _Reuse_: for each new function, type, component or constant, search the repo (`rg`) for code that already does the same job. Existing code is reused or extended, never copied.
+     - _Repetition_: logic that appears twice, in the diff or between the diff and existing code, moves into one shared module both call.
+     - _Placement_: each piece lives with the code it belongs to, following the repo's layout. A helper other features need moves out of the feature file into a shared module; code a single feature uses stays in that feature.
+     - _Size_: a file, function or component doing more than one job is split along its jobs. A module whose interface is as complicated as what it hides is merged into its caller or given a simpler interface.
+   - _Cost_:
+     - _Performance_: no work inside a loop that could happen once (a query, network call or file read per item), no work repeated on every request or render that could be cached or hoisted, and no unbounded list loaded or rendered whole.
+     - _Dependencies_: each new package is needed (the standard library or an existing dependency cannot do it), maintained, and sized for what it does.
+     - _Accessibility_, when the diff changes what renders: everything works by keyboard, with visible focus; inputs and icon buttons have labels; text meets contrast.
    - _Standards_: `AGENTS.md` and the repo's own docs first; then these smells, each a judgement call the repo's docs can overrule:
      - _Mysterious name_: rename until the name says what it holds or does.
-     - _Duplicated code_: extract the shared shape.
      - _Feature envy_: move the method onto the data it reaches into.
      - _Data clumps_: fields that travel together become one type.
      - _Primitive obsession_: a domain concept gets its own small type.

@@ -21,6 +21,7 @@ Run the `/grilling` skill, with `/domain-modeling` alongside it, until the human
 - **Tools**: which optional tools from the blueprint's `tools/README.md` the project needs (browser checks, live docs, containers), and any project-specific ones.
 - **Base**: the skeleton every feature builds on: folder layout, app shell, shared types, test setup, a first page or endpoint that runs.
 - **Seams for parallel work**: the module boundaries that let features proceed side by side, and the shared files that need an owner.
+- **Shared resources**: everything the app and its tests start or reach (dev servers, databases, emulators, a webhook listener, a third-party sandbox such as a Stripe test account), and how two workspaces use each at once without seeing the other's data.
 
 ## 2. Write the context
 
@@ -36,6 +37,7 @@ On a branch `feature/bootstrap`:
 1. Scaffold each module with the generator in [STACKS.md](STACKS.md) and add every tool its row lists.
 2. Make `./check` call one `check_<stack> <folder>` line per module, and `./setup` one `setup_<stack> <folder>` line; the functions live in `.factory/lib.sh`. Done when `./check` is green on the base, and red each time you plant an unused variable, a type error, a badly formatted line and a failing test.
 3. Add one test at each agreed seam, so workers see where tests go.
+4. Make every workspace self-contained, because up to `max_workers` of them run `./setup`, the app and `./check` at once on one machine. `./setup` ends with `setup_ports`, which gives the workspace 20 ports from `PORT_BASE` in `.factory/ports.env`; everything the project starts listens on `PORT_BASE` plus a fixed offset, listed in `PROJECT.md`. Data a third-party sandbox shares between workspaces is tagged with the workspace, and each workspace ignores what is not its own. A script that finds a resource taken says in its error how to get a free one. Done when `./check` and the app run green in two workspaces at the same time.
 
 ## 4. Hand over
 

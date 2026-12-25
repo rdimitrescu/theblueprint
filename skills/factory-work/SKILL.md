@@ -24,6 +24,8 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 
 **Fit the code into the codebase.** Before writing a function, type, component or constant, search the repo (`rg`) for one that already does the job, and reuse or extend it. Put each piece with the code it belongs to, following the repo's layout, and move logic you would otherwise write twice into one shared module. The reviewer checks this, and performance, on production repos.
 
+**Shared resources**: run everything you start on this workspace's own ports, from `PORT_BASE` in `.factory/ports.env`. When something you need is taken (a port, a database, a server another workspace started), ask the planner, naming it, and carry on with the rest while you wait. Each workspace is meant to have its own, so a taken one is a bug in the project's setup for the planner to schedule.
+
 **Questions** go to the planner, the only agent who talks to the human. When the ticket and spec leave open something a person would see or use (behaviour, wording, layout, what happens on an error), ask the planner, saying what you would pick and why, and carry on with the rest while you wait. Decide internal details yourself.
 
 Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `/website-design` skill.

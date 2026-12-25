@@ -98,6 +98,7 @@ Label the ticket `in-progress` when its first agent starts, and note every dispa
 - **An agent stops without reporting** (an `escalation` with a `stopReason`, or the human says one hit a limit): read its last output with `orca orchestration worker-read --dispatch <id>`.
   - A test writer or reviewer that hit its usage limit (`RESOURCE_EXHAUSTED`, `429`, "usage limit"): stop it with `worker-stop`, then start the same dispatch again in the same workspace with the `fallback` values from `factory.yml` (Claude Sonnet, medium, when it has none), keeping its name and spec. Use `fallback` for every later test writer and reviewer until the human says the limit has reset, and tell the human what you switched.
   - A worker, or an agent that stopped for any other reason: start nothing new, leave every workspace as it is, and tell the human which agent stopped, on which ticket, and its last lines. Carry on relaying the agents still running, and wait for the human's call before starting anything.
+- **A worker reports a shared resource taken**: open a ticket to give each workspace its own, through `./setup` and `PORT_BASE` (see `/factory-bootstrap`), start it ahead of the tickets that need the resource, and tell the worker to carry on with what does not need it.
 - **An agent asks for a tool**: decide with the human. An approved tool goes into `./setup` and `PROJECT.md`, so every later worker has it; answer the agent either way.
 - **Reviewer opened a `lint-rule` issue**: it is a new ticket; schedule it like the others.
 

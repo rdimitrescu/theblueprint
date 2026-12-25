@@ -43,7 +43,7 @@ echo "ok: protected tests untouched"
 
 slop="$("$here/slop-check.sh" "origin/$base" --scope "$scope" 2>&1)" || fail "the slop lint could not run: $slop"
 blocking="$(grep -E '^(FAIL|REFLEX) ' <<<"$slop" || true)"
-[ -z "$blocking" ] || fail "slop lint findings in the changed UI files:
+[ -z "$blocking" ] || fail "slop lint findings on the changed UI lines:
 $blocking"
 grep -E '^WARN ' <<<"$slop" || echo "ok: slop lint"
 

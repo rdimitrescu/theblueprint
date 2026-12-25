@@ -74,9 +74,11 @@ Label the ticket `in-progress` when its first agent starts, and note every dispa
 
 ## 5. Relay
 
+Whenever an agent is waiting on the human, open your message with what it needs, before any status: `Blocked: <agent> waits for <what>`, one line each, with your recommendation. Repeat those lines in every message until the human answers, so a wait never hides under news.
+
 - **Test writer reports `Tests ready`**: release it, keep its workspace, and start the ticket's worker there (step 4).
 - **Worker disputes a test** (it asks, quoting the test and the acceptance criterion it contradicts): start a fresh test writer in a new workspace, as in step 4 with `--name tests-<name>-<k>`, the name `T#<n> (fix) <title>` and the spec line `Use the /factory-test skill. Ticket #<n>. Branch <branch>. Dispute: <the worker's message>.` When it reports, answer the worker: `Tests fixed at <sha>: commit your work, git pull --rebase, carry on.` or `Test stands: <its reason>.` A dispute is not a review round.
-- **Worker reports a green PR**: run the review gate in its workspace: `cd <worker path> && <this skill's folder>/scripts/review-gate.sh <base> <n> <scope>`, where `<scope>` is `app` for a screen people work in (a dashboard, a tool, settings) and `page` otherwise. It runs the checks that need no judgement: branch pushed and up to date with the base, protected tests untouched, slop lint on changed UI files, and `./check`.
+- **Worker reports a green PR**: run the review gate in its workspace: `cd <worker path> && <this skill's folder>/scripts/review-gate.sh <base> <n> <scope>`, where `<scope>` is `app` for a screen people work in (a dashboard, a tool, settings) and `page` otherwise. It runs the checks that need no judgement: branch pushed and up to date with the base, protected tests untouched, slop lint on the UI lines the PR changes, and `./check`.
   - Exit 0 on a ticket not yet approved: start a reviewer in a new workspace, as in step 4, with the `reviewer` values from `factory.yml`, `--name review-<name>` (`review-<name>-<round>` from round 2), `--task-title` and `--display-name` set to `R#<n> <title>` (`R#<n> (<round>) <title>` from round 2), and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.` Add any `WARN` lines the gate printed under `Slop warnings:`.
   - Exit 0 on an approved ticket (it came back from a rebase): merge it, as below.
   - Exit 3, stale: send the worker `Pull, rebase on <base>, rerun ./check, push, report again.`
@@ -98,7 +100,7 @@ Label the ticket `in-progress` when its first agent starts, and note every dispa
 - **An agent stops without reporting** (an `escalation` with a `stopReason`, or the human says one hit a limit): read its last output with `orca orchestration worker-read --dispatch <id>`.
   - A test writer or reviewer that hit its usage limit (`RESOURCE_EXHAUSTED`, `429`, "usage limit"): stop it with `worker-stop`, then start the same dispatch again in the same workspace with the `fallback` values from `factory.yml` (Claude Sonnet, medium, when it has none), keeping its name and spec. Use `fallback` for every later test writer and reviewer until the human says the limit has reset, and tell the human what you switched.
   - A worker, or an agent that stopped for any other reason: start nothing new, leave every workspace as it is, and tell the human which agent stopped, on which ticket, and its last lines. Carry on relaying the agents still running, and wait for the human's call before starting anything.
-- **A worker reports a shared resource taken**: open a ticket to give each workspace its own, through `./setup` and `PORT_BASE` (see `/factory-bootstrap`), start it ahead of the tickets that need the resource, and tell the worker to carry on with what does not need it.
+- **An agent reports a shared resource taken**: open a ticket to give each workspace its own, through `./setup` and `PORT_BASE` (see `/factory-bootstrap`), start it ahead of the tickets that need the resource, and tell the worker to carry on with what does not need it.
 - **An agent asks for a tool**: decide with the human. An approved tool goes into `./setup` and `PROJECT.md`, so every later worker has it; answer the agent either way.
 - **Reviewer opened a `lint-rule` issue**: it is a new ticket; schedule it like the others.
 

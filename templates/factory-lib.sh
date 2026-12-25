@@ -137,6 +137,29 @@ check_secrets() {
   step "secrets" gitleaks detect --no-banner --redact --source .
 }
 
+port_open() { (: >"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+
+block_busy() {
+  local port
+  for port in $(seq "$1" $(($1 + 19))); do port_open "$port" && return 0; done
+  return 1
+}
+
+# Gives this workspace 20 ports of its own, PORT_BASE to PORT_BASE+19, so several workspaces
+# run the app and ./check at once. Anything the project starts takes its ports from here.
+setup_ports() {
+  local file=.factory/ports.env base tries=0
+  [ -f "$file" ] && return
+  base=$((20000 + $(printf '%s' "$PWD" | cksum | cut -d' ' -f1) % 2000 * 20))
+  while block_busy "$base"; do
+    base=$((base >= 59980 ? 20000 : base + 20))
+    tries=$((tries + 1))
+    [ "$tries" -lt 2000 ] || red "no free block of 20 ports between 20000 and 59999"
+  done
+  echo "PORT_BASE=$base" >"$file"
+  echo "ports    $base-$((base + 19)) for this workspace, in $file"
+}
+
 setup_env() {
   local dir
   for dir in "$@"; do

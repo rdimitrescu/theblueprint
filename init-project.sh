@@ -69,9 +69,10 @@ if [ -e "$repo/factory.yml" ]; then echo "kept     factory.yml"
 else sed "s/MERGE_INTO/$merge_into/" "$templates/factory.yml" > "$repo/factory.yml"; echo "added    factory.yml (merge_into: $merge_into)"; fi
 
 echo "== Ignored agent output"
-ignored=.playwright-cli/
-if grep -qxF "$ignored" "$repo/.gitignore" 2>/dev/null; then echo "kept     $ignored in .gitignore"
-else echo "$ignored" >> "$repo/.gitignore"; echo "added    $ignored to .gitignore"; fi
+for ignored in .playwright-cli/ .factory/ports.env; do
+  if grep -qxF "$ignored" "$repo/.gitignore" 2>/dev/null; then echo "kept     $ignored in .gitignore"
+  else echo "$ignored" >> "$repo/.gitignore"; echo "added    $ignored to .gitignore"; fi
+done
 
 echo "== ./check and ./setup"
 modules=()
@@ -114,7 +115,7 @@ if [ "${#modules[@]}" -eq 0 ]; then
   check+='red "no modules yet: add check_go, check_node, check_python or check_c lines for this project"'$'\n'
 fi
 check+="check_secrets"$'\n'"echo; echo \"./check is green\""$'\n'
-setup+="setup_env . ${dirs[*]}"$'\n'
+setup+="setup_env . ${dirs[*]}"$'\n'"setup_ports"$'\n'
 write_script check "$check"
 write_script setup "$setup"
 

@@ -14,7 +14,7 @@ Before the first feature, the planner runs [`/factory-bootstrap`](../skills/fact
 
 The models come from the project's `factory.yml`.
 
-- **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts test writers, workers and reviewers, relays reviews, and opens the final PR. On production repos it then starts the learner.
+- **Planner** (main model, high effort): the only agent the human talks to. Grills the human, writes the spec and tickets, starts test writers, workers and reviewers, relays reviews, and opens the final PR. Mid-build it brings workers' questions to the human and carries the human's answers and changes back, recording each on the ticket. On production repos it then starts the learner.
 - **Learner** (main model, medium effort, production repos only): once a feature is finished, reads all its reviews and turns every mistake found on two or more tickets into a `lint-rule` ticket for the next feature.
 - **Test writer** (secondary model, medium effort, production repos only): before a ticket's worker starts, writes the ticket's tests from its acceptance criteria, edge cases and error paths included, and confirms they fail for the right reason. A ticket with no new behaviour (a `./check` fix, a `lint-rule` ticket, a pure refactor) skips it. The worker may not change these tests, so a different model from the one writing the code decides when the ticket is done.
 - **Worker** (main model, medium effort): builds one ticket until `./check` is green: on production repos it makes the test writer's tests pass, on prototypes it writes one happy-path test per acceptance criterion itself. It then walks the app in a browser when the diff changes what renders and opens a PR.

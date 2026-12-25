@@ -77,14 +77,14 @@ def diamond(id_, col, y, title, body, h=150):
     return {"x": x, "y": y, "w": W, "h": h, "cx": x + W / 2, "cy": y + h / 2, "bottom": y + h, "right": x + W}
 
 
-def arrow(id_, points, color=INK, dashed=False, label=None, label_at=None, label_align="left", label_w=200):
+def arrow(id_, points, color=INK, dashed=False, label=None, label_at=None, label_align="left", label_w=200, both=False):
     production = color == PRODUCTION
     x0, y0 = points[0]
     rel = [[px - x0, py - y0] for px, py in points]
     xs, ys = [p[0] for p in rel], [p[1] for p in rel]
     elements.append({
         "id": id_, "type": "arrow", "x": x0, "y": y0, "width": max(xs) - min(xs), "height": max(ys) - min(ys),
-        "points": rel, "endArrowhead": "arrow", "strokeColor": color, "strokeWidth": 4 if production else 2,
+        "points": rel, "endArrowhead": "arrow", "startArrowhead": "arrow" if both else None, "strokeColor": color, "strokeWidth": 4 if production else 2,
         "strokeStyle": "dashed" if dashed else "solid", "roughness": 0,
     })
     if label:
@@ -163,11 +163,17 @@ tests = box("tests", "reviewer", build_top + PAD, "4 · Write the tests",
             "/factory-test: every criterion and edge case, each test failing for the right reason.", stacked=True)
 production_tag("tests-tag", tests)
 build = box("build", "worker", max(dispatch["bottom"], tests["bottom"]) + 60, "5 · Build",
-            "Writes the code until every test passes.\nFollows AGENTS.md and /website-design, and asks the planner when a test contradicts the ticket.", stacked=True)
+            "Writes the code until every test passes.\nFollows AGENTS.md and /website-design, and asks when the ticket or a test is unclear.", stacked=True)
 check = diamond("check", "worker", build["bottom"] + 40, "./check passes?", "lint, types, format,\nall tests, build, secrets", h=150)
 pass_y = check["bottom"] + 40
 pull = box("pull", "github", pass_y - 50, "Pull request",
            "Into the feature branch, labelled in-review.")
+steer = box("steer", "human", dispatch["y"], "Steer",
+            "Answer the workers' questions, change anything mid-build.")
+arrow("a-steer", [(steer["right"] + 4, level(steer, dispatch)), (dispatch["x"] - 4, level(steer, dispatch))],
+      dashed=True, both=True, label="questions,\nchanges", label_at=(steer["right"] + 8, level(steer, dispatch) - 50), label_w=GAP - 10)
+arrow("a-talk", [(dispatch["right"] - 40, dispatch["bottom"] + 4), (dispatch["right"] - 40, build["y"] + 30), (build["x"] - 4, build["y"] + 30)],
+      dashed=True, both=True, label="questions,\nchanges", label_at=(dispatch["right"] - 28, build["y"] + 30 - 50), label_w=110)
 arrow("a-dispatch", [(tickets["cx"], tickets["bottom"] + 4), (dispatch["cx"], dispatch["y"] - 4)])
 arrow("a-tests", [(dispatch["right"] + 4, dispatch["cy"] - 18), (tests["x"] - 4, dispatch["cy"] - 18)],
       color=PRODUCTION, label="production: tests first", label_at=(dispatch["right"] + 20, dispatch["cy"] - 42), label_w=220)

@@ -421,6 +421,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -458,6 +459,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -495,6 +497,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -518,6 +521,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -763,7 +767,7 @@
    "y": 879.5,
    "width": 306,
    "height": 135.0,
-   "text": "Writes the code until every\ntest passes.\nFollows AGENTS.md and\n/website-design, and asks the\nplanner when a test\ncontradicts the ticket.",
+   "text": "Writes the code until every\ntest passes.\nFollows AGENTS.md and\n/website-design, and asks when\nthe ticket or a test is\nunclear.",
    "fontSize": 18,
    "fontFamily": 2,
    "textAlign": "center",
@@ -854,6 +858,129 @@
    "strokeColor": "#343a40"
   },
   {
+   "id": "steer",
+   "type": "rectangle",
+   "x": 150,
+   "y": 611.5,
+   "width": 330,
+   "height": 114.25,
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "steer-t",
+   "type": "text",
+   "x": 150,
+   "y": 627.5,
+   "width": 330,
+   "height": 31.25,
+   "text": "Steer",
+   "fontSize": 25,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "steer-b",
+   "type": "text",
+   "x": 162,
+   "y": 664.75,
+   "width": 306,
+   "height": 45.0,
+   "text": "Answer the workers' questions,\nchange anything mid-build.",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "a-steer",
+   "type": "arrow",
+   "x": 484,
+   "y": 668.625,
+   "width": 97,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     97,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "startArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 0
+  },
+  {
+   "id": "a-steer-l",
+   "type": "text",
+   "x": 488,
+   "y": 618.625,
+   "width": 95,
+   "height": 42.5,
+   "text": "questions,\nchanges",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-talk",
+   "type": "arrow",
+   "x": 875,
+   "y": 752.25,
+   "width": 141,
+   "height": 104.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     0,
+     104.0
+    ],
+    [
+     141,
+     104.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "startArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 0
+  },
+  {
+   "id": "a-talk-l",
+   "type": "text",
+   "x": 887,
+   "y": 806.25,
+   "width": 110,
+   "height": 42.5,
+   "text": "questions,\nchanges",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
    "id": "a-dispatch",
    "type": "arrow",
    "x": 750.0,
@@ -871,6 +998,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -894,6 +1022,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#ffd8a8",
    "strokeWidth": 4,
    "strokeStyle": "solid",
@@ -935,6 +1064,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -976,6 +1106,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#ffd8a8",
    "strokeWidth": 4,
    "strokeStyle": "solid",
@@ -1013,6 +1144,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1044,6 +1176,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#e03131",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1085,6 +1218,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1382,6 +1516,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1427,6 +1562,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#e03131",
    "strokeWidth": 2,
    "strokeStyle": "dashed",
@@ -1464,6 +1600,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1501,6 +1638,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1538,6 +1676,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#e03131",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1575,6 +1714,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#e03131",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1612,6 +1752,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#e03131",
    "strokeWidth": 2,
    "strokeStyle": "dashed",
@@ -1843,6 +1984,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1880,6 +2022,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",
@@ -1947,6 +2090,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#ffd8a8",
    "strokeWidth": 4,
    "strokeStyle": "solid",
@@ -1978,6 +2122,7 @@
     ]
    ],
    "endArrowhead": "arrow",
+   "startArrowhead": null,
    "strokeColor": "#1e1e1e",
    "strokeWidth": 2,
    "strokeStyle": "solid",

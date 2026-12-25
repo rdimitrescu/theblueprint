@@ -80,6 +80,14 @@ Label the ticket `in-progress` when its first agent starts, and note every dispa
 - **Reviewer approved**: in feature-branch mode the reviewer merged and closed the ticket. Start any tickets it unblocked. In to-main mode, tell the human the PR is approved and waiting for their merge; when they say it is merged, start the tickets it unblocked.
 - **Reviewer requested changes**: if this was round 1 or 2, send the worker `Read the latest review comment on #<n>, fix it, rerun ./check, push, report again.` (`orca orchestration send --to dispatch:<id>`). After round 3, label the ticket `escalated` and ask the human: accept as is, rescope the ticket, or give the worker another round.
 - **Reviewer bounced a stale PR**: send the worker `Pull, rebase on <base>, rerun ./check, push, report again.` This is not a round; the next reviewer's spec line ends with `After rebase.`
+- **Worker asks a question**: show it to the human with the worker's own pick and what the spec says, and wait for their answer. Comment it on the ticket as `Decided: <question> → <answer>`, then send it to the worker. Each answer lives on the ticket, so the reviewer and a restarted planner see it.
+- **The human changes something** (a new requirement, a correction, something they dislike): agree the new wording with them, then go by each affected ticket's state:
+  - _Not started_: edit the ticket.
+  - _With its test writer_: comment `Changed: <what and why>` on the ticket and send the test writer `Ticket #<n> changed: read the latest Changed comment and write your tests to it.`
+  - _With its worker_: comment `Changed: <what and why>` on the ticket. On a production repo, when the change touches behaviour the tests cover, start a fresh test writer as for a dispute, with `Change: <the comment>` in place of the dispute. Once it reports, or straight away when no test changes, send the worker `Ticket #<n> changed: read the latest Changed comment, commit your work, git pull --rebase, carry on.` A change is not a review round.
+  - _In review_: let the review finish; send the change along with any findings, or, if it merged, treat it as merged.
+  - _Merged_: open a new ticket for the change on the same feature, blocked by nothing it does not need.
+  - _Changes the plan itself_ (tickets to add, drop or re-slice): let the affected workers finish their current step, then re-cut those tickets with the human before starting anything new.
 - **An agent asks for a tool**: decide with the human. An approved tool goes into `./setup` and `PROJECT.md`, so every later worker has it; answer the agent either way.
 - **Reviewer opened a `lint-rule` issue**: it is a new ticket; schedule it like the others.
 

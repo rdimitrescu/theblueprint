@@ -31,9 +31,13 @@ Done when `./check` fails only on your new tests, and each of them fails on an a
    - every stub you added.
 3. Report `worker_done` with the SHA.
 
-## Fixing a disputed test
+## Fixing a disputed or changed test
 
-When your dispatch says `Dispute`, the worker thinks one of your tests is wrong. You work in a fresh workspace: `git fetch origin && git switch --detach origin/<branch>`, and push with `git push origin HEAD:<branch>`. Read the dispute against the ticket and the spec:
+Your dispatch says `Dispute` when the worker thinks one of your tests is wrong, and `Change` when the human changed the ticket. Either way you work in a fresh workspace: `git fetch origin && git switch --detach origin/<branch>`, and push with `git push origin HEAD:<branch>`.
+
+For a `Change`, update every test the ticket's latest `Changed:` comment touches and add tests for anything new, then commit as `Fix tests for #<n>`, push, and comment `Tests fixed: <sha>` on the ticket listing what changed.
+
+For a `Dispute`, read it against the ticket and the spec:
 
 - The test is wrong: fix it, commit as `Fix tests for #<n>`, push, and comment `Tests fixed: <sha>` on the ticket with what changed and why.
 - The test is right: comment `Test stands:` on the ticket with the acceptance criterion it checks.

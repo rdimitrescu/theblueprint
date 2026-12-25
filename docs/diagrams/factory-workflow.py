@@ -157,8 +157,8 @@ plan_end = band("band-plan", plan_top, tickets["bottom"] + PAD - plan_top, "1\nP
 
 # 2 BUILD
 build_top = plan_end + BAND_GAP
-dispatch = box("dispatch", "planner", build_top + PAD, "3 · Dispatch",
-               "Each ready ticket gets its own workspace and branch, up to 6 at once.")
+dispatch = box("dispatch", "planner", build_top + PAD, "3 · Orchestrator",
+               "Dispatches each ready ticket to its own workspace and branch, up to 6 at once.")
 tests = box("tests", "reviewer", build_top + PAD, "4 · Write the tests",
             "/factory-test: every criterion and edge case, each test failing for the right reason.", stacked=True)
 production_tag("tests-tag", tests)

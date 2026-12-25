@@ -95,6 +95,9 @@ Label the ticket `in-progress` when its first agent starts, and note every dispa
   - _In review_: let the review finish; send the change along with any findings, or, if it merged, treat it as merged.
   - _Merged_: open a new ticket for the change on the same feature, blocked by nothing it does not need.
   - _Changes the plan itself_ (tickets to add, drop or re-slice): let the affected workers finish their current step, then re-cut those tickets with the human before starting anything new.
+- **An agent stops without reporting** (an `escalation` with a `stopReason`, or the human says one hit a limit): read its last output with `orca orchestration worker-read --dispatch <id>`.
+  - A test writer or reviewer that hit its usage limit (`RESOURCE_EXHAUSTED`, `429`, "usage limit"): stop it with `worker-stop`, then start the same dispatch again in the same workspace with the `fallback` values from `factory.yml` (Claude Sonnet, medium, when it has none), keeping its name and spec. Use `fallback` for every later test writer and reviewer until the human says the limit has reset, and tell the human what you switched.
+  - A worker, or an agent that stopped for any other reason: start nothing new, leave every workspace as it is, and tell the human which agent stopped, on which ticket, and its last lines. Carry on relaying the agents still running, and wait for the human's call before starting anything.
 - **An agent asks for a tool**: decide with the human. An approved tool goes into `./setup` and `PROJECT.md`, so every later worker has it; answer the agent either way.
 - **Reviewer opened a `lint-rule` issue**: it is a new ticket; schedule it like the others.
 

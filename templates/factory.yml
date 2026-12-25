@@ -16,3 +16,7 @@ reviewer:
   agent: antigravity
   model: gemini-4-neon
   effort: medium
+fallback:
+  agent: claude
+  model: sonnet
+  effort: medium

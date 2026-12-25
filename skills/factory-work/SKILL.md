@@ -22,6 +22,8 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 - _Prototype_: one test per acceptance criterion, happy path only. Take the shortest route that works.
 - _Production_: each acceptance criterion plus its edge cases and error paths, written to be maintained.
 
+**Questions** go to the planner, the only agent who talks to the human. When the ticket and spec leave open something a person would see or use (behaviour, wording, layout, what happens on an error), ask the planner, saying what you would pick and why, and carry on with the rest while you wait. Decide internal details yourself.
+
 Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `/website-design` skill.
 
 ## See it work (when the diff changes what renders)
@@ -38,4 +40,5 @@ When your diff changes what renders (markup, components, styles), green tests ar
 ## When you are sent back
 
 - **Review comment**: `git pull` first, because the reviewer may have pushed tests. Fix every finding in the latest `Review round` comment on the ticket. The reviewer's test commit named in that comment, like the test writer's, stays exactly as it is: make those tests pass by fixing the code. Commit, rerun `./check`, push, label the ticket `in-review`, remove `changes-requested`, and report again.
+- **Ticket changed**: read the latest `Changed:` comment on the ticket, commit your work and `git pull --rebase`, because a test writer may have updated the tests. Rework what the change touches, rerun `./check`, and carry on; a change is not a review round.
 - **Rebase**: `git pull` first, because the reviewer may have pushed tests; after a plain fetch `--force-with-lease` no longer protects them. Then rebase on the base branch, check the test writer's and the reviewer's test files are still there, rerun `./check`, `git push --force-with-lease`, label the ticket `in-review`, and report again.

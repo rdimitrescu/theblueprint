@@ -29,14 +29,16 @@ test_files='(^|/)(tests?|__tests__|spec|e2e)/|[._-](test|spec)[.][^/]+$|(^|/)tes
 allowed="^(Tests for|Fix tests for|Review tests for) #${ticket}([^0-9]|$)"
 strict=0
 gh issue view "$ticket" --json comments --jq '.comments[].body' | grep -q '^Tests ready' && strict=1
+BASE_TESTS="$(git ls-tree -r --name-only "origin/$base" | grep -E "$test_files" || true)"
+export BASE_TESTS
 breaches="$(git log --reverse --format='@@%h %s' --name-only "origin/$base..HEAD" | awk \
   -v strict="$strict" -v allowed="$allowed" -v tests="$test_files" '
+  BEGIN { n = split(ENVIRON["BASE_TESTS"], files, "\n"); for (i = 1; i <= n; i++) on_base[files[i]] = 1 }
   /^@@/ { sha = substr($1, 3); subject = substr($0, length($1) + 2)
           ok = subject ~ allowed; review = subject ~ /^Review tests for/; next }
-  NF == 0 { next }
-  strict && $0 ~ tests && !ok { print sha " \"" subject "\" changes the test file " $0; next }
-  !strict && review { protected[$0] = 1; next }
-  !strict && !ok && ($0 in protected) { print sha " \"" subject "\" changes the reviewer test file " $0 }')"
+  NF == 0 || $0 !~ tests { next }
+  ok { if (strict || review) protected[$0] = 1; next }
+  ($0 in protected) || (strict && ($0 in on_base)) { print sha " \"" subject "\" changes the protected test file " $0 }')"
 [ -z "$breaches" ] || fail "test files changed by commits that may not change them:
 $breaches"
 echo "ok: protected tests untouched"

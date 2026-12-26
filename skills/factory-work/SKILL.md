@@ -15,9 +15,9 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 
 ## Build
 
-**When your dispatch names `Tests <sha>`**, a test writer from another model has already written the ticket's tests; its `Tests ready` comment on the ticket lists them, with the assumptions it made and the stubs it added. Build until they pass. Tests are the test writer's job on this ticket: create, edit or delete no test file, new or old. Replace the stubs with real code. When a test, new or old, contradicts the ticket or the spec, ask the planner, quoting the test and the acceptance criterion, and carry on with the rest while you wait.
+**When your dispatch names `Tests <sha>`**, a test writer from another model has already written the ticket's tests; its `Tests ready` comment on the ticket lists them, with the assumptions it made and any stubs for the doors the ticket names. Build until they pass, replacing the stubs with real code. You design everything behind the doors. Leave every test file that existed before you, or that the test writer or a reviewer wrote, exactly as it is. For your own internals you may add unit tests in new test files of your own, never repeating a case their tests prove. When a test, new or old, contradicts the ticket or the spec, ask the planner, quoting the test and the acceptance criterion, and carry on with the rest while you wait.
 
-**Otherwise** write the tests yourself, at the test seams the ticket lists. The repo type in `AGENTS.md` sets the depth:
+**Otherwise** write the tests yourself, through the doors the ticket lists. The repo type in `AGENTS.md` sets the depth:
 
 - _Prototype_: one test per acceptance criterion, happy path only. Take the shortest route that works.
 - _Production_: each acceptance criterion plus its edge cases and error paths, written to be maintained.

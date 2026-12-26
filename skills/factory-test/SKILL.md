@@ -17,9 +17,10 @@ Test from outside each seam the ticket lists: the public function or module inte
 - Put new tests in new test files named for this ticket, so tickets built in parallel never touch the same file.
 - When the ticket changes behaviour that existing tests pin, update those tests to the new behaviour. The worker may not edit tests, so this is yours.
 - When a seam does not exist yet, add the smallest stub that lets the tests compile: the signature from the spec with a body that throws `not implemented`. The worker replaces it.
+- Every selector, text and frame a test touches is real: find it in `src/`, or for a screen that does not exist yet, in the ticket's wording. A third-party page (a hosted payment form, which often sits in an iframe and shows its text in the site's language) goes through the project's existing helpers for it; when there are none, open the page once with `/playwright-cli` and write the helper from what you see.
 - Use the project's test framework and conventions, and follow `AGENTS.md` and `/website-design` like any other code.
 
-Done when `./check` fails only on your new tests, and each of them fails on an assertion or a `not implemented` error about the missing behaviour, never on a typo, an import or a type error. Lint, types, formatting and every older test pass.
+Done when `./check` fails only on your new tests, and each of them fails on an assertion or a `not implemented` error about the missing behaviour, never on a typo, an import or a type error. Lint, types, formatting and every older test pass, and no two tests, new or old, expect different things from the same input.
 
 ## Hand over
 
@@ -29,7 +30,7 @@ Done when `./check` fails only on your new tests, and each of them fails on an a
    - each acceptance criterion and the tests that cover it;
    - every assumption you made where the ticket was silent;
    - every stub you added.
-3. Report `worker_done` with the SHA.
+3. Stop every process you started (a dev server, a test bench, emulators), then report `worker_done` with the SHA.
 
 ## Fixing a disputed or changed test
 

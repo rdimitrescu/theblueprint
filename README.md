@@ -6,7 +6,7 @@ A reproducible AI software factory. You describe a feature to one planner agent.
 
 ## Start
 
-1. `./setup-machine.sh [--max-workers N] [--test-slots N]`: once per computer. Checks the tools, installs the npm ones, fetches the pinned upstream skills, links every skill for Claude and Gemini, starts Gemini in auto mode behind a hook that blocks merges into `main`, and stores how many workers run at once (default 6) and how many of them may run tests at once (default one per 4 GiB of RAM beyond 6).
+1. `./setup-machine.sh [--max-workers N] [--test-slots N]`: once per computer. Checks the tools, installs the npm ones, fetches the pinned upstream skills, links every skill for Claude and Gemini, starts Gemini in auto mode behind a hook that blocks merges into `main`, and stores how many workers run at once (default 6) and how many of them may run tests at once (default one per 6 GiB of RAM beyond 6).
 2. `./init-project.sh <repo> [--to-main]`: once per repo. Adds the agent rules, `./check`, `./setup`, `factory.yml`, the ask-before-merge hook and the GitHub labels. Never overwrites an existing file. With `--to-main`, ticket PRs target `main` instead of a feature branch.
 3. Open Claude in the repo, name the chat `Planner`, and use the `/factory-plan` skill. A new project is bootstrapped first: a grilling on scope, stack and tools, then a base your colleagues can work on in parallel.
 

@@ -4,7 +4,7 @@
 # the Gemini reviewer, and stores this machine's worker limit.
 #
 # Usage: ./setup-machine.sh [--max-workers N] [--test-slots N]
-#   max-workers defaults to 6, test-slots to one per 4 GiB of RAM beyond 6; a rerun keeps the last values.
+#   max-workers defaults to 6, test-slots to one per 6 GiB of RAM beyond 6; a rerun keeps the last values.
 set -euo pipefail
 
 UPSTREAM_REPO="https://github.com/mattpocock/skills.git"
@@ -140,7 +140,7 @@ max_workers="${max_workers:-6}"
 if [ -z "$test_slots" ]; then
   if [ -r /proc/meminfo ]; then gib="$(awk '/^MemTotal:/ { print int($2 / 1048576) }' /proc/meminfo)"
   else gib=$(($(sysctl -n hw.memsize) / 1073741824)); fi
-  test_slots=$(((gib - 6) / 4))
+  test_slots=$(((gib - 6) / 6))
   [ "$test_slots" -ge 1 ] || test_slots=1
 fi
 case "$max_workers$test_slots" in *[!0-9]*) echo "--max-workers and --test-slots must be numbers" >&2; exit 1 ;; esac

@@ -143,11 +143,11 @@ memory_gib() {
 }
 
 # How many workspaces may run tests at once on this machine: test_slots in the machine config,
-# else one per 4 GiB beyond the 6 GiB the desktop and the agents themselves take.
+# else one per 6 GiB beyond the 6 GiB the desktop and the agents themselves take.
 test_slots() {
   local config="${XDG_CONFIG_HOME:-$HOME/.config}/theblueprint/factory.yml" slots=""
   [ -f "$config" ] && slots="$(sed -n 's/^test_slots: *//p' "$config")"
-  [ -n "$slots" ] || slots=$((($(memory_gib) - 6) / 4))
+  [ -n "$slots" ] || slots=$((($(memory_gib) - 6) / 6))
   echo $((slots < 1 ? 1 : slots))
 }
 

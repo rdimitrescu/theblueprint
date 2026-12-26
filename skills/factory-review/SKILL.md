@@ -32,7 +32,7 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
    - _Explains how it behaves_: write that test yourself, then delete the comment.
    - _Says never do X_: open an issue labelled `<slug>` and `lint-rule` describing the rule and its error message.
    - _Outside constraint with a linked source_: keep it.
-2. **Inspect** the diff (`git diff origin/<base>...HEAD`) on four separate axes, and report them separately:
+2. **Inspect** the diff (`git diff origin/<base>...HEAD`) on five separate axes, and report them separately:
    - _Structure_: read past the diff into the code around it.
      - _Reuse_: for each new function, type, component or constant, search the repo (`rg`) for code that already does the same job. Existing code is reused or extended, never copied.
      - _Repetition_: logic that appears twice, in the diff or between the diff and existing code, moves into one shared module both call.
@@ -55,9 +55,14 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
      - _Middle man_: a function that only delegates gets cut.
      - _Refused bequest_: inheritance mostly overridden becomes composition.
    - _Spec_: every acceptance criterion is met, nothing unasked was added. When a test writer wrote the tests, check them against the ticket as well: a test that misreads a criterion, or a criterion or assumption left untested, is yours to fix in step 4, and your comment says what you changed.
+   - _Tests_: the PR's tests are code too, and quality control means fewer, sharper ones.
+     - _Once_: each behaviour is tested once, at the lowest layer that proves it: decision logic on the pure function, a handler only for its own wiring (input checks, status codes, one happy path), the browser only for one happy path per user flow. A case repeated at another layer is a finding.
+     - _Shared setup_: a fixture or helper copied from another test file moves into the shared test helpers for that area.
+     - _Behaviour_: tests go through the seam, never into internals, and each one could fail for a reason a user would notice.
+     - _Weight_: more than about two lines of test per line of code needs a reason; name the tests that could go.
    Look for bugs, missing error handling and security holes as well.
 3. **UI**: when the diff changes what renders (markup, components, styles), start the app and use `/playwright-cli` to walk the acceptance steps at 360, 768 and 1440 px, and put the screenshot paths in your comment. Judge each line your dispatch lists under `Slop warnings`: a finding for the worker, or fine here, and say which. Logic behind the screen, such as parsing, calculations or storage, is proven by `./check` and your tests: skip the walk for it.
-4. **Your tests**: write tests for the acceptance criteria and edge cases the existing tests miss, and fix any test writer's test that misreads the ticket. Test what this ticket must do, never that later tickets' work is absent. Commit them as `Review tests for #<n>, round <round>`, push, and run `./check` again.
+4. **Your tests**: the tests are yours to correct, so fix what step 2's _Tests_ axis found: delete or merge repeated tests, move copied setup into the shared helpers, and fix any test that misreads the ticket. Add a test only where an untested path could hide a bug a user would hit, and say which bug. Test what this ticket must do, never that later tickets' work is absent. Commit as `Review tests for #<n>, round <round>`, push, and run `./check` again.
 
 ## Approve
 

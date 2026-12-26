@@ -1,0 +1,665 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "theblueprint",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 24,
+   "width": 1700,
+   "height": 50.0,
+   "text": "Testing one ticket: the planner sets the doors, the worker designs behind them",
+   "fontSize": 40,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-planner",
+   "type": "rectangle",
+   "x": 40,
+   "y": 96,
+   "width": 360,
+   "height": 44,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-planner-t",
+   "type": "text",
+   "x": 40,
+   "y": 105,
+   "width": 360,
+   "height": 27.5,
+   "text": "Planner \u00b7 Opus, high",
+   "fontSize": 22,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-tester",
+   "type": "rectangle",
+   "x": 510,
+   "y": 96,
+   "width": 360,
+   "height": 44,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-tester-t",
+   "type": "text",
+   "x": 510,
+   "y": 105,
+   "width": 360,
+   "height": 27.5,
+   "text": "Test writer \u00b7 Gemini",
+   "fontSize": 22,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-worker",
+   "type": "rectangle",
+   "x": 980,
+   "y": 96,
+   "width": 360,
+   "height": 44,
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-worker-t",
+   "type": "text",
+   "x": 980,
+   "y": 105,
+   "width": 360,
+   "height": 27.5,
+   "text": "Worker \u00b7 Opus, medium",
+   "fontSize": 22,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "lane-reviewer",
+   "type": "rectangle",
+   "x": 1450,
+   "y": 96,
+   "width": 360,
+   "height": 44,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "roughness": 0
+  },
+  {
+   "id": "lane-reviewer-t",
+   "type": "text",
+   "x": 1450,
+   "y": 105,
+   "width": 360,
+   "height": 27.5,
+   "text": "Reviewer \u00b7 Gemini",
+   "fontSize": 22,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "doors",
+   "type": "rectangle",
+   "x": 40,
+   "y": 190,
+   "width": 360,
+   "height": 183.75,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "doors-t",
+   "type": "text",
+   "x": 40,
+   "y": 206,
+   "width": 360,
+   "height": 31.25,
+   "text": "1 \u00b7 Name the doors",
+   "fontSize": 25,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "doors-b",
+   "type": "text",
+   "x": 52,
+   "y": 245.25,
+   "width": 336,
+   "height": 112.5,
+   "text": "Lists in each ticket the\ninterfaces its tests go through:\nexisting ones by name, new ones\nwith their exact name and\nsignature.",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "tests",
+   "type": "rectangle",
+   "x": 510,
+   "y": 423.75,
+   "width": 360,
+   "height": 183.75,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "tests-t",
+   "type": "text",
+   "x": 510,
+   "y": 439.75,
+   "width": 360,
+   "height": 31.25,
+   "text": "2 \u00b7 Test through the doors",
+   "fontSize": 25,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "tests-b",
+   "type": "text",
+   "x": 522,
+   "y": 479.0,
+   "width": 336,
+   "height": 112.5,
+   "text": "Reads the area's existing tests.\nSkips what they prove, extends a\nfile that fits, adds a file only\nwhen none does. Stubs only the\nnew doors.",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "build",
+   "type": "rectangle",
+   "x": 980,
+   "y": 657.5,
+   "width": 360,
+   "height": 161.25,
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "build-t",
+   "type": "text",
+   "x": 980,
+   "y": 673.5,
+   "width": 360,
+   "height": 31.25,
+   "text": "3 \u00b7 Build behind the doors",
+   "fontSize": 25,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "build-b",
+   "type": "text",
+   "x": 992,
+   "y": 712.75,
+   "width": 336,
+   "height": 90.0,
+   "text": "Designs every type, helper and\nfile. May add unit tests for its\nown code in new files, and leaves\nall other tests alone.",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "gate",
+   "type": "diamond",
+   "x": 980,
+   "y": 898.75,
+   "width": 360,
+   "height": 190,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "gate-t",
+   "type": "text",
+   "x": 980,
+   "y": 949.75,
+   "width": 360,
+   "height": 30.0,
+   "text": "Gate passes?",
+   "fontSize": 24,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "gate-b",
+   "type": "text",
+   "x": 980,
+   "y": 985.75,
+   "width": 360,
+   "height": 37.5,
+   "text": "protected tests untouched,\n./check green: a script",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "review",
+   "type": "rectangle",
+   "x": 1450,
+   "y": 903.75,
+   "width": 360,
+   "height": 183.75,
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "review-t",
+   "type": "text",
+   "x": 1450,
+   "y": 919.75,
+   "width": 360,
+   "height": 31.25,
+   "text": "4 \u00b7 Review the tests",
+   "fontSize": 25,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "review-b",
+   "type": "text",
+   "x": 1462,
+   "y": 959.0,
+   "width": 336,
+   "height": 112.5,
+   "text": "Writes the cases left for it,\nagainst the worker's code.\nDeletes or merges repeated tests.\nAdds a test only for a bug it can\nname.",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "protected",
+   "type": "rectangle",
+   "x": 510,
+   "y": 908.75,
+   "width": 360,
+   "height": 183.75,
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "roundness": {
+    "type": 3
+   },
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2
+  },
+  {
+   "id": "protected-t",
+   "type": "text",
+   "x": 510,
+   "y": 924.75,
+   "width": 360,
+   "height": 31.25,
+   "text": "Protected tests",
+   "fontSize": 25,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "protected-b",
+   "type": "text",
+   "x": 522,
+   "y": 964.0,
+   "width": 336,
+   "height": 112.5,
+   "text": "The test writer's, the\nreviewer's, and every test that\nexisted before the PR. Only the\nworker's own new test files are\nits to change.",
+   "fontSize": 18,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "strokeColor": "#343a40"
+  },
+  {
+   "id": "a-doors",
+   "type": "arrow",
+   "x": 220.0,
+   "y": 377.75,
+   "width": 286.0,
+   "height": 137.875,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     137.875
+    ],
+    [
+     286.0,
+     137.875
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "id": "a-doors-l",
+   "type": "text",
+   "x": 230.0,
+   "y": 387.75,
+   "width": 170,
+   "height": 42.5,
+   "text": "ticket with\nits doors",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-tests",
+   "type": "arrow",
+   "x": 690.0,
+   "y": 611.5,
+   "width": 286.0,
+   "height": 86.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     86.0
+    ],
+    [
+     286.0,
+     86.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "id": "a-tests-l",
+   "type": "text",
+   "x": 700.0,
+   "y": 621.5,
+   "width": 220,
+   "height": 21.25,
+   "text": "failing tests",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-left",
+   "type": "arrow",
+   "x": 874,
+   "y": 463.75,
+   "width": 756.0,
+   "height": 436.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     756.0,
+     0.0
+    ],
+    [
+     756.0,
+     436.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 0
+  },
+  {
+   "id": "a-left-l",
+   "type": "text",
+   "x": 1000,
+   "y": 471.75,
+   "width": 320,
+   "height": 42.5,
+   "text": "For the reviewer: cases that\nneed the worker's code",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-pr",
+   "type": "arrow",
+   "x": 1160.0,
+   "y": 822.75,
+   "width": 0.0,
+   "height": 72.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     72.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "id": "a-pr-l",
+   "type": "text",
+   "x": 1170.0,
+   "y": 840.75,
+   "width": 220,
+   "height": 21.25,
+   "text": "PR",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-pass",
+   "type": "arrow",
+   "x": 1344,
+   "y": 993.75,
+   "width": 102,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     102,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "id": "a-pass-l",
+   "type": "text",
+   "x": 1354,
+   "y": 965.75,
+   "width": 80,
+   "height": 21.25,
+   "text": "yes",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e1e1e"
+  },
+  {
+   "id": "a-fail",
+   "type": "arrow",
+   "x": 1250.0,
+   "y": 946.25,
+   "width": 114.0,
+   "height": 157.5,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     114.0,
+     0.0
+    ],
+    [
+     114.0,
+     -157.5
+    ],
+    [
+     94.0,
+     -157.5
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e03131",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0
+  },
+  {
+   "id": "a-fail-l",
+   "type": "text",
+   "x": 1372,
+   "y": 828.75,
+   "width": 90,
+   "height": 21.25,
+   "text": "no: fix",
+   "fontSize": 17,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e03131"
+  },
+  {
+   "id": "a-protect",
+   "type": "arrow",
+   "x": 874,
+   "y": 993.75,
+   "width": 102,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0.0
+    ],
+    [
+     102,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#868e96",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 0
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

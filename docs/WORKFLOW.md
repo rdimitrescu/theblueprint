@@ -23,6 +23,8 @@ The models come from the project's `factory.yml`.
 
 ## The loop
 
+![Testing one ticket](diagrams/ticket-testing.png)
+
 Production: test writer → worker → `./check` → review gate → reviewer. Prototype: worker → `./check` → review gate → reviewer. On success the ticket moves forward; on any failure it goes back to the worker. After the third rejection the planner escalates to the human.
 
 ## After a run

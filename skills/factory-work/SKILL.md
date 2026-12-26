@@ -26,7 +26,7 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 
 **Shared resources**: run everything you start on this workspace's own ports, from `PORT_BASE` in `.factory/ports.env`. Start anything that runs a browser, an emulator or a server for testing through `.factory/with-slot <command>`; `./check` takes its own slot. A command waiting for a test slot is the machine keeping its memory: let it wait. When something you need is taken (a port, a database, a server another workspace started), ask the planner, naming it, and carry on with the rest while you wait. Each workspace is meant to have its own, so a taken one is a bug in the project's setup for the planner to schedule.
 
-**Questions** go to the planner, the only agent who talks to the human. When the ticket and spec leave open something a person would see or use (behaviour, wording, layout, what happens on an error), ask the planner, saying what you would pick and why, and carry on with the rest while you wait. Decide internal details yourself.
+**Questions** go to the planner, the only agent who talks to the human. When the ticket and spec leave open something a person would see or use (behaviour, wording, layout, what happens on an error), ask the planner, saying what you would pick and why, then build your pick and carry on. An open question never holds back the PR: list it in the PR body, and the planner holds the merge until the human answers. Decide internal details yourself.
 
 Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `/website-design` skill.
 
@@ -37,7 +37,7 @@ When your diff changes what renders (markup, components, styles), green tests ar
 ## Hand over
 
 1. Commit following `AGENTS.md`, rerun `./check` (its secret scan reads commits), then push the branch.
-2. Open a PR into the base branch from your dispatch. Its body starts with `Closes #<n>`; if you walked the UI, list the screenshot paths below it.
+2. Open a PR into the base branch from your dispatch. Its body starts with `Closes #<n>`; below it, list under `Open questions:` each question still waiting for an answer, with the pick you built, and if you walked the UI, the screenshot paths.
 3. Label the ticket `in-review` and remove `in-progress`.
 4. Stop every process you started (a dev server, a test bench, emulators), then report `worker_done` with the PR number.
 

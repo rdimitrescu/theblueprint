@@ -74,7 +74,7 @@ Label the ticket `in-progress` when its first agent starts, and note every dispa
 
 ## 5. Relay
 
-Whenever an agent is waiting on the human, open your message with what it needs, before any status: `Blocked: <agent> waits for <what>`, one line each, with your recommendation. Repeat those lines in every message until the human answers, so a wait never hides under news.
+Whenever an agent or a merge is waiting on the human, open your message with what it needs, before any status: `Blocked: <agent> waits for <what>`, one line each, with your recommendation. Repeat those lines in every message until the human answers, so a wait never hides under news.
 
 - **Test writer reports `Tests ready`**: release it, keep its workspace, and start the ticket's worker there (step 4).
 - **Worker disputes a test** (it asks, quoting the test and the acceptance criterion it contradicts): start a fresh test writer in a new workspace, as in step 4 with `--name tests-<name>-<k>`, the name `T#<n> (fix) <title>` and the spec line `Use the /factory-test skill. Ticket #<n>. Branch <branch>. Dispute: <the worker's message>.` When it reports, answer the worker: `Tests fixed at <sha>: commit your work, git pull --rebase, carry on.` or `Test stands: <its reason>.` A dispute is not a review round.
@@ -85,11 +85,13 @@ Whenever an agent is waiting on the human, open your message with what it needs,
   - Exit 1: send the worker `Review gate failed: <the gate's output>. Fix it, push, report again.`
 
   Neither a stale nor a failed gate is a review round.
-- **Reviewer approved**: run the gate again, since the reviewer may have pushed tests and the base may have moved. On exit 3 or 1, send the worker the message above; the ticket stays approved. On exit 0, merge:
+- **Reviewer approved**: run the gate again, since the reviewer may have pushed tests and the base may have moved. On exit 3 or 1, send the worker the message above; the ticket stays approved. On exit 0, and once every question the worker asked on this ticket has a `Decided:` comment, merge; while one is open, the ticket waits approved, with a `Blocked:` line for it:
   - Feature-branch mode: `gh pr merge <pr> --merge`, close the ticket with `gh issue close <n>`, remove its status label (keep `<slug>`), and start any tickets it unblocked. Leave the branch; the worker's worktree uses it until cleanup.
   - To-main mode: label the ticket `approved`, remove `in-review`, and tell the human the PR is waiting for their merge; when they say it is merged, start the tickets it unblocked.
 - **Reviewer requested changes**: label the ticket `changes-requested` and remove `in-review`. If this was round 1 or 2, send the worker `Read the latest review comment on #<n>, fix it, rerun ./check, push, report again.` (`orca orchestration send --to dispatch:<id>`). After round 3, label the ticket `escalated` and ask the human: accept as is, rescope the ticket, or give the worker another round.
-- **Worker asks a question**: show it to the human with the worker's own pick and what the spec says, and wait for their answer. Comment it on the ticket as `Decided: <question> → <answer>`, then send it to the worker. Each answer lives on the ticket, so the reviewer and a restarted planner see it.
+- **Worker asks a question**: show it to the human with the worker's own pick and what the spec says. The worker builds its pick meanwhile and its PR goes through the gate and review as usual; only the merge waits. When the human answers, comment it on the ticket as `Decided: <question> → <answer>`, so the reviewer and a restarted planner see it. Then:
+  - The answer matches the worker's pick: send it to the worker if it is still building; once the ticket is approved, merge it.
+  - The answer differs: send it to the worker as a change (`Ticket #<n> changed: read the latest Decided comment, commit your work, git pull --rebase, carry on.`). If the PR was already reviewed, the worker reports again and the gate and a new review round follow; that round does not count towards escalation.
 - **The human changes something** (a new requirement, a correction, something they dislike): agree the new wording with them, then go by each affected ticket's state:
   - _Not started_: edit the ticket.
   - _With its test writer_: comment `Changed: <what and why>` on the ticket and send the test writer `Ticket #<n> changed: read the latest Changed comment and write your tests to it.`

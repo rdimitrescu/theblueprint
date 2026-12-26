@@ -137,6 +137,45 @@ check_secrets() {
   step "secrets" gitleaks detect --no-banner --redact --source .
 }
 
+memory_gib() {
+  if [ -r /proc/meminfo ]; then awk '/^MemTotal:/ { print int($2 / 1048576) }' /proc/meminfo
+  else echo $(($(sysctl -n hw.memsize) / 1073741824)); fi
+}
+
+# How many workspaces may run tests at once on this machine: test_slots in the machine config,
+# else one per 4 GiB beyond the 6 GiB the desktop and the agents themselves take.
+test_slots() {
+  local config="${XDG_CONFIG_HOME:-$HOME/.config}/theblueprint/factory.yml" slots=""
+  [ -f "$config" ] && slots="$(sed -n 's/^test_slots: *//p' "$config")"
+  [ -n "$slots" ] || slots=$((($(memory_gib) - 6) / 4))
+  echo $((slots < 1 ? 1 : slots))
+}
+
+# Holds one of the machine's test slots until this process and everything it started exit, so
+# however many workspaces run tests, only test_slots of them use memory for it at once.
+hold_test_slot() {
+  [ -z "${THEBLUEPRINT_TEST_SLOT:-}" ] || return 0
+  command -v flock >/dev/null || return 0
+  local dir="${XDG_RUNTIME_DIR:-/tmp}/theblueprint-test-slots" slots i fd said=""
+  slots="$(test_slots)"
+  mkdir -p "$dir"
+  while :; do
+    for i in $(seq 1 "$slots"); do
+      exec {fd}>"$dir/$i.lock"
+      if flock -n "$fd"; then
+        export THEBLUEPRINT_TEST_SLOT="$i"
+        return 0
+      fi
+      exec {fd}>&-
+    done
+    if [ -z "$said" ]; then
+      echo "waiting for a test slot: all $slots on this machine are in use (fuser $dir/*.lock shows by whom)" >&2
+      said=1
+    fi
+    sleep 2
+  done
+}
+
 port_open() { (: >"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 
 block_busy() {

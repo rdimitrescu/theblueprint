@@ -3,7 +3,8 @@
 # Hallmark's slop linter, links every skill for Claude and Gemini, guards and auto-approves
 # the Gemini reviewer, and stores this machine's worker limit.
 #
-# Usage: ./setup-machine.sh [--max-workers N]   (default 6; a rerun keeps the last value)
+# Usage: ./setup-machine.sh [--max-workers N] [--test-slots N]
+#   max-workers defaults to 6, test-slots to one per 4 GiB of RAM beyond 6; a rerun keeps the last values.
 set -euo pipefail
 
 UPSTREAM_REPO="https://github.com/mattpocock/skills.git"
@@ -21,9 +22,11 @@ NPM_TOOLS=("@playwright/cli:playwright-cli" "@excalidraw/cli:excalidraw")
 SYSTEM_TOOLS=(git gh jq rg gitleaks node npm)
 
 max_workers=""
+test_slots=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --max-workers) max_workers="${2:?--max-workers needs a number}"; shift 2 ;;
+    --test-slots) test_slots="${2:?--test-slots needs a number}"; shift 2 ;;
     -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
@@ -129,17 +132,25 @@ else
 fi
 
 echo "== Machine config"
-if [ -z "$max_workers" ] && [ -f "$config_dir/factory.yml" ]; then
-  max_workers="$(sed -n 's/^max_workers: *//p' "$config_dir/factory.yml")"
+if [ -f "$config_dir/factory.yml" ]; then
+  [ -n "$max_workers" ] || max_workers="$(sed -n 's/^max_workers: *//p' "$config_dir/factory.yml")"
+  [ -n "$test_slots" ] || test_slots="$(sed -n 's/^test_slots: *//p' "$config_dir/factory.yml")"
 fi
 max_workers="${max_workers:-6}"
-case "$max_workers" in *[!0-9]*) echo "--max-workers must be a number" >&2; exit 1 ;; esac
+if [ -z "$test_slots" ]; then
+  if [ -r /proc/meminfo ]; then gib="$(awk '/^MemTotal:/ { print int($2 / 1048576) }' /proc/meminfo)"
+  else gib=$(($(sysctl -n hw.memsize) / 1073741824)); fi
+  test_slots=$(((gib - 6) / 4))
+  [ "$test_slots" -ge 1 ] || test_slots=1
+fi
+case "$max_workers$test_slots" in *[!0-9]*) echo "--max-workers and --test-slots must be numbers" >&2; exit 1 ;; esac
 mkdir -p "$config_dir"
 cat > "$config_dir/factory.yml" <<EOF
 blueprint: $blueprint
 max_workers: $max_workers
+test_slots: $test_slots
 EOF
-echo "wrote    $config_dir/factory.yml (max_workers: $max_workers)"
+echo "wrote    $config_dir/factory.yml (max_workers: $max_workers, test_slots: $test_slots)"
 
 echo
 if [ "${#problems[@]}" -eq 0 ]; then

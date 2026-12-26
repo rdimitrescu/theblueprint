@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Runs a command in one of the machine's test slots: .factory/with-slot npm run bench
+set -euo pipefail
+# shellcheck source=/dev/null
+. "$(dirname "$0")/lib.sh"
+hold_test_slot
+exec "$@"

@@ -103,7 +103,8 @@ write_script() {
 }
 
 put "$templates/factory-lib.sh" .factory/lib.sh
-check="$(script_head "The gate every change passes: lint, types, format, build, tests, secrets.")"$'\n\n'
+put "$templates/with-slot" .factory/with-slot
+check="$(script_head "The gate every change passes: lint, types, format, build, tests, secrets.")"$'\n\n'"hold_test_slot"$'\n'
 setup="$(script_head "Prepares a fresh worktree: dependencies and local env.")"$'\n\n'
 dirs=()
 for m in "${modules[@]}"; do

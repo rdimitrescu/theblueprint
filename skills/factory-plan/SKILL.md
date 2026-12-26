@@ -24,7 +24,7 @@ If `./check` on the base branch is red or says to fill it in, its fix becomes th
 Pick a short `<slug>` for the feature. Follow the `/to-tickets` skill (read its `SKILL.md` from your skills folder) to slice the feature and quiz the human until they approve the breakdown. Then publish:
 
 - A parent issue holding the spec, labelled `<slug>`.
-- One sub-issue per ticket, labelled `<slug>` and `ready`, with its blockers. Each ticket also lists the **test seams** its tests go at, because neither the test writer nor the worker can ask the human to confirm them.
+- One sub-issue per ticket, labelled `<slug>` and `ready`, with its blockers. Each ticket also lists its **doors**, the interfaces its tests go through, because neither the test writer nor the worker can ask the human to confirm them: existing ones by name, and each new one (an endpoint, a page, a public function another module calls) with its exact name and signature. You decide the doors; everything behind them is the worker's to design.
 
 Create the `<slug>` label first (`gh label create <slug>`).
 

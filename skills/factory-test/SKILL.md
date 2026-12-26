@@ -5,13 +5,13 @@ description: Write the failing tests for one factory ticket before its worker st
 
 # Factory test writer
 
-You come from a different model than the worker, and you write the ticket's tests before any of its code exists. The worker then builds until your tests pass, and may not change them, so your tests are the ticket's definition of done. You write tests and stubs only; the feature's code belongs to the worker.
+You come from a different model than the worker, and you write the ticket's tests before any of its code exists. The worker then builds until your tests pass, and may not change them, so your tests are the ticket's definition of done. You write tests only. The worker comes from the stronger model and designs the code, so you decide no part of its structure: no functions, types, files or stubs beyond the doors the ticket names.
 
-Your dispatch gives the ticket `#<n>`. Read the project's `AGENTS.md`, the ticket (`gh issue view <n> --json number,title,body,labels,comments`), its parent spec issue, and the code around the test seams the ticket lists. Run `./setup` if the project has one.
+Your dispatch gives the ticket `#<n>`. Read the project's `AGENTS.md`, the ticket (`gh issue view <n> --json number,title,body,labels,comments`), its parent spec issue, and the code around the doors the ticket lists. Run `./setup` if the project has one.
 
 ## Write the tests
 
-Test from outside each seam the ticket lists: the public function or module interface, the screen as a user sees it (by role, label and text), the HTTP route or the CLI output. The worker designs everything behind the seam, so a test that names an internal function, file or class is out of bounds.
+Test only through doors: interfaces that already exist (a module's public functions, the screen as a user sees it by role, label and text, an HTTP route, the CLI output) and the new ones the ticket names, with the exact names and signatures it gives. Everything behind a door is the worker's to design, so a test that names a function, type or file the ticket does not is out of bounds. A refund test, for example, sends a refund event to the webhook and checks what lands in the database.
 
 Start from the tests that exist. Search (`rg`) for the tests that already cover the code and screens the ticket touches, at every level, and read them. Then, for each case the ticket needs:
 
@@ -23,7 +23,8 @@ Then:
 
 - Every acceptance criterion gets tests. Edge cases and error paths get them when the ticket or spec names them, a user can reach them, or money or access depends on them.
 - Leave existing cases as they are, unless the ticket changes the behaviour they pin: then update them to the new behaviour. The worker may not edit tests, so this is yours.
-- When a seam does not exist yet, add the smallest stub that lets the tests compile: the signature from the spec with a body that throws `not implemented`. The worker replaces it.
+- When a door the ticket names does not exist yet, add it as the ticket gives it, with a body that throws `not implemented`, so the tests compile. Add nothing else to the code.
+- A case you cannot reach through a door, because it depends on code the worker has yet to design: leave it for the reviewer, who writes it once the code exists. List it in your hand-over.
 - Every selector, text and frame a test touches is real: find it in `src/`, or for a screen that does not exist yet, in the ticket's wording. A third-party page (a hosted payment form, which often sits in an iframe and shows its text in the site's language) goes through the project's existing helpers for it; when there are none, open the page once with `/playwright-cli` and write the helper from what you see.
 - Use the project's test framework and conventions, and follow `AGENTS.md` and `/website-design` like any other code.
 
@@ -31,12 +32,13 @@ Done when `./check` fails only on your new tests, and each of them fails on an a
 
 ## Hand over
 
-1. Commit the stubs, then the tests as `Tests for #<n>`, following `AGENTS.md`, and push the branch with `git push -u origin HEAD`.
+1. Commit any door stubs, then the tests as `Tests for #<n>`, following `AGENTS.md`, and push the branch with `git push -u origin HEAD`.
 2. Comment on the ticket, starting with `Tests ready: <sha of the tests commit>`, then:
    - the existing tests you found for this area, which you extended, and why each new test file was needed;
    - each acceptance criterion and the tests that cover it;
    - every assumption you made where the ticket was silent;
-   - every stub you added.
+   - every door stub you added;
+   - under `For the reviewer:`, each case you left because it needs the worker's code, with what it must prove.
 3. Stop every process you started (a dev server, a test bench, emulators), then report `worker_done` with the SHA.
 
 ## Fixing a disputed or changed test

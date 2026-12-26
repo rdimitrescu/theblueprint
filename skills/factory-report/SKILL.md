@@ -25,12 +25,13 @@ Each answer gives numbers, and each number traces to a table or a `facts.json` f
 2. **Agents.** Every agent by wall time, with active and tool minutes, model calls and tokens. Flag wall far above active (waiting or downtime) and any agent over twice its role's median.
 3. **Tokens and cache.** Claude totals per role: input, cache writes, cache reads, output, and cache hit rate. Name the drivers: peak context near the model's limit, compactions, cache writes far above the role's median (a cold restart or an idle gap past the 1-hour cache), and output-heavy agents. For Gemini, give model calls and the unverified peak context; its tokens are not recorded.
 4. **Tools.** The top tools by total time. Every `wait for ...` row is contention or polling: name the shared resource (a port, a dev server, a test run) and the minutes it cost. Count `./check` runs per agent and spot repeats with nothing changed in between.
-5. **Quality loop.** Review rounds, test writer reruns (disputes and changes), review gate results (passed, failed, stale), escalations, and the `Decided:` and `Changed:` counts, which are interruptions for the human. Say what each points to: unclear tickets, flaky tests, wrong tests, rework.
-6. **More agents?** Peak agents against the cap, minutes at the cap, and minutes tickets waited for a free slot. Compare the critical path (blocked-by links, downtime removed) with factory time. If tickets never waited for a slot, more agents would not have helped; say whether dependencies, contention waits or hand-off gaps held the run back instead, and whether more agents would worsen contention.
-7. **Limits and failures.** Usage-limit errors, telling Gemini quota apart from third-party model limits; agents killed or tasks never completed; fallbacks used.
-8. **Bottlenecks.** The top three by minutes lost, each with its evidence, its cost in minutes and tokens, and one change that would remove it, named down to the file or setting (a blueprint skill, `factory.yml`, the project's `./setup` or test config).
+5. **Tests.** Lines of test against lines of code per ticket (`lines added` in the GitHub section); a ticket over 2 to 1 is over-tested unless its risk justifies it, so name it. Look for the same case tested at several layers and for setup copied between test files.
+6. **Quality loop.** Review rounds, test writer reruns (disputes and changes), review gate results (passed, failed, stale), escalations, and the `Decided:` and `Changed:` counts, which are interruptions for the human. Say what each points to: unclear tickets, flaky tests, wrong tests, rework.
+7. **More agents?** Peak agents against the cap, minutes at the cap, and minutes tickets waited for a free slot. Compare the critical path (blocked-by links, downtime removed) with factory time. If tickets never waited for a slot, more agents would not have helped; say whether dependencies, contention waits or hand-off gaps held the run back instead, and whether more agents would worsen contention.
+8. **Limits and failures.** Usage-limit errors, telling Gemini quota apart from third-party model limits; agents killed or tasks never completed; fallbacks used.
+9. **Bottlenecks.** The top three by minutes lost, each with its evidence, its cost in minutes and tokens, and one change that would remove it, named down to the file or setting (a blueprint skill, `factory.yml`, the project's `./setup` or test config).
 
-Done when all eight have an answer.
+Done when all nine have an answer.
 
 ## 3. Write it
 

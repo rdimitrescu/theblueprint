@@ -34,6 +34,8 @@ PRIORITY = ["./check", "review-gate.sh", "playwright-cli", "playwright", "vitest
             "npx", "pnpm", "yarn", "firebase", "stripe", "docker", "node", "python3", "python", "git", "gh",
             "orca-ide", "orca", "check", "curl", "rg", "grep", "sed", "cat", "ls"]
 TWO_WORD = {"npm", "npx", "pnpm", "yarn", "git", "gh", "firebase", "stripe", "docker", "orca", "orca-ide"}
+TEST_FILE = re.compile(r"(^|/)(tests?|__tests__|spec|e2e)/|[._-](test|spec)[.][^/]+$|(^|/)test_[^/]+$")
+GENERATED = re.compile(r"(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|go\.sum|uv\.lock|Cargo\.lock)$")
 COMMENT_KINDS = ["Tests ready", "Tests fixed", "Test stands", "Decided:", "Changed:", "Rebase needed",
                  "Review gate failed"]
 
@@ -343,9 +345,17 @@ def github(repo, tickets):
             blockers = sorted({int(x) for x in re.findall(r"(?i)blocked by[^\n]*?#(\d+)", issue.get("body") or "")})
         closing = re.compile(rf"(?i)\b(close[sd]?|fix(e[sd])?|resolve[sd]?) #{n}\b")
         pr = next((p for p in pulls if closing.search(p.get("body") or "")), None)
+        lines = Counter()
+        for changed in gh_list(f"repos/{repo}/pulls/{pr['number']}/files?per_page=100") if pr else []:
+            name = changed["filename"]
+            kind = ("generated" if GENERATED.search(name) else "test" if TEST_FILE.search(name)
+                    else "docs" if name.endswith(".md") else "code")
+            lines[kind] += changed.get("additions", 0)
         out[n] = {"title": SECRET.sub("<secret>", issue.get("title", ""))[:60],
                   "created": parse_time(issue["created_at"]), "closed": parse_time(issue.get("closed_at")),
                   "blocked_by": blockers, "comments": dict(kinds), "verdicts": dict(verdicts),
+                  "lines_added": dict(lines),
+                  "test_to_code": round(lines["test"] / lines["code"], 1) if lines["code"] else None,
                   "pr": {"number": pr["number"], "created": parse_time(pr["created_at"]),
                          "merged": parse_time(pr.get("merged_at"))} if pr else None}
     return out
@@ -588,7 +598,10 @@ def main():
     print("\n## GitHub per ticket\n")
     for n, issue in sorted(issues.items()):
         print(f"- #{n}: verdicts {issue['verdicts'] or 'none'}, comments {issue['comments'] or 'none'}, "
-              f"blocked by {issue['blocked_by'] or 'nothing'}, PR {('#' + str(issue['pr']['number'])) if issue['pr'] else 'none'}")
+              f"blocked by {issue['blocked_by'] or 'nothing'}, PR {('#' + str(issue['pr']['number'])) if issue['pr'] else 'none'}, "
+              f"lines added: code {issue['lines_added'].get('code', 0)}, tests {issue['lines_added'].get('test', 0)}"
+              f" (test to code {issue['test_to_code'] if issue['test_to_code'] is not None else '-'}"
+              f"{', over 2' if (issue['test_to_code'] or 0) > 2 else ''})")
     print("\n## Gaps with no activity\n")
     print("\n".join(f"- {iso(g['from'])} to {iso(g['to'], True)}: {g['minutes']} min"
                     f"{', ends as the machine wakes from sleep' if g['ends_with_wakeup'] else ''}" for g in down) or "- none")

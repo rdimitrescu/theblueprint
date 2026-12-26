@@ -72,4 +72,4 @@ Comment on the ticket, starting with `Review round <round>: changes requested`, 
 
 ## Report
 
-Send `worker_done` with `approved` or `changes requested`, and the PR number.
+Stop every process you started (the app, a test bench, emulators), then send `worker_done` with `approved` or `changes requested`, and the PR number.

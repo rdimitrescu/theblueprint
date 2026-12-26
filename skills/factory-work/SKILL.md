@@ -39,7 +39,7 @@ When your diff changes what renders (markup, components, styles), green tests ar
 1. Commit following `AGENTS.md`, rerun `./check` (its secret scan reads commits), then push the branch.
 2. Open a PR into the base branch from your dispatch. Its body starts with `Closes #<n>`; if you walked the UI, list the screenshot paths below it.
 3. Label the ticket `in-review` and remove `in-progress`.
-4. Report `worker_done` with the PR number.
+4. Stop every process you started (a dev server, a test bench, emulators), then report `worker_done` with the PR number.
 
 ## When you are sent back
 

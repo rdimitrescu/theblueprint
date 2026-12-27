@@ -82,7 +82,7 @@ Whenever an agent or a merge is waiting on the human, open your message with wha
   - Exit 0 on a ticket not yet approved: start a reviewer in a new workspace, as in step 4, with the `reviewer` values from `factory.yml`, `--name review-<name>` (`review-<name>-<round>` from round 2), `--task-title` and `--display-name` set to `R#<n> <title>` (`R#<n> (<round>) <title>` from round 2), and the spec line `Use the /factory-review skill. Ticket #<n>. PR #<pr>. Round <round>.` Add any `WARN` lines the gate printed under `Slop warnings:`.
   - Exit 0 on an approved ticket (it came back from a rebase): merge it, as below.
   - Exit 3, stale: send the worker `Pull, rebase on <base>, rerun ./check, push, report again.`
-  - Exit 1: send the worker `Review gate failed: <the gate's output>. Fix it, push, report again.`
+  - Exit 1: send the worker `Review gate failed: <the gate's output>. Fix it, push, report again.` and comment `Gate failed: <the FAIL lines>` on the ticket, so the learner sees it.
 
   Neither a stale nor a failed gate is a review round.
 - **Reviewer approved**: run the gate again, since the reviewer may have pushed tests and the base may have moved. On exit 3 or 1, send the worker the message above; the ticket stays approved. On exit 0, and once every question the worker asked on this ticket has a `Decided:` comment, merge; while one is open, the ticket waits approved, with a `Blocked:` line for it:

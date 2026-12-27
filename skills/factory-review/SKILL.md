@@ -54,7 +54,7 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
      - _Message chains_: hide a long `a.b().c().d()` walk behind one method.
      - _Middle man_: a function that only delegates gets cut.
      - _Refused bequest_: inheritance mostly overridden becomes composition.
-   - _Spec_: every acceptance criterion is met, nothing unasked was added. When a test writer wrote the tests, check them against the ticket as well: a test that misreads a criterion, or a criterion or assumption left untested, is yours to fix in step 4, and your comment says what you changed.
+   - _Spec_: every acceptance criterion is met, nothing unasked was added. When a test writer wrote the tests, check them against the ticket as well: a test that misreads a criterion, or a criterion or assumption left untested, is yours to fix in step 4, and your comment says what you changed. On a `lint-rule` ticket, a suppression comment or a file left out of the rule is a finding: the rule holds everywhere.
    - _Tests_: the PR's tests are code too, and quality control means fewer, sharper ones.
      - _Once_: each behaviour is tested once. A case another test already proves, at any level, is a finding: say which copy goes. Where a test sits is the test writer's and the worker's call.
      - _Shared setup_: a fixture or helper copied from another test file moves into the shared test helpers for that area.

@@ -28,6 +28,8 @@ You build one ticket. A reviewer from another model checks your PR, so your job 
 
 **Questions** go to the planner, the only agent who talks to the human. When the ticket and spec leave open something a person would see or use (behaviour, wording, layout, what happens on an error), ask the planner, saying what you would pick and why, then build your pick and carry on. An open question never holds back the PR: list it in the PR body, and the planner holds the merge until the human answers. Decide internal details yourself.
 
+**A `lint-rule` ticket** turns its rule on for the whole repo, so fix every existing case in the same PR: the rule holds everywhere, with no suppression comments and no files left out of it. When the cases are too many for one PR, ask the planner to split them by area.
+
 Run `./check` until it is green. It runs lint, types, tests, formatting and a secret scan; a red `./check` means you keep working. If the project's website rules apply, follow the `/website-design` skill.
 
 ## See it work (when the diff changes what renders)

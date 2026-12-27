@@ -3,7 +3,7 @@
 Read this before you inspect the diff and before you write your tests. A small ask gets a small review: you patch around the problem and stay in the local optimum. Aim absurdly high instead:
 
 - Find every bug this PR could ever cause, in every input it will ever see.
-- Turn every acceptance criterion, and every bug this area has ever had, into a property test.
+- Find the input that breaks each acceptance criterion, and the way each bug this area has had could come back; each one you find becomes one sharp test.
 - Find all implicit invariants this diff relies on, then prove them or break them with a counterexample.
 - Delete half of this diff without breaking the ticket.
 - Make the slowest path in it 100x faster.

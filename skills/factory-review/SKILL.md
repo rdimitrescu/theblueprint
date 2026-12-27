@@ -42,18 +42,7 @@ The repo type in `AGENTS.md` sets the bar. _Prototype_: send back only bugs, sec
      - _Performance_: no work inside a loop that could happen once (a query, network call or file read per item), no work repeated on every request or render that could be cached or hoisted, and no unbounded list loaded or rendered whole.
      - _Dependencies_: each new package is needed (the standard library or an existing dependency cannot do it), maintained, and sized for what it does.
      - _Accessibility_, when the diff changes what renders: everything works by keyboard, with visible focus; inputs and icon buttons have labels; text meets contrast.
-   - _Standards_: `AGENTS.md` and the repo's own docs first; then these smells, each a judgement call the repo's docs can overrule:
-     - _Mysterious name_: rename until the name says what it holds or does.
-     - _Feature envy_: move the method onto the data it reaches into.
-     - _Data clumps_: fields that travel together become one type.
-     - _Primitive obsession_: a domain concept gets its own small type.
-     - _Repeated switches_: one map or polymorphism instead of the same cascade twice.
-     - _Shotgun surgery_: one change touching many files means they belong together.
-     - _Divergent change_: one module edited for unrelated reasons gets split.
-     - _Speculative generality_: abstraction the spec does not need gets inlined.
-     - _Message chains_: hide a long `a.b().c().d()` walk behind one method.
-     - _Middle man_: a function that only delegates gets cut.
-     - _Refused bequest_: inheritance mostly overridden becomes composition.
+   - _Standards_: `AGENTS.md` and the repo's own docs first; then these code smells, each a judgement call the repo's docs can overrule: mysterious name, feature envy, data clumps, primitive obsession, repeated switches, shotgun surgery, divergent change, speculative generality, message chains, middle man, refused bequest.
    - _Spec_: every acceptance criterion is met, nothing unasked was added. When a test writer wrote the tests, check them against the ticket as well: a test that misreads a criterion, or a criterion or assumption left untested, is yours to fix in step 4, and your comment says what you changed. On a `lint-rule` ticket, a suppression comment or a file left out of the rule is a finding: the rule holds everywhere.
    - _Tests_: the PR's tests are code too, and quality control means fewer, sharper ones.
      - _Once_: each behaviour is tested once. A case another test already proves, at any level, is a finding: say which copy goes. Where a test sits is the test writer's and the worker's call.
